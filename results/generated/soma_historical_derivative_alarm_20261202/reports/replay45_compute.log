@@ -1,0 +1,52 @@
+replay45 derivative 1 /45 cifar_z16_seed201
+replay45 derivative 2 /45 cifar_z16_seed202
+replay45 derivative 3 /45 cifar_z16_seed203
+replay45 derivative 4 /45 cifar_z2_seed201
+replay45 derivative 5 /45 cifar_z2_seed202
+replay45 derivative 6 /45 cifar_z2_seed203
+replay45 derivative 7 /45 cifar_z4_seed201
+replay45 derivative 8 /45 cifar_z4_seed202
+replay45 derivative 9 /45 cifar_z4_seed203
+replay45 derivative 10 /45 dsprites_z16_seed201
+replay45 derivative 11 /45 dsprites_z16_seed202
+replay45 derivative 12 /45 dsprites_z16_seed203
+replay45 derivative 13 /45 dsprites_z2_seed201
+replay45 derivative 14 /45 dsprites_z2_seed202
+replay45 derivative 15 /45 dsprites_z2_seed203
+replay45 derivative 16 /45 dsprites_z4_seed201
+replay45 derivative 17 /45 dsprites_z4_seed202
+replay45 derivative 18 /45 dsprites_z4_seed203
+replay45 derivative 19 /45 mixed_harmonics_z16_seed201
+replay45 derivative 20 /45 mixed_harmonics_z16_seed202
+replay45 derivative 21 /45 mixed_harmonics_z16_seed203
+replay45 derivative 22 /45 mixed_harmonics_z2_seed201
+replay45 derivative 23 /45 mixed_harmonics_z2_seed202
+replay45 derivative 24 /45 mixed_harmonics_z2_seed203
+replay45 derivative 25 /45 mixed_harmonics_z4_seed201
+replay45 derivative 26 /45 mixed_harmonics_z4_seed202
+replay45 derivative 27 /45 mixed_harmonics_z4_seed203
+replay45 derivative 28 /45 product_fourier_z16_seed201
+replay45 derivative 29 /45 product_fourier_z16_seed202
+replay45 derivative 30 /45 product_fourier_z16_seed203
+replay45 derivative 31 /45 product_fourier_z2_seed201
+replay45 derivative 32 /45 product_fourier_z2_seed202
+replay45 derivative 33 /45 product_fourier_z2_seed203
+replay45 derivative 34 /45 product_fourier_z4_seed201
+replay45 derivative 35 /45 product_fourier_z4_seed202
+replay45 derivative 36 /45 product_fourier_z4_seed203
+replay45 derivative 37 /45 shapes3d_z16_seed201
+replay45 derivative 38 /45 shapes3d_z16_seed202
+replay45 derivative 39 /45 shapes3d_z16_seed203
+replay45 derivative 40 /45 shapes3d_z2_seed201
+replay45 derivative 41 /45 shapes3d_z2_seed202
+replay45 derivative 42 /45 shapes3d_z2_seed203
+replay45 derivative 43 /45 shapes3d_z4_seed201
+replay45 derivative 44 /45 shapes3d_z4_seed202
+replay45 derivative 45 /45 shapes3d_z4_seed203
+Latest45 primary: budget10,H30
+{'metric': 'xi', 'transform': 'level_upper', 'budget': 10, 'H': 30, 'scope': 'all', 'parents': 45, 'calibration_target_parents': 18, 'events': 90, 'hits': 74, 'hit_rate': 0.8222222222222222, 'zero_delay': 48, 'misses': 16, 'conditional_delay_mean': 3.9864864864864864, 'conditional_delay_median': 0.0, 'capped_delay_mean': 8.61111111111111, 'all_monitoring_alarms': 1112, 'one_to_one_precision': 0.06654676258992806, 'non_event_alarms': 1038, 'non_event_opportunities': 87300, 'non_event_rate': 11.890034364261169, 'stable_parents': 45, 'stable_opportunities': 90000, 'stable_alarms': 944, 'stable_FAR': 10.488888888888889}
+{'metric': 'xi', 'transform': 'rise_d1', 'budget': 10, 'H': 30, 'scope': 'all', 'parents': 45, 'calibration_target_parents': 18, 'events': 90, 'hits': 73, 'hit_rate': 0.8111111111111111, 'zero_delay': 49, 'misses': 17, 'conditional_delay_mean': 4.6438356164383565, 'conditional_delay_median': 0, 'capped_delay_mean': 9.433333333333334, 'all_monitoring_alarms': 1093, 'one_to_one_precision': 0.06678865507776761, 'non_event_alarms': 1020, 'non_event_opportunities': 87300, 'non_event_rate': 11.683848797250858, 'stable_parents': 45, 'stable_opportunities': 90000, 'stable_alarms': 942, 'stable_FAR': 10.466666666666667}
+{'metric': 'xi_stage', 'transform': 'level_upper', 'budget': 10, 'H': 30, 'scope': 'all', 'parents': 45, 'calibration_target_parents': 18, 'events': 90, 'hits': 72, 'hit_rate': 0.8, 'zero_delay': 49, 'misses': 18, 'conditional_delay_mean': 3.5277777777777777, 'conditional_delay_median': 0.0, 'capped_delay_mean': 8.822222222222223, 'all_monitoring_alarms': 842, 'one_to_one_precision': 0.0855106888361045, 'non_event_alarms': 770, 'non_event_opportunities': 87300, 'non_event_rate': 8.82016036655212, 'stable_parents': 45, 'stable_opportunities': 90000, 'stable_alarms': 944, 'stable_FAR': 10.488888888888889}
+{'metric': 'xi_stage', 'transform': 'rise_d1', 'budget': 10, 'H': 30, 'scope': 'all', 'parents': 45, 'calibration_target_parents': 18, 'events': 90, 'hits': 71, 'hit_rate': 0.7888888888888889, 'zero_delay': 50, 'misses': 19, 'conditional_delay_mean': 3.9577464788732395, 'conditional_delay_median': 0, 'capped_delay_mean': 9.455555555555556, 'all_monitoring_alarms': 836, 'one_to_one_precision': 0.08492822966507177, 'non_event_alarms': 765, 'non_event_opportunities': 87300, 'non_event_rate': 8.762886597938145, 'stable_parents': 45, 'stable_opportunities': 90000, 'stable_alarms': 942, 'stable_FAR': 10.466666666666667}
+{'metric': 'pixel_mse', 'transform': 'level_upper', 'budget': 10, 'H': 30, 'scope': 'all', 'parents': 45, 'calibration_target_parents': 45, 'events': 90, 'hits': 74, 'hit_rate': 0.8222222222222222, 'zero_delay': 48, 'misses': 16, 'conditional_delay_mean': 5.22972972972973, 'conditional_delay_median': 0.0, 'capped_delay_mean': 9.633333333333333, 'all_monitoring_alarms': 1639, 'one_to_one_precision': 0.04514948139109213, 'non_event_alarms': 1565, 'non_event_opportunities': 87300, 'non_event_rate': 17.926689576174113, 'stable_parents': 45, 'stable_opportunities': 90000, 'stable_alarms': 19, 'stable_FAR': 0.2111111111111111}
+{'metric': 'pixel_mse', 'transform': 'rise_d1', 'budget': 10, 'H': 30, 'scope': 'all', 'parents': 45, 'calibration_target_parents': 45, 'events': 90, 'hits': 78, 'hit_rate': 0.8666666666666667, 'zero_delay': 61, 'misses': 12, 'conditional_delay_mean': 3.6538461538461537, 'conditional_delay_median': 0.0, 'capped_delay_mean': 7.166666666666667, 'all_monitoring_alarms': 1536, 'one_to_one_precision': 0.05078125, 'non_event_alarms': 1458, 'non_event_opportunities': 87300, 'non_event_rate': 16.701030927835053, 'stable_parents': 45, 'stable_opportunities': 90000, 'stable_alarms': 222, 'stable_FAR': 2.466666666666667}

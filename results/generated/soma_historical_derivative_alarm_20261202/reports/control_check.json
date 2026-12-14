@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "control_checks": 198,
+  "real_viewer_code": true,
+  "real_data": true,
+  "DOM_adapter": true,
+  "browser_visual_acceptance": false,
+  "actual_perstep_points_verified": 61,
+  "causal_js_derivatives_verified": true,
+  "zero_variance_not_imputed": true,
+  "stable_branch_semantics_verified": true,
+  "horizon_does_not_refit_threshold": true,
+  "raw_CSV_export_verified": true
+}

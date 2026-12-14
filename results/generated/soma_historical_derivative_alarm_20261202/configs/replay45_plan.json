@@ -1,0 +1,77 @@
+{
+  "scope": "Exploratory derivative extension on45 exact replay parents; distinct from historical60 and supervised task-risk alarms; no new training.",
+  "source": "soma_native_ema_value_validation_20261202 exact45 per-step native logs",
+  "metrics": [
+    "xi",
+    "xi_stage",
+    "pixel_mse",
+    "reconstruction",
+    "kl",
+    "objective",
+    "lambda_max",
+    "spike_rank",
+    "white_trace",
+    "ema_trace"
+  ],
+  "transforms": [
+    "level_upper",
+    "level_abs",
+    "rise_d1",
+    "abs_d1",
+    "rise_d5",
+    "abs_d5",
+    "rise_d10",
+    "abs_d10"
+  ],
+  "primary_derivative": "rise_d1=(s[t]-s[t-1])/1; causal backward difference, no interpolation, not percent growth",
+  "primary_alarm": {
+    "calibration_steps": [
+      501,
+      1000
+    ],
+    "monitor_from": 1001,
+    "monitor_to": 3000,
+    "persistence": 1,
+    "refractory_training_steps": 30,
+    "primary_calibration_target_alarms_per1000": 10,
+    "budget_sensitivity": [
+      5,
+      10,
+      20
+    ],
+    "fit_rule": "catalogue all finite observed calibration scores plus nextafter(min,-inf); maximize rate subject to budget, then highest threshold; no coverage or event labels in fitting",
+    "cal_target_status": "achieved >= target/2 and <=target; otherwise under-target, retain the condition"
+  },
+  "events": {
+    "times": [
+      1001,
+      2001
+    ],
+    "primary_post_steps": 30,
+    "post_sensitivity": [
+      10,
+      30,
+      100
+    ],
+    "hit_window": "tau <= t < tau+H, nonnegative delay",
+    "capped_delay": "miss=H; always report recall and conditional delay too",
+    "precision": "at most one matched alarm per event / all monitoring alarms",
+    "non_event_rate": "alarms outside the two post-event windows / observed non-event opportunities; not called stationary FAR"
+  },
+  "coverage": "All45 paired stable-alarm-coverage branches, including18controlled and27images; evaluate steps1001..3000 only. Same frozen changing-S1 calibration threshold; no refit from stable outcomes.",
+  "display": "raw slopes as separate axes; calibration zscore only if positive std; constant calibration variance remains undefined. Empirical calibration rank is anomaly rank, not risk probability or slope magnitude. Alarms always use raw transformed values.",
+  "normalization": "Calibration501..1000 only; no whole-test minmax in alarm. Stage labels used only by historical observer and offline scoring, not by newly added alarm logic.",
+  "statistics": "Each cohort summarized independently. Latest45 =90 switches; no pooling with historical120 or earlier19probe-decline events; paired parents/seeds not IID windows.",
+  "limits": [
+    "Existing viewed developer trajectories, not final independent evidence",
+    "True-stage Xi contrast is privileged; single-stage Xi and MSE detector never read stage tags",
+    "Input switching localization is not probe advance warning",
+    "Same nominal calibration budget is not certification of matched stable FAR",
+    "MMD/ResNet diagnostics are not interpolated into every-step metrics"
+  ],
+  "reference": "https://www.itl.nist.gov/div898/software/dataplot/refman1/auxillar/contchar.htm",
+  "reference_signal": "xi is single-stage EMA, always stage0. xi_stage is identical readout with current-stage keyed EMA; privileged reference shown separately.",
+  "calibration_role": "Exact same viewer rule: hval-changing S1 steps501..1000; own-prefix calibration, not the separate task-risk stable-calibration fit",
+  "created_at": "2026-12-03T04:39:03.541340+00:00",
+  "frozen_before_new_derivative_results": true
+}

@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "mode": "all-registered-variants",
+  "checked_files": 275,
+  "checks": {
+    "archived_file_length": 275,
+    "archived_file_sha256": 275,
+    "complete45_parent_count": 1,
+    "complete3000_raw_and_stable": 450,
+    "independent_calibration_input": 3600,
+    "independent_calibration_budget": 10800,
+    "unreachable_target_retained": 10800,
+    "independent_complete_alarm_sequence": 10800,
+    "independent_complete_stable_alarms": 10800,
+    "independent_event_match_and_miss_penalty": 64800,
+    "independent_exhaustive_primary_threshold": 135,
+    "primary_common_denominators": 3,
+    "primary_saved_aggregate_hits": 3,
+    "primary_saved_aggregate_alarms": 3,
+    "primary_saved_aggregate_stable_alarms": 3,
+    "primary_saved_aggregate_stable_opportunities": 3,
+    "precision_and_stable_FAR_units": 3
+  },
+  "total_checks": 112754,
+  "primary": [
+    {
+      "metric": "xi",
+      "parents": 45,
+      "events": 90,
+      "hits": 73,
+      "alarms": 1093,
+      "stable_alarms": 942,
+      "stable_opportunities": 90000,
+      "one_to_one_precision": 0.06678865507776761,
+      "stable_FAR_per1000_training_steps": 10.466666666666667
+    },
+    {
+      "metric": "xi_stage",
+      "parents": 45,
+      "events": 90,
+      "hits": 71,
+      "alarms": 836,
+      "stable_alarms": 942,
+      "stable_opportunities": 90000,
+      "one_to_one_precision": 0.08492822966507177,
+      "stable_FAR_per1000_training_steps": 10.466666666666667
+    },
+    {
+      "metric": "pixel_mse",
+      "parents": 45,
+      "events": 90,
+      "hits": 78,
+      "alarms": 1536,
+      "stable_alarms": 222,
+      "stable_opportunities": 90000,
+      "one_to_one_precision": 0.05078125,
+      "stable_FAR_per1000_training_steps": 2.466666666666667
+    }
+  ],
+  "cohorts_not_pooled": true,
+  "no_external_models_loaded": true,
+  "new_training_updates": 0,
+  "new_thresholds_adopted": 0,
+  "browser_visual_acceptance": false,
+  "seconds": 46.765298291
+}
