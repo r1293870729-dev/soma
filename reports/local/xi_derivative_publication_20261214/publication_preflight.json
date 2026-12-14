@@ -1,0 +1,11 @@
+{
+  "repository": "r1293870729-dev/soma",
+  "branch": "archive/xi-derivative-panel-20261214",
+  "expected_base": "6ce04caebdf2fffb70d231446004d386f9d2a2ff",
+  "original_tracked_files_preserved": 9299,
+  "original_root_and_contract_bytes_unchanged": true,
+  "single_file_max_bytes": 11856196,
+  "no_new_LFS_objects_required": true,
+  "scientific_claim": "higher one-to-one precision at registered development setting; no universal-superiority claim",
+  "no_training_or_threshold_changes": true
+}

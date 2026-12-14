@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "checks": {
+    "raw_archive_values_identical": 525,
+    "independent_derivative": 4200,
+    "score_prefix_causality": 4200,
+    "calibration_prefix_only": 4200,
+    "calibration_std_exact": 4200,
+    "independent_alarm_sequence": 12600,
+    "alarm_prefix_causality": 12600,
+    "calibration_recurrence_exact": 12600,
+    "budget_never_exceeded_in_calibration": 12600,
+    "under_target_status_preserved": 12600,
+    "event_window_half_open_and_delay": 75600,
+    "stable_alarm_sequence": 9720,
+    "positive_unit_scale_invariance": 525,
+    "controlled_stable_not_fabricated": 60,
+    "independent_exhaustive_threshold_optimum": 18,
+    "all_pinned_sources_unchanged": 151,
+    "no_derivative_across_missing_interval": 1,
+    "threshold_is_strict_greater_than": 1,
+    "refractory_exactly_30_following_steps": 1,
+    "constant_calibration_not_relabelled_matched": 1,
+    "xi_clipped_lambda_relation_all60": 1,
+    "xi_zero_calibration_sd_27": 1
+  },
+  "total_assertions": 166405,
+  "independent_reference_implementation": true,
+  "source_hashes_unchanged": true,
+  "no_training": true
+}

@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>历史Ξ：导数、误报与报警速度</title><link rel="stylesheet" href="viewer.css"></head><body>
+<header><h1>历史 Ξ 的导数能否让报警更快？</h1><p id="cohortHeader">60条已查看归档轨迹 · 120次输入切换 · 45条配对S1稳定流。仅开发分析，无新训练或独立最终检验。</p></header><main><p><a href="../../soma_native_ema_value_validation_20261202/reports/single_stage_alarms.html">另看原有任务风险模型报警（不等同于本页直接变化率报警）</a></p>
+<p class="note" id="cohortNote"><strong>目前不能证明历史Ξ普遍优于候选。</strong>主口径下，Ξ一阶上升导数命中113/120，Ξ原值命中117/120；导数相对自身原值4次更早/补获、94次相同、22次更慢/新增漏报。Ξ导数稳定流报警约19.79/千步，MSE同口径约4.64/千步，实测误报尚未匹配。这里评价的是输入切换响应，不是后来探针退化的提前预警。</p>
+<section class="controls"><label>数据批次<select id="cohort"><option value="historical60">历史60条：原生stage-keyed Ξ</option><option value="replay45" selected>最新45条：单stage Ξ＋同轨迹候选</option></select></label>
+<label>变化评分<select id="transform"><option value="rise_d1" selected>一阶上升导数 D1</option><option value="abs_d1">一阶绝对导数 |D1|</option><option value="rise_d5">5步上升斜率 D5</option><option value="abs_d5">5步绝对斜率 |D5|</option><option value="rise_d10">10步上升斜率 D10</option><option value="abs_d10">10步绝对斜率 |D10|</option><option value="level_upper">原指标上侧报警（对照）</option><option value="level_abs">偏离S1中位数的绝对值（双侧对照）</option></select></label>
+<label>校准报警预算（每千训练步）<select id="budget"><option>5</option><option selected>10</option><option>20</option></select></label>
+<label>切换后检出窗口H（步）<select id="horizon"><option>10</option><option selected>30</option><option>100</option></select></label>
+<label>汇总范围<select id="scope"><option value="all">全部60父条件</option><option value="images">共同45图像条件</option><option value="controlled">controlled</option><option value="dsprites">dSprites</option><option value="shapes3d">Shapes3D</option><option value="cifar">CIFAR / CIFAR-C</option></select></label>
+</section>
+<p>阈值只用每条原父轨迹501–1000步；从1001起连续监测，1次超阈即报警、之后冷却30步，不在2001重置。H只影响事后检出统计，不重选阈值。相同名义预算不等于稳定覆盖期实际误报相同。</p>
+<h2>命中、延迟和误报一起看</h2><div id="aggregateTable" class="scroll"></div><p id="coverageNote">“截断延迟”把漏报计为H，避免只报告命中后平均而掩盖漏报。“稳定流报警”只来自45条图像S1继续训练流；controlled没有原配对稳定流，保留不可估计。稳定输入期间模型仍可能退化，故本页误报只针对“输入切换”目标。</p>
+<p><a href="analysis.html">历史60条的详细解读与图表（不是最新45条结果）</a> · <a href="../../soma_archived_signal_viewer_20261202/reports/index.html">完整归档原值面板</a>。事件检出率与报警精确率含义不同。历史60条示例：Ξ D1检出113/120次切换；整个变化流1299次报警中113次为首匹配报警，精确率8.70%。窗口外报警也可能反映后续适应，不直接当作稳定误报。</p>
+<div id="frontierTitle"></div><div id="frontier" class="chart"></div>
+<details><summary>Ξ与候选：仅取双方校准达到目标附近的共同条件</summary><p>共同条件只由校准状态确定，未用稳定覆盖结果筛选。仍不代表实际误报已匹配，不能跨对子集直接排名。</p><div id="pairTable" class="scroll"></div></details>
+<h2>逐步案例：原值 → 导数/评分 → 真正报警 → 探针</h2>
+<section class="controls">
+<label>单seed父条件<select id="unit"></select></label>
+<label>案例分支<select id="branch"><option value="changing">变化流</option><option value="stable">配对S1稳定流（仅图像）</option></select></label>
+<label>窗口中心<select id="cut"><option value="1000">1000附近</option><option value="2000" selected>2000附近</option><option value="full">完整监测1001–3000</option><option value="training">完整训练1–3000</option></select></label>
+<label>前后步数<input id="radius" type="number" min="5" max="300" step="5" value="30"></label>
+<label>评分显示尺度<select id="normalization"><option value="raw">原评分原值（各自纵轴）</option><option value="z">S1校准z-score（零方差留空）</option><option value="rank">S1校准百分位（非概率）</option></select></label>
+</section><input id="processing" type="hidden" value="causal-unfiltered">
+<details open><summary>勾选案例及散点图中的指标</summary><div id="choices" class="choices"></div></details><p id="status" class="note" aria-live="polite"></p><div id="caseRows" class="scroll"></div><p>评分图底部：绿色=本切换窗口第一条报警，橙色=窗口内重复报警，红色=窗口外报警。稳定分支没有输入切换，报警均标红。这些颜色是事后评价，没有参与阈值拟合。</p>
+<div id="scoreCharts"></div><h3>当前批次同一模型的真实下游探针</h3><div id="probeChart" class="chart"></div><p id="probeNote"></p>
+<details open><summary>怎样理解导数，能证明什么？</summary>
+<p>D1(t)=s(t)−s(t−1)，Dk(t)=[s(t)−s(t−k)]/k。只用当前及过去实际记录；任一中间点缺测时不跨缺口计算。上升导数检测增长，绝对导数检测两种方向，两个方向从计算前就分列，不按结果替候选翻转方向。</p>
+<p><strong>导数大是“数值变化陡”，不等于“报警延迟短”。</strong>把MSE改用放大100万倍的单位，导数也放大100万倍；相应阈值同步缩放，报警时刻不变。要看检出率、实际误报、非负延迟和漏报；<a href="https://www.itl.nist.gov/div898/software/dataplot/refman1/auxillar/contchar.htm" target="_blank" rel="noreferrer">NIST控制图说明</a>同样强调快速检出和误报的权衡。</p>
+<p><strong>历史60条Ξ及最新45条中的stage-keyed Ξ对照有真实stage参考路由；最新45条的单stage Ξ始终使用stage0。</strong>跨切换点的差分可能包含白化参考改变；这些有阶段权限的曲线不能直接作为公平盲检测优越性证明；单stage也需核对实际误报和独立确认。Ξ=max(λmax−MPedge,0)，当相邻两点都在边缘以上时，D1Ξ与D1λmax只差记录舍入误差，两者不构成独立证据。</p>
+<p id="calibrationNote">Ξ一阶导数有27/60条件的S1校准标准差为0，因此z-score不定义，不能用任意epsilon放大成巨大“标准化导数”。百分位只表达相对S1异常位置，超过校准范围会饱和，也不是变化概率。</p>
+<p id="matchingNote">本轮标量候选来自同一历史轨迹，不把另一批45条件中的MMD/C2ST结果拼接进来。controlled的原总目标包含Ξ，部分重构项与MSE重复；λmax/尖峰/白化迹也共享旧参考状态。60条件和120事件存在维数/种子/事件依赖，不当成120次独立重复，不计算伪独立显著性。</p>
+<p>输入切换检出快不能替代“提前预警更晚的固定旧任务退化”的证据。后者仍需独立定义退化、时间区间及相同预警负担，本页真实探针只作对照展示。</p>
+</details>
+<p id="downloadLinks"><a href="figures/primary_speed_and_false_alarms.png">主要报警速度与误报图</a> · <a href="aggregate.csv">完整汇总CSV</a> · <a href="event_results.csv">75600条事件级记录</a> · <a href="calibration.csv">全部校准与不可达条件</a> · <a href="../configs/plan.json">计算前开发计划</a> · <a href="../../SOMA_historical_derivative_alarm_20261202.zip">下载离线包</a></p>
+</main><div id="tooltip" role="status" hidden></div><script src="../data/manifest.js"></script><script src="summary.js"></script><script src="../data/replay45_manifest.js"></script><script src="replay45_summary.js"></script><script src="chart.js"></script><script src="viewer.js"></script></body></html>
