@@ -1,0 +1,8 @@
+{
+  "question": "Does performance come from the selected time or simply from reading more coordinates?",
+  "scope": "Exploratory sensitivity after examining 13 source runs of a different adaptive-width calculation. Report the first 7 seeds and last 5 separately. No new seed replication claimed.",
+  "decision": "Use all encoder directions approved at the last action for probe inference. Gate only the reconstruction correction with the previously specified refresh. This divides the readout and decoder uses and cannot establish latent expansion of the generative model. Count every retained coordinate. Show the coupled ablation as well.",
+  "equal_width": "On the same no-edit training paths force replacement with 8 additional readout directions from each policy's own last scheduled request (no acceptance). Equal rank upper bound. Infer a no-edit result on N=0. With no operator feedback or memory the last replacement is sufficient. Same regularization, same independent probes. Score both clocks and both delays for every seed.",
+  "negative_control": "Compare an 8-dimensional fixed Gaussian projection of the same encoder hidden vectors, available without any alarm. This is a capacity sanity check with the same final width. Compare the same decoder-only maintenance independent of task labels. Do not select a winner by these diagnostics.",
+  "exposure": "Original 3000 base updates, no end-to-end gradients through adapters, linear decoder correction uses current representation only. All diagnostic results require further validation."
+}

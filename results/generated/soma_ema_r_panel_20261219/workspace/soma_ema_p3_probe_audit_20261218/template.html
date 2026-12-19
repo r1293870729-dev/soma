@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EMA-R 多任务探针审计 · SOMA</title>
+<style>
+:root{color-scheme:light dark;--fg:#172d3a;--bg:#f1f4f6;--surface:#fff;--faint:#f1f6f7;--stroke:#d9e2e6;--accent:#00695e;--deep:#103547;--pale:#bcefe7;--white:#f5fbff;--muted:#48616e;--negative:#ac462e;--bar:#178879;--soft:#e6f5f1;--grid:#c2d0d6}
+@media(prefers-color-scheme:dark){:root{--fg:#e5ecf4;--bg:#0a171f;--surface:#102530;--faint:#1a313d;--stroke:#304451;--accent:#71dcca;--deep:#123347;--pale:#a7e7de;--white:#f5fbff;--muted:#b4c8d4;--negative:#ffb592;--bar:#4ab6a2;--soft:#1a3c40;--grid:#597582}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Arial,sans-serif;font-variant-numeric:tabular-nums;color:var(--fg);background:var(--bg)}
+main,.frame{max-width:1140px;width:94%;margin:auto}header{background:var(--deep);color:var(--white);padding:38px 0 34px}
+.kicker{color:var(--pale);font-size:14px;letter-spacing:.05em}h1,h2,h3{line-height:1.42;margin:0}h1{font-size:clamp(24px,3.1vw,38px);margin:13px 0}h2{font-size:22px}h3{margin:28px 0 8px;font-size:18px}
+h3:first-child{margin-top:0}p{color:var(--muted);margin:8px 0 14px}header p{max-width:950px;color:var(--white);margin:6px 0 0}section,article{background:var(--surface);border:1px solid var(--stroke);border-radius:14px;padding:clamp(16px,2.8vw,30px);margin:19px 0}header strong{color:var(--pale)}
+.muted,small,footer{display:block;color:var(--muted);font-size:14px}a,summary{font-weight:600;color:var(--accent);text-underline-offset:4px}a:hover{opacity:.8}.links{display:flex;flex-wrap:wrap;gap:8px 26px;margin:12px 0}.scroll{overflow-x:auto;margin:12px 0 16px}
+table{min-width:100%;border-collapse:collapse;text-align:right;white-space:nowrap;font-size:15px}td,th{padding:10px 12px;border-bottom:1px solid var(--stroke);font-weight:400}thead th{font-weight:550;color:var(--muted);background:var(--faint);font-size:14px}th:first-child{text-align:left}tbody th{font-weight:500}tbody tr:hover{background:var(--faint)}td b{font-weight:750}td .up{color:var(--accent);font-weight:650}td .down{color:var(--negative)}
+details{border-top:1px solid var(--stroke);margin-top:6px}summary{cursor:pointer;padding:10px 0;min-height:44px}.callout{border-left:4px solid var(--bar);padding:14px 16px;margin:16px 0;background:var(--soft)}
+#study{border:0;padding:0;margin:0;min-width:0}#study legend{font-size:20px;font-weight:650;margin:5px 0 9px}#study input{position:absolute;width:1px;height:1px;clip-path:inset(50%)}#study label{display:inline-flex;align-items:center;min-height:44px;margin:4px 5px 3px 0;padding:9px 17px;cursor:pointer;border-radius:8px;border:1px solid var(--stroke);background:var(--surface);font-weight:550;font-size:15px}
+#study input:checked+label{background:var(--deep);color:var(--white);border-color:var(--deep)}#study input:focus-visible+label{outline:3px solid var(--bar);outline-offset:2px}
+.pane{display:none;margin-top:9px}#dev:checked~#view-dev,#used:checked~#view-used,#fresh:checked~#view-fresh{display:block}
+.barrow{display:grid;grid-template-columns:minmax(216px,1fr) 2fr 143px;gap:20px;align-items:center;margin:13px 0}.stat{text-align:right}.meter{height:14px;position:relative;background:var(--faint);border-radius:3px}.meter span{display:block;height:100%;border-radius:3px;background:var(--bar)}.meter:after{content:"";position:absolute;top:-4px;bottom:-4px;left:50%;width:2px;background:var(--fg);opacity:.6}
+footer{margin:24px 0 42px}html{scroll-padding-block:10px}summary:hover{text-decoration:underline}
+@media(max-width:750px){body{font-size:15px}header{padding:25px 0}h2{font-size:19px}h3{font-size:17px}.barrow{grid-template-columns:1fr auto;gap:6px 12px}.barrow small{font-size:13px}.meter{grid-row:2;grid-column:1 / 3}.stat{font-size:14px}td,th{padding:8px}.scroll{font-size:14px}#study label{font-size:14px;padding:8px 11px}}
+@media print{body,header,section,article{background:white;color:black}header p,header strong,.kicker{color:black}#study label,.links,summary{display:none}.pane{display:block;break-before:page}table,thead th{font-size:10px}td,th{padding:4px}.scroll{overflow:visible}}
+</style>
+</head>
+<body>
+<header><div class="frame"><div class="kicker">SOMA　 /　末步多任务探针审计　 /　2026 年 12 月 18 日</div>
+<h1>EMA-R 在切换后申请更快，任务领先集中在开发组</h1>
+<p>相同申请次数下，开发组有 <strong>9 / 12</strong> 个条件的多任务平均 BA 严格第一。旧 12 种子有 <strong>14 / 48</strong> 个。仅在 controlled 复核的新种子有 <strong>4 / 12</strong> 个。现有证据不足以说明 EMA-R 在多数未参与选参的条件下同时超过两种对照。</p>
+</div></header>
+<main>
+<article>
+<h2>先分清楚，比较的是任务成绩还是申请速度</h2>
+<p>成绩看第 3000 步冻结模型上各探针的平衡准确率（BA）。速度看数据切换后，模型等到首次编辑申请花了该阶段多大比例的时间。两项都须同时超过两个对照才计第一。</p>
+[[TOP]]
+<p class="muted">“探针均值第一”按探针跨种子的均值计数，其他列按数据集与种子的配对计数。CIFAR 的三个阶段测的是同一分类目标。22 个评分项之间有关联，不能当作 22 个独立实验。</p>
+<div class="callout"><b>如何理解 46 / 48？</b>　在旧种子中，EMA-R 有 46 组的阶段平均等待占比最低，其中 13 组的多任务 BA 也达到第一。申请快和最终表现好是两个独立问题。申请可以被拒绝，接受也不保证任务改善。</div>
+<p>要特别留意 CIFAR。旧 12 个种子中每组各有一次申请，EMA-R 全部在 S3，定期全部在 S2。两种方式各覆盖了 24 次切换中的 12 次，不能把平均等待较短解释为找到了更多切换。</p>
+<div class="links"><a href="#study">切换样本并展开探针</a><a href="#repeat">跨批次方向一致的任务</a><a href="#review">核验与下载</a></div>
+</article>
+<fieldset id="study"><legend>查看哪批数据？</legend>
+<input type="radio" name="set" id="dev" checked><label for="dev">开发组 · 四数据集</label>
+<input type="radio" name="set" id="used"><label for="used">旧种子 · 四数据集</label>
+<input type="radio" name="set" id="fresh"><label for="fresh">新种子 · controlled</label>
+[[PANELS]]
+</fieldset>
+<article id="repeat">
+<h2>四项探针在两批四数据集结果里都领先</h2>
+<p>下表完整列出 22 个评分项中，开发组和旧 12 个种子均值都高于定期及随机的项目。领先幅度为 EMA-R 均值减去两种对照中更高的均值，单位是百分点。</p>
+[[STABLE]]
+<p>这是看过数据后总结的线索。即使两批均值都领先，也可能只有少数种子取得较大提升。其他 18 项和全部新种子结果可在上面的分组内逐一查看。</p>
+<h3>单看新种子的 controlled</h3>
+<p>在 12 个配对种子里，EMA-R 相对随机赢 10 次，相对定期赢 5 次。局部分支辨别在 7 次同时胜过两个对照，平均 BA 为 77.12%，定期为 76.65%，随机为 76.37%。该任务在另外两批的均值均未胜过定期。</p>
+</article>
+<article id="review"><h2>审计是如何完成的</h2>
+<p>[[AUDIT]] 已对照 552 次编辑申请的时刻、收益、罚分和决定，核对三组模型初始化、主训练数据顺序和探针样本一致性。所有控制组只接收各自配对的 EMA-R 总申请数。这里研究事后配平次数的时机比较。</p>
+<p>保持仅上升、等待 100 步、P3 系数 0.00016、初始共享 4 维与私有 4 维。只允许 Grow，拒绝后部署已预热的不扩维分支。每项探针用 512 个训练样本拟合，在 256 个验证样本上按交叉熵选择 L2 系数，再对 512 个独立评分样本按类重算召回率。评分文件与原始模型均保持不变。</p>
+<p>新种子仅在 controlled 上完成，沿用原复核停止规则。其余三项没有新种子结果。时机、分任务、等阶段权重和坐标分析均属事后探索。未使用中间任务成绩，无法判断探针学习速度。当前没有等预算全程不申请的对照，不能把分数差完全归因于扩维。</p>
+<div class="links"><a href="scoreboard.csv">全部汇总</a><a href="task_means.csv">探针均值</a><a href="task_by_seed.csv">逐探针逐种子</a><a href="by_seed.csv">各汇总口径</a><a href="budget.csv">编辑预算</a><a href="timing_summary.csv">等待与覆盖</a><a href="timing.csv">逐次切换</a><a href="stability.csv">微小差异检查</a><a href="seed_intervals.csv">按种子重抽样</a><a href="../inputs/task_scores.csv">类别样本数与命中数</a></div>
+</article>
+<footer>SOMA · 末步模型只读复查　／　所有分数按未舍入值比较，差异不超过 10⁻⁹ 个百分点记作数值平局。</footer>
+</main></body></html>

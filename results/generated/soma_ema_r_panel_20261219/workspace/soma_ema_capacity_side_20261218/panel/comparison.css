@@ -1,0 +1,38 @@
+.twin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.twin button{display:grid;text-align:left;padding:14px 18px;gap:5px;font-size:14px;line-height:1.45;color:var(--dim)}
+.twin button[aria-pressed=true]{border-color:var(--accent);background:var(--wash);box-shadow:inset 0 0 0 1px var(--accent)}
+.twin button strong{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-size:29px;line-height:1.27;color:var(--ink)}
+.twin button[aria-pressed=true] strong{color:var(--accent)}
+.twin button strong small{font-size:14px;letter-spacing:0;font-weight:500}
+.twinCards{margin-top:13px}.twinCards button{padding:15px 13px}
+.dualrow{display:grid;grid-template-columns:1.09fr 1fr 1fr;width:100%;align-items:center;gap:4px;font-size:14px;text-align:right;white-space:nowrap}
+.dualrow>span:first-child{text-align:left}
+.dim{color:var(--dim);font-size:12px}
+.dualrow b{font-weight:460}.dualrow .best{font-weight:735}.dualrow.homefoot b{color:inherit;font-weight:620}
+.dualrow.homefoot .positive{color:var(--pos)}.dualrow.homefoot .negative{color:var(--neg)}.dualrow.homefoot{font-size:13px}
+.twinCards button[aria-pressed=true] .chosen{background:color-mix(in srgb,var(--accent) 7%,transparent);border-radius:4px}
+.dualrow>b{padding:2px 3px}
+.rateCell{font-size:16px;display:inline-block}.rateCell b{color:var(--c)}.rateCell small{display:block;margin-top:1px}
+.rateGrid td{line-height:1.35;padding:10px 12px}.rateGrid tr.sum small{font-weight:500}
+.stacks{border-radius:4px;height:24px;background:var(--tint)}
+.statesLegend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0;font-size:13px;color:var(--dim)}
+.statesLegend span{display:flex;align-items:center;gap:5px}.statesLegend span:before{content:'';display:inline-block;width:11px;height:11px;border-radius:2px}
+.statesLegend span:first-child:before,.st0{background:var(--line);color:var(--ink)}
+.statesLegend span:nth-child(2):before,.st1{background:var(--pos);color:var(--on)}
+.statesLegend span:nth-child(3):before,.st2{background:var(--neg);color:var(--on)}
+.stateLine{display:grid;grid-template-columns:78px 1fr 56px;gap:10px;margin:9px 0;align-items:center;font-size:14px}
+.stateLine>b{text-align:right}
+.stateLine i{font-style:normal;font-size:12px;text-align:center;line-height:24px}
+.rateTitle{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+#view .ctrl button[data-go="rates"],#view .panel .row button[data-go="rates"]{background:var(--accent);color:var(--on);border-color:var(--accent)}
+@media(min-width:991px) and (max-width:1130px){.twinCards button{padding:12px 10px}.dualrow,.dualrow.homefoot{font-size:12.5px}.dualrow>b{padding:0}.dualrow .flag{gap:4px}.dualrow.dim{font-size:11.5px}}
+@media(max-width:680px){
+.twin button{padding:10px;gap:4px;font-size:12px}.twin button strong{font-size:23px;gap:4px}.twin button strong small{font-size:12px}.twin{gap:7px}
+.rateCell{font-size:14px}.rateCell small,.rateGrid td:first-child small{font-size:11px}.rateGrid td,.rateGrid th{padding:9px 4px;font-size:12px;white-space:normal}
+.rateGrid th:first-child,.rateGrid td:first-child{max-width:88px;overflow-wrap:anywhere}.rateGrid .flag{font-size:12px}
+.rateGrid th .dot{display:none}.stateLine{grid-template-columns:64px 1fr 46px;gap:6px;font-size:12px}
+.twinCards button{padding:12px 9px}.twinCards .dualrow{font-size:12px}.dualrow>b{padding:0}.twinCards .dim{font-size:11px}
+}
+@media(max-width:550px){.homegrid.twinCards{grid-template-columns:1fr}.twinCards button{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;padding:13px}.twinCards .homehd{display:flex;min-height:0;grid-column:1/-1;align-items:center;margin-bottom:0}.twinCards .homehd span{margin:0}.twinCards .dualrow{grid-column:1/-1;font-size:14px}.twinCards .dim{font-size:12px}.twinCards .homefoot{margin:0;padding-top:7px}.twinCards .homeaction{grid-column:1/-1}.rateCell small{white-space:nowrap}}
+@media(max-width:360px){.rateCell,.rateGrid td,.rateGrid th{font-size:11.5px}.twin button{padding:8px;font-size:11.5px}}
+

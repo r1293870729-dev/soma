@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOMA · 从 EMA-R 报警到任务恢复</title>
+<style>
+:root{color-scheme:light dark;--fg:#122c3d;--muted:#455e70;--bg:#eff3f6;--panel:#fff;--line:#d6e2e8;--tint:#edf5f5;--hero:#0b3040;--light:#f2fcff;--pale:#a2e9d9;--e:#00766a;--p:#405fbc;--r:#b04f18;--neg:#b53d2d}
+@media(prefers-color-scheme:dark){:root{--fg:#deecf2;--muted:#b4c9d4;--bg:#0a171c;--panel:#12242f;--line:#314857;--tint:#1b3540;--hero:#103547;--e:#56d9c9;--p:#a5b8ff;--r:#ffab76;--neg:#ffa499}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}h1,h2,h3{line-height:1.43;margin:0}h1{font-size:clamp(25px,3.6vw,40px);margin:14px 0 8px;letter-spacing:-.03em}h2{font-size:23px}h3{font-size:17px;margin:24px 0 8px}header{background:var(--hero);color:var(--light);padding:34px 0 30px}main,.bound{max-width:1150px;width:94%;margin:auto}header small{color:var(--pale);font-weight:650;letter-spacing:.06em}header p{color:var(--light);margin:0;max-width:990px}
+section{margin:18px 0;background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:clamp(15px,2.6vw,30px)}nav,.links,.row,.legend{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}nav,.links{margin:18px 0}a,summary{color:var(--e);font-weight:620;text-underline-offset:4px}nav a{text-decoration:none}a:hover{text-decoration:underline}p{color:var(--muted);margin:8px 0 14px}.foot,small,footer{color:var(--muted);font-size:14px}.lead{font-weight:600;color:var(--fg);font-size:17px}.line,.calc{background:var(--tint);border-left:4px solid var(--e);padding:13px 17px;margin:14px 0;overflow-wrap:anywhere}.calc{font-size:17px}.scroll{overflow:auto;margin:10px 0 16px}
+table{width:100%;border-collapse:collapse;font-size:15px;text-align:right;white-space:nowrap}th,td{padding:9px 11px;border-bottom:1px solid var(--line)}thead th{background:var(--tint);font-weight:540;font-size:14px;color:var(--muted)}tbody th{font-weight:540}th:first-child{text-align:left}tbody tr:hover{background:var(--tint)}.good{color:var(--e);font-weight:670}.down{color:var(--neg)}.e{color:var(--e)}.p{color:var(--p)}.r{color:var(--r)}summary{cursor:pointer;padding:12px 0;min-height:44px}details{border-top:1px solid var(--line);margin-top:6px}details>div{margin-bottom:14px}
+select,button{font:inherit;color:var(--fg);background:var(--panel);border:1px solid var(--line);padding:7px 10px;border-radius:8px;cursor:pointer;max-width:100%}label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}label span{font-size:14px;color:var(--muted)}button[aria-pressed=true]{color:var(--light);background:var(--hero)}.legend{margin:12px 0}.legend i{display:inline-block;width:18px;height:4px;margin:0 6px 3px 0;background:currentColor}.barline{display:grid;grid-template-columns:160px 1fr 76px;gap:12px;align-items:center;font-size:14px;padding:7px 0}.barline>span:last-child{text-align:right}.track{background:var(--tint);height:11px;position:relative}.track div{height:100%;position:absolute;left:0;top:0;background:currentColor}.pair{display:grid;grid-template-columns:1fr 1fr;gap:15px 35px}.pair>div{min-width:0}.note{padding:12px 0;color:var(--muted)}.ex{font-weight:650;font-size:15px}.ex:before{content:'算例　';color:var(--e)}
+canvas{display:block;width:100%;height:336px;touch-action:pan-y}.tip{background:var(--tint);font-size:14px;min-height:42px;padding:9px 12px}footer{margin:22px 0 40px}.box{padding:10px 0}.sub{font-size:14px;margin:14px 0}.mini{font-size:12px;letter-spacing:.09em;color:var(--e);font-weight:700;margin-bottom:8px}
+@media(max-width:795px){.pair{grid-template-columns:1fr;gap:5px}header{padding:24px 0}th,td{padding:8px}body{font-size:15px}h2{font-size:20px}.barline{grid-template-columns:105px 1fr 64px;gap:7px}.calc{font-size:15px}.row{gap:8px}label{max-width:100%}canvas{height:284px}}
+
+.panelchart{width:100%;position:relative;touch-action:pan-y;display:block;margin:2px 0 0}
+.panelchart svg{width:100%;display:block}.panelchart text{fill:var(--muted);font:13px system-ui,sans-serif}.panelchart:focus-visible{outline:2px solid var(--e)}
+.choices label{font-weight:620;cursor:pointer}.choices input{accent-color:currentColor;width:16px;height:16px}.choices span{font-size:14px}
+.headcards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:10px 0}
+.headcards>div{padding:13px 17px;background:var(--tint);border-radius:8px;font-size:14px;line-height:1.45}
+.headcards b{font-size:24px;display:block;line-height:1.5}.thin{font-size:14px;color:var(--muted)}
+thead .e,thead .p,thead .r{font-weight:650}.focusrow{font-weight:600}th a{white-space:nowrap}
+html{scroll-padding-top:10px}
+@media(max-width:650px){.headcards{gap:6px}.headcards>div{padding:7px;font-size:12px}.headcards b{font-size:18px}.choices{gap:6px 13px}}
+
+.microset{display:grid;grid-template-columns:minmax(140px,19%) 1fr;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:8px 4px}
+.microset:first-child{background:var(--tint);padding:11px 7px;border-radius:7px}
+.microset:first-child .track{background:var(--line)}
+.microline{display:grid;grid-template-columns:auto 1fr 52px;font-size:13px;align-items:center;text-align:right;line-height:1.55}
+.microline .track{height:8px;border-radius:2px}.microline .track div{border-radius:2px}
+.sr{position:absolute;overflow:hidden;clip-path:inset(50%);height:1px;width:1px}
+.microline{grid-template-columns:1fr 52px}.microset a{font-size:15px}
+#windowSwitch{margin:17px 0;gap:7px}#windowSwitch button{font-size:15px}
+#reporthome .line,#guideNote{line-height:1.7}
+#reporthome h3{margin-top:10px}#reporthome .pair p{font-size:15px}
+#graph .axisband{font-size:12px;font-weight:580}#eventLegend{margin:0 0 5px}
+@media(max-width:590px){.microset{grid-template-columns:94px 1fr}.microset a,.microset>b{font-size:13px}#windowSwitch button{font-size:13px;padding:5px 7px}.legend{gap:10px 16px}.microline{font-size:13px}.microline .track{height:7px}}
+</style></head>
+<body><header><div class="bound"><small>SOMA　 /　配对实验　 /　仅上升 · 等待 100 步 · P3 门槛 = 0.00016 × U</small>
+<h1>申请早了，旧能力恢复得更快吗？</h1>
+<p>EMA-R 在切换后平均少掉分。不过，现有样本还不能确定，一旦持续下降，它能否让模型更早恢复。</p></div></header>
+<main><nav><a href="#reporthome">跨数据集结论</a><a href="#time">响应优势</a><a href="#tasks">下游证据</a><a href="#math">函数与算例</a><a href="#recover">恢复实验</a><a href="#trace">实测曲线</a><a href="#download">查看数据</a></nav>
+<section id="reporthome" hidden></section>
+<section id="time"><div class="mini">01　/　已有证据</div><h2>相同申请次数下，EMA-R 通常更快响应</h2>
+<p>四个数据集与 12 个旧种子组成 48 组配对。EMA-R 有 <b>46 组</b>平均等待占比最低，其中 <b>13 组</b>同时获得最高末步多任务 BA。申请、接受与下游表现分开评价。</p>
+<div class="row"><label><span>查看批次</span><select id="batch"><option value="used">旧 12 个种子 · 四数据集</option><option value="dev">开发 3 个种子 · 四数据集</option><option value="fresh">新 12 个种子 · 仅 controlled</option></select></label>
+<label><span>数据集</span><select id="source"></select></label></div>
+<div id="previous"></div>
+<details><summary>为何较快不等于覆盖更多切换？</summary><p>旧种子中，CIFAR 每条轨迹只有一次申请。EMA-R 12 次全在 S3，定期 12 次全在 S2。两种方法各覆盖 24 次切换中的 12 次。等待占比还计入阶段内早晚，无法单凭它推断误报率或预警能力。</p><p>旧 12 个种子按来源累计，EMA-R 有申请的阶段为 107/120，定期为 108/120，随机为 77/120。只看三组均有申请的 69 个阶段，平均等待分别为 114.7、206.1、407.3 步。筛选这些阶段会改变比较对象，故只作补充。</p></details>
+</section>
+<section id="tasks"><div class="mini">02　/　已有证据</div><h2>哪些任务的优势在两次比较中都出现？</h2>
+<p>在 22 项阶段探针里，有 4 项的 EMA-R 平均 BA 在开发组和旧种子组都高于两个对照。下表列出它们相对较强对照的领先幅度，单位为百分点。</p><div id="same"></div>
+<div class="line">新种子只做了 controlled。EMA-R 对随机赢 10/12，对定期赢 5/12，同时胜过两者 4/12。局部分支辨别的平均 BA 为 77.12%，定期 76.65%，随机 76.37%。此项在 7/12 个种子严格第一，另外两批均值未同时领先。</div>
+<details><summary>检查全部探针与各批次的分母</summary><div id="oldall"></div></details>
+<p class="foot">3 个开发种子参与选参。旧 12 个种子的末步成绩此前已看过。各阶段任务相互关联，探针数不能作为独立种子数。上次全新种子复核在 controlled 未达预定要求，不能据此主张普遍优于定期。</p></section>
+<section id="math"><div class="mini">03　/　从信号到任务</div><h2>每一个函数在回答什么？</h2>
+<p>前三步沿用先前冻结的模型和报警规则。曲线、任务缺口和恢复判定只做离线评价，真实切换点和标签均不进入在线决策。</p>
+<details open><summary>1　残差与 EMA-R · 当前的误差方向是否异常集中？</summary>
+<div class="calc">r = P( x̂ − x )　　R = ln [ max(λ<sub>max</sub>, 10⁻¹²) / 4 ]</div>
+<p>模型预测减去输入得到残差。controlled 直接使用 64 维，图像用按种子固定的像素投影到 64 维。前 20 批建立均值和协方差，随后用更新率 0.005 跟踪过去的误差。先用之前的参考计算信号，再把当前批次纳入参考，全程不传阶段标签。</p>
+<div class="calc">μ′ = 0.995 μ + 0.005 μ<sub>批</sub><br>Σ′ = 0.995 Σ + 0.005 Σ<sub>批，以 μ′ 为中心</sub><br>Σ<sub>正则</sub> = Σ + [0.1 × max(tr Σ, 10⁻⁶) / 64 + 10⁻⁶] I</div>
+<p>每行先减历史均值，再乘正则协方差的逆平方根。加上对角项能减轻小方差方向的数值放大。取最近 64 行白化残差，减去窗内均值，以 63 为分母求协方差并取最大特征值。每批 128 行，因此本实验的谱窗口实际是当前批次最后 64 行。历史信息还来自 EMA 和后续的统计窗口。</p>
+<p>沿用 MP 理论边缘 (1 + √(64/64))² = 4。取对数能保留未越过边缘的变化，4 是参照尺度。它不直接规定报警概率。</p>
+<p class="ex">最大特征值从 2 升到 4、8 时，R 依次为 −0.693、0、0.693。读数为正也可能不触发编辑。</p></details>
+<details><summary>2　持续上升与申请时刻 · 排除单次异常</summary>
+<div class="calc">S = [ min(b₁, b₂) − m ] / max(1.4826 × MAD, 10⁻⁶)</div>
+<p>每 10 步取一次块均值。b₁、b₂ 是最新两个块，m 是此前 20 个块的中位数，MAD 是这些块对中位数的绝对偏差中位数。取两块的较小值，要求连续两个块都偏高。用中位数和 MAD 减轻少数尖峰对历史基准的影响。1.4826 将 MAD 换到常用的正态尺度，极小值用于避免除零。</p>
+<p>S 严格超过 6.961766684440559才有资格确认。阈值取自 3,780 条历史校准读数的 99.9% 分位。只在重新低于或等于阈值后重新准备报警，确认后等待 100 步再申请，申请之间至少隔 320 步。等待给常规训练留出适应时间，间隔限制重复申请。确认时段为第 510–2700 步，申请范围为 610–2800 步，不作到期补发。历史校准分位只规定报警灵敏度，多个窗口有重叠，无法保证正式数据上的实际误报率。</p>
+<p class="ex">m = 0.10，MAD = 0.02，两块为 0.32 和 0.35，S ≈ 7.42。若第 1020 步满足可触发条件，则第 1120 步才申请。100 步由上轮选参确定。</p>
+<p>EMA-R 走完后只把申请总数 N 传给对照。定期在同一网格内等间隔居中安排，随机按独立种子抽取满足最小间隔的时刻。N = 2 时定期为 1160、2260 步。拒绝不补。三个方法全程总次数匹配，但任一个 500 步观察窗内的追加更新量可能不同。</p></details>
+<details><summary>3　训练目标与 P3 · 申请后是否应保留新增维度？</summary>
+<div class="calc">J = 高斯重构负对数似然 + 0.01 KL + 0.1 L<sub>sep</sub> + 0.1 L<sub>use</sub></div>
+<p>初始 4 维共享、4 维私有，K=1，每次只申请增加一个共享坐标。高斯项让模型重建输入。固定噪声尺度后，平方误差的权重在各组一致。重构项为每样本对各输入维的 [ (x̂ − x)² / (2σ²) + ln(σ√(2π)) ] 求和，再取批均值，σ=0.1。KL 约束潜分布，共享先验在单节点时为零均值、标准差 0.1，采用采样估计，私有先验为标准正态。分离项约束共享与私有均值之间的交叉协方差，使用项约束节点使用不足。单节点责任度总是 1，使用项实际为零。这套模型和损失沿用历史主动实验。为隔离申请时机，这轮只让模型增加共享维数，没有搜索拓扑或重新调整损失权重。</p>
+<p>分离项将两组均值交叉协方差的平方和除以各组总方差的乘积，两边各加 10⁻⁶。日常训练以 0.05 更新历史矩，验收按当前批计算。主训练 3000 步，Adam 学习率 0.001，每批 128。候选与不扩维分支从同一快照出发，各用 20 步、每批 64、学习率 0.00025 预热，均使用相同的 512 行预热池和另一个独立 512 行验收池。取编辑前与预热不扩维中损失更低的分支作参照，防止把多训练 20 步的收益误判为结构收益。</p>
+<div class="calc">G = min(J<sub>编辑前</sub>, J<sub>等预算不扩维</sub>) − J<sub>扩维</sub><br>U = [ln((d+2)/(d+1)) + (3h+2) ln(2048)/2] / 2048<br>仅当 G &gt; 0.00016 × U 才保留扩维</div>
+<p>d 是当前共享维数。h 是网络投影宽度，由原骨干决定。controlled 取 128，CIFAR 和 Shapes3D 取 4096，dSprites 取 8192。两个后验头各增加 h+1 个系数，解码器增加 h 个有效系数。单节点时图编码不变。2048 是原 P3 参考尺度。0.00016 = 0.01 × 2048 / (1000 × 128)，将一次性容量成本按名义阶段摊分，属于经开发筛选的工程假设。P3 在验收时只扣一次。被拒后仍部署预热过的不扩维分支。</p>
+<p class="ex">controlled 中 d=4、h=128 时，门槛约为 0.000115。G=0.00008 时拒绝，G=0.00014 时保留。图像的 h 不同，同一公式下 CIFAR 和 Shapes3D 的首次门槛约为 0.00366，dSprites 约为 0.00732。</p>
+<h3>验收门槛真的改变过决定吗？</h3>
+<p>对 12 个旧种子逐笔复核。原档案有 281 次的旧门槛字段为 0。原程序允许复用逐次决定与新门槛完全兼容的轨迹。本轮用非零门槛检验全部 327 次，逐次决定均相符。其中 24 次在同一候选下会因加入 P3 而放弃收益很小的扩维，这 24 次都来自非零门槛记录。</p>
+<div class="scroll"><table><thead><tr><th>触发方式</th><th>申请</th><th>保留</th><th>正收益但被门槛挡下</th><th>全程额外更新</th></tr></thead><tbody>
+<tr><th class="e">EMA-R</th><td>109</td><td>54</td><td>10</td><td>4360</td></tr>
+<tr><th class="p">定期</th><td>109</td><td>58</td><td>10</td><td>4360</td></tr>
+<tr><th class="r">随机</th><td>109</td><td>55</td><td>4</td><td>4360</td></tr>
+</tbody></table></div>
+<p class="ex">在 controlled 的 mixed_harmonics、种子 26301 中，EMA-R 第 2150 步确认，2250 步申请。扩维的 J 为 −86.386444，等预算不扩维为 −86.386429，G 只有 0.0000153，低于 0.0001150，最终保留不扩维分支。</p><p>24 次中有 22 次在 controlled，2 次在 dSprites。此处仅比较当次相同候选是否通过，若取消惩罚，后续模型和报警也可能改变。这个计数无法回答整条无惩罚轨迹的最终表现。<a href="../evidence/gate_ledger.csv">核对 327 次验收记录</a></p></details>
+<details><summary>4　等待占比和 BA · 快与好分别怎样算？</summary>
+<div class="calc">等待占比 = (本阶段首次申请步 − 阶段首步) / 本阶段总步数<br>BA = 100 × 各类召回率的平均数</div>
+<p>本阶段没有申请时，等待占比记 100%。先对同一训练条件的两次切换等权平均。controlled 还要在同一种子内等权平均两种生成器。首次申请发生在切换首批时，等待为零。每条轨迹的申请次数在全程结束后才知道。这是按次数事后匹配的时机对照，衡量申请速度，没有控制误报率。</p>
+<p>冻结编码器，把共享与私有后验均值拼接，独立拟合线性分类器。用 512 个训练样本标准化和拟合，在 256 个验证样本上按交叉熵从 0.0001、0.001、0.01 中选 L2，在固定的 512 个评分样本计算 BA。每次重新拟合，衡量表征能被读出多少。标签不影响主模型。各任务先分别计算，继而等权平均，避免样本多的类别主导分数。比如两类中答对 90/100 和 5/10，BA 是 (90% + 50%)/2 = 70%。</p></details>
+<details open><summary>5　新增的恢复测量 · 分清保持、恢复和新阶段学习</summary>
+<div class="calc">Bᵢ = 第 i 个旧探针在切换前最后一步的 BA<br>D(k) = Σᵢ max(Bᵢ − BAᵢ(k), 0) / 旧任务数<br>平均缺口 = [Σ 相邻两点缺口均值 × 间隔步数] / 500</div>
+<p>切换到 S2 时，用 S1 的同一批样本衡量旧能力。进入 S3 时，旧任务包括 S1 和 S2。每项先取正缺口，防止一项提高掩盖另一项下降。以切换前一步为 k=0，首批更新后为 k=1，然后从 50 步到 500 步每 50 步测一次，以梯形法估计累计缺口面积。平均缺口越小越好，和旧任务绝对 BA 一起看，避免起点低的模型占便宜。</p>
+<p class="ex">两个任务从 90%、80% 变成 86%、85%。第一个掉 4 点，第二个升 5 点，平均缺口是 (4+0)/2 = 2 点。如果 100 步时缺口为 4 点，150 步时为 2 点，这段贡献 150 点·步，也就是对 500 步平均缺口贡献 0.30 点。</p>
+<p>另用每 50 步的规则网格判定恢复。连续两次 D &gt; 2 点算确认持续困难，之后连续两次 D ≤ 2 点才确认恢复，取第二次的步数。未出现持续困难单列，500 步内未确认恢复记为截至观察结束尚未恢复。2 点是本轮预先选定的描述性门槛。在完全均衡的 512 个评分样本上，相当于约 10 个样本的净变化。连续两次才确认可过滤单点波动，另检查 1 点、5 点。它不具有统计显著性含义。</p>
+<p>切换首步随种子改变，按各自真实切换点对齐。新阶段探针从到达后第一步测量，报告 1–500 步平均 BA 和实际曲线。初次出现的任务没有切换前基准，低分不能直接算成遗忘。三组若在窗口里都未扩维，也保留在主分析中。</p></details></section>
+<section id="recover"><div class="mini">04　/　新测量</div><h2>切换后的 500 步</h2><div id="live"></div></section>
+<section id="download"><h2>可核查记录</h2><div class="links"><a href="../evidence/timing_summary.csv">原响应速度</a><a href="../evidence/task_means.csv">22 项探针均值</a><a href="../evidence/budget.csv">申请与计算</a><a href="../evidence/gate_ledger.csv">编辑惩罚核对</a><a href="../protocol/design.json">恢复评价方案</a><a href="../protocol/cohort.json">复现清单</a></div><div id="newlinks" class="links"></div>
+<p class="foot">本轮以此前已知末步结果的模型做探索性复现。逐步重放、校验终点哈希，只有三种方式和所需生成器全部合格才计入。完整模型试验和末步审计文件保留在原目录。</p></section>
+<footer>SOMA · EMA-R　/　切换标签仅供离线分析　/　相同申请次数不保证运行秒数一致</footer>
+</main><script id="payload" type="application/json">@@DATA@@</script><script>@@SCRIPT@@</script></body></html>

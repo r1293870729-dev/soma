@@ -1,0 +1,1 @@
+{"protocol":"6935ff4b339f1fa5fba34d399dade012cdf0c70ae1bd2188d14b53a3d4d5c19c","terminal_digests":180,"covered_main_steps":540000,"computed_main_steps":392470,"matched_groups":48,"requests_per_method":{"ema_R":109,"periodic":109,"random":109},"unique_checkpoints":3729,"positions":4320,"task_scores":19728,"class_ratios_checked":200988,"native_traces":true}

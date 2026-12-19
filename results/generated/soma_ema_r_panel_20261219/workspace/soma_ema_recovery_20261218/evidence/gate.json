@@ -1,0 +1,1 @@
+{"total":327,"cut0":281,"mismatch":281,"flips":24,"keeps":167,"method":{"ema_R":{"n":109,"kept":54,"flips":10},"periodic":{"n":109,"kept":58,"flips":10},"random":{"n":109,"kept":55,"flips":4}}}

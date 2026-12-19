@@ -1,0 +1,43 @@
+{
+  "title": "SOMA EMA-R · 切换后 500 步的多任务恢复效率",
+  "status": "Exploratory paired replay. Registered locally before measuring intermediate outcomes. Previous final and timing results are known. No retraining for selection or use of probe scores to guide editing.",
+  "source": [
+    "soma_ema_common_20261216",
+    "soma_ema_p3_20261218",
+    "soma_ema_p3_probe_audit_20261218"
+  ],
+  "policy": {
+    "id": "up100",
+    "lambda": 0.00016,
+    "H": 6.961766684440559,
+    "delay": 100,
+    "arms": [
+      "ema_R",
+      "periodic",
+      "random"
+    ],
+    "mode": "Only EMA-R receives residuals as a trigger. Controls' deterministic schedules depend solely on source, seed & natural number of requests. No deadline. Match attempts not accepts. Non-edit branch still gets 20 warm steps."
+  },
+  "origin": "tau is the first batch of the new stage. k=0 is the checkpoint after tau-1, before arrival. k>0 means after k new-stage main updates; if a request occurs at that step the deployed warm-up branch is part of the checkpoint. Pair on exposure to main stream. Reconcile extra updates inside windows.",
+  "grid": [
+    0,
+    1,
+    50,
+    100,
+    150,
+    200,
+    250,
+    300,
+    350,
+    400,
+    450,
+    500
+  ],
+  "endpoint": "Independently refit the same fixed linear probes at each measured checkpoint. Old sets: all prior stages, unchanged data/roles/classes. New stage: the arriving stage only, from k=1. No changing the backbone. Scores are terminal protocol probe BA in percentage points. The same fixed probe pools are used for post hoc diagnostics and cannot be claimed as new held-out tests.",
+  "primary": "Per task baseline B is the last pre-change score for this arm on this prior task. D(k) = mean_old max(B-BA(k),0), D(0)=0. Primary: trapezoidal integral of D on the measured grid [0,500] / 500, in points. No compensation by improved tasks. Smaller better. A non-dropping trajectory stays in the average.",
+  "secondary": "Report absolute time-averaged BA of old tasks, time-average of arriving-stage BA from k=1 through 500, and all-seen tasks, plus BA at 1/50/100/200/500. Equal task weights, stage pools fixed. All performance summaries are about frozen-encoder linear decodability. At each checkpoint fit each head anew. They do not test a single frozen classifier or future labels.",
+  "time_rule": "Use the regular 50-step grid only. A sustained difficulty is two consecutive values D>2.0 pp. Its confirmation is the second observation. Recovery = first subsequent pair D<=2.0 after confirmation, timed at the second observation. Report both from switch and from confirmation. No sustained difficulty, recovered, and not yet recovered by 500 are distinct. For the latter, time censored, not set to 500. No-droppers never assigned zero recovery time. Threshold 2 pp is a descriptive effect size ~10 net correct of 512 under balance, not an SE bound. Fixed sensitivity thresholds 1 and 5 pp.",
+  "aggregation": "Average tasks before computing area. Average the two transitions and both controlled generators within seed. Average equally over seeds within datasets; across datasets use equal means. Strictly better than both by >1e-9 (roundoff); ties separate. Use all three strategies; no cherry-picking by accepted edit, prior competence, difficulty or recovery. Only matched completed triplets. Preserve sign counts and report effect on level as well as on relative loss. Main criterion is a smaller average old deficit, not detection rate or peak height.",
+  "checks": "Match every observed training step, data order and exact terminal model digest with the archived run, use identical evaluation pools and same probe recipe. Cache shared chronological prefixes and identical snapshots. Fail closed on mismatch. No imputation of intermediate BA from MSE or endpoints.",
+  "limits": "Fixed replay of previously analyzed training seeds. Existing image pools and probe samples may recur between stages in the same role. Scope excludes new held-out test claims, comparison to never requesting edits and causal effects of acceptance alone. Same number of full-trajectory opportunities may still produce different warm step counts inside each window."
+}
