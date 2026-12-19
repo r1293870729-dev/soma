@@ -1,0 +1,60 @@
+{
+  "study": "EMA-R / nonzero P3, development 2026-12-18",
+  "base": "soma_ema_common_20261216",
+  "prior": "Existing 3 development and 12 replication seeds were previously seen. None is fresh evidence.",
+  "controlled": [
+    "product_fourier",
+    "mixed_harmonics"
+  ],
+  "datasets": [
+    "controlled",
+    "cifar",
+    "dsprites",
+    "shapes3d"
+  ],
+  "dev": [
+    9001,
+    9002,
+    9003
+  ],
+  "holdout": [
+    48101,
+    48102,
+    48103,
+    48104,
+    48105,
+    48106,
+    48107,
+    48108,
+    48109,
+    48110,
+    48111,
+    48112
+  ],
+  "model": "Frozen b0, dc=dr=4, K=1, fixed Gaussian sigma=.1, KL=.01, sep/use=.1, unchanged 3000x128 updates. Within-dataset backbone equal, not across domains. Each check uses both matched 20x64 warm and independent 512-row eval, do not use labels for decisions.",
+  "decision": "Accept iff G/U > lambda with U=original, unscaled P3 >0. G=min(Jpre,Jwarmed_null)-Jgrow. Strict >. No forced edits. If rejected deploy warmed null, keep monitoring actual state.",
+  "primary": "Natural no deadlines. Match N incl rejections only, common 610..2800 step lattice, min spacing 320. Fixed order of seeds and independent random as in prior. Candidate timing (up or two-sided) x (100,20,0); 100 old, 20 two 10-step blocks, 0 immediate. Both score threshold historical 99.9th percentile of max(rise,fall). EMA-R only, role restrictions unchanged.",
+  "thresholds": "First map all positive lambda intervals at up100 on controlled, never use interval endpoints as hyperparameters. Evaluate practical designs using the same discretization across domains. Reuse a trajectory only when every event and prior decision matches. Re-train all changed paths through terminal scoring.",
+  "tiers": [
+    {
+      "id": "reference",
+      "lambda": 1
+    },
+    {
+      "id": "KL",
+      "lambda": 0.01
+    },
+    {
+      "id": "one_stage",
+      "lambda": 0.00016
+    },
+    {
+      "id": "full_run",
+      "lambda": 0.00005333333333333333
+    }
+  ],
+  "rationale": "original P3 full unit, KL weight for P3 units, or 1% KL rate with the one-off original P3 numerator spread over a nominal 1000 or 3000 steps x128 sample presentations. Exposures are not independent n. Development heuristics, not calibrated evidence. No per-domain coefficient.",
+  "order": "controlled then CIFAR then dSprites then Shapes3D. Full cross-dataset primary diagnostic up100 at one_stage regardless of early elimination. Other configurations can be pruned after any dataset fails. At least one accepted edit in each arm per dataset (to exclude all-reject wins); EMA mean BA must strictly beat both each dataset. Rejection still counts. No adjusting this requirement from results. Among qualifiers maximize minimum paired mean margin; tie prefer fewer extra updates then list order.",
+  "metric": "Same original terminal BA, arithmetic within tasks then renderers then seeds. Also report accepted/request, final width, extra updates and validation MSE. Never discard failures or seeds.",
+  "replication": "If a single winner found lock it and check once with fresh seeds above. No tuning on them. Need all eight margins positive and exact one-sided paired sign test p<=.05/8 each. Independent training seeds but underlying images reused."
+}

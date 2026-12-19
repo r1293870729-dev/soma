@@ -1,0 +1,24 @@
+{
+  "title": "Matched timing with an auxiliary deterministic latent readout. Controlled CPU pilot, 2026-12-18.",
+  "aim": "Is a new direction useful after the old coordinates have been given their own chance to fit residuals? Is waiting for a trigger better than both matched clocks?",
+  "scope": "One no-edit K=1 shared 4+4 SOMA per stream, 3000 genuine updates, no online labels. Optional edits append mean coordinates and a linear residual correction at inference only. Open loop, no effect on backbone, optimizer or later alarms. No conclusions on full closed-loop Grow.",
+  "sampling": "All seeds 67101..67112 inclusive. Two controlled generators product_fourier/mixed_harmonics averaged within seed. No reuse of P3 cohorts. Fresh data roles from the same generators. Frozen timing, no selection of seeds, losses, or delays after scoring.",
+  "policies": "Primary up100 (historical alarm followed by 100 steps). Prespecified sensitivity up0. Each uses matched counts including all rejections, 610..2800 with gap >=320, no deadlines. Pair random and periodic by number only. No editing is the fourth arm.",
+  "operation": "One optional residual head. Keep current, reset, refit a decoder correction using original latents, or add 1/2/4/8 deterministic latent coordinates using encoder state unexplained by the original posterior means. Replaces the optional head at an accepted change. Regression learned on candidate-warm only using offline-free data at t-210,t-200,t-10,t. Held-out candidate-eval at those same times, disjoint IDs, independent fitting/selection/confirmation. No warm update to the common parent. Stored heads follow the live encoder.",
+  "gate": "Split evaluation equally within each of the four arrival batches. Select on one half, prefer least capacity within 1 paired SE of best penalized reconstruction. Confirm against keeping the previous head, no edit, and decoder-only for growth on second half with > 2 paired SE. Otherwise retain. Per observation Gaussian NLL of mean reconstruction with constant dropped, no change to VAE posterior. Positive P3-style cost on parameter counts of separate deterministic head. SE is a conservative development rule, no significance claim.",
+  "cost": {
+    "nref": 2048,
+    "coefficient": 0.00016,
+    "sigma": 0.1,
+    "ranks": [
+      0,
+      1,
+      2,
+      4,
+      8
+    ]
+  },
+  "primary": "Step 3000 terminal equal-task BA using the six original probes and their original L2/solver settings. For each seed average both sources first. Require both mean differences >0 and one-sided exact paired signs vs random and periodic with family threshold .05/2. All tied outcomes retained, ties removed only for sign test.",
+  "diagnostics": "Probe BA for the new-stage tasks 100 and 200 steps after each switch, before averaging across the two switches. Mean reconstruction on all three held-out stages at 3000, number of accepted changes and ranks. Show every arm. Separate quick matched decoder-only and no-edit evaluations. Do not select a new primary outcome or re-fit from test labels.",
+  "status": "Fixed in a local file while common no-edit parents were being generated, before estimating any new task outcomes. This is an exploratory experiment, not a public preregistration."
+}

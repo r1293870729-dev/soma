@@ -1,0 +1,74 @@
+{
+  "hashes": {
+    "protocol/plan.json": "5178f5ebc165b669147ea4d23498a3d7f5cf017bbeb9f8058762eb0e8462677f",
+    "protocol/replication_lock.json": "4c9856db68abc3122300d02ceeaa91cbb585763a5dc16331d9910bfd531f9ed8",
+    "protocol/confirmation.json": "e7dc4738da7f29562f7587697a7164bab5e7e0f54078f66bc09ac2a88357d87c",
+    "protocol/winner.json": "ba70edd4dc1d97791573530d7e1c7d237ca9ed4e1fea2ee78493913bd82fbec4",
+    "reports/trajectories.csv": "5e433e9a38d5e4da870cd8bf4524a4838afc1cc230d9182e0f2b9a772ee7dec4",
+    "reports/summary.csv": "7c4c9d21b91795a517a2cd6360b6200475c030e186f2ba54c633935197ffdeb3",
+    "reports/paired.csv": "ad88b5b72f4edf6af3d71381ad4a5adbc55805429ded8139fafe99529a24a98d",
+    "reports/screen.csv": "18a89ce3713ea3758debf7a1dec55acaa9874496a8930d753f3439a040cca8fa",
+    "reports/controlled_intervals.csv": "4183671dbe5f81cbdfdf206f5bf5d1b688e7bf7a4e67b28ddfebbcb31340160d",
+    "reports/decisions.csv": "5efecc665f5f2e2f2c627888bbc0b9c5d2ecdcb5c96840fe9dfd78be4140daba",
+    "reports/branch_changes.csv": "dfbd0b3514d7d9de3df318b0e35daa9556fb04092e8f6a37e225aee5660ec096",
+    "reports/penalty_effect.csv": "503deb5596bf2f19205d175d37d09f6a045a32fed3358f086b3ac1d0e08d0f0e",
+    "reports/timing_check.csv": "215318358e10eb7746132c621346966ab15dc03b829479ddfaddc7cc2959f141",
+    "reports/verified.json": "22104ebfae7bf69ce792fbe783f5d8eaf843ef516803b0d327f25449a03445df"
+  },
+  "audit": [
+    {
+      "sample": "dev",
+      "dataset": "controlled",
+      "records": 18,
+      "decisions": 36
+    },
+    {
+      "sample": "dev",
+      "dataset": "cifar",
+      "records": 9,
+      "decisions": 9
+    },
+    {
+      "sample": "dev",
+      "dataset": "dsprites",
+      "records": 9,
+      "decisions": 18
+    },
+    {
+      "sample": "dev",
+      "dataset": "shapes3d",
+      "records": 9,
+      "decisions": 18
+    },
+    {
+      "sample": "used",
+      "dataset": "controlled",
+      "records": 72,
+      "decisions": 144
+    },
+    {
+      "sample": "used",
+      "dataset": "cifar",
+      "records": 36,
+      "decisions": 36
+    },
+    {
+      "sample": "used",
+      "dataset": "dsprites",
+      "records": 36,
+      "decisions": 72
+    },
+    {
+      "sample": "used",
+      "dataset": "shapes3d",
+      "records": 36,
+      "decisions": 75
+    },
+    {
+      "sample": "fresh",
+      "dataset": "controlled",
+      "records": 72,
+      "decisions": 144
+    }
+  ]
+}

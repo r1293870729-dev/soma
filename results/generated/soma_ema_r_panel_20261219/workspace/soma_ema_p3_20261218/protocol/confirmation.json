@@ -1,0 +1,7 @@
+{
+  "intent": "Only one final candidate from development, chosen automatically following plan.json. No tuning on these fresh seeds. The archival 26301..26312 diagnostic does not participate in choice.",
+  "criterion": "Use controlled first (the two generators average within each seed), then CIFAR, dSprites, Shapes3D. Use all twelve paired seeds in each attempted dataset. A strict EMA-R lead in both unrounded mean differences and exact 1-sided paired sign tests p <= 0.00625 in both comparisons is needed per dataset. If a dataset fails after 12, the conjunction is impossible; report that dataset and stop before further GPU use. No optional selection of winners or smaller subsets, no other candidate on these seeds.",
+  "scope": "Additional resource-saving rule specified before any 481xx result. Missing domains under the futility rule are not tests or wins. Qualification and replication are distinct. No claim about deployment with unknown future number of requests.",
+  "timing": "N determined online by EMA-R. Controls receive N only + independently seeded legal schedule. Branch checkpoint provenance kept. 0 tied differences excluded, all ties => p=1.",
+  "seeds": "48101 through 48112 inclusive, shifted data schedules from SHA-256('r12-locked-{seed}-{transition index 0 or 1}')."
+}

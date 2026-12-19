@@ -1,0 +1,63 @@
+{
+  "raw_checks": {
+    "terminal": 297,
+    "probes": 1692,
+    "events": 552,
+    "old_cut_field_differs": 360,
+    "growth": 225,
+    "hold_20_steps": 327,
+    "blocked_by_charge": 52
+  },
+  "paired_source_groups": 99,
+  "checked": "OK 297 terminal entries, 552 requests",
+  "same_signature_reproduction": true,
+  "base_pack_prior_rules": 16,
+  "candidates": 24,
+  "qualified": [
+    [
+      "up100",
+      0.00016
+    ],
+    [
+      "up100",
+      5.333333333333333e-05
+    ]
+  ],
+  "tiers_exact_same_models": [
+    44,
+    45
+  ],
+  "evaluated_domains": {
+    "1": 12,
+    "4": 2,
+    "2": 2,
+    "3": 8
+  },
+  "dev_selection": "up100",
+  "changes_vs_zero_cost": {
+    "dev_controlled": 5,
+    "dev_cifar": 0,
+    "dev_dsprites": 0,
+    "dev_shapes3d": 1,
+    "used_controlled": 21,
+    "used_cifar": 0,
+    "used_dsprites": 2,
+    "used_shapes3d": 0
+  },
+  "strict_wins": {
+    "dev": 9,
+    "used": 14,
+    "fresh": 4
+  },
+  "origins": {
+    "('dev', 'natural')": 39,
+    "('dev', 'new_branch')": 6,
+    "('used', 'natural')": 157,
+    "('used', 'new_branch')": 23,
+    "('fresh', 'new_branch')": 72
+  },
+  "plan_sha": "5178f5ebc165b669147ea4d23498a3d7f5cf017bbeb9f8058762eb0e8462677f",
+  "replication_lock_sha": "4c9856db68abc3122300d02ceeaa91cbb585763a5dc16331d9910bfd531f9ed8",
+  "hash_off_event": "9acbb585e53175328a04a83894d9d0193ecd5120dd812d01ac3893a9c82078f3",
+  "off_event_in_frozen_files": true
+}

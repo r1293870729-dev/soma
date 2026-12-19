@@ -1,0 +1,15 @@
+# Restrict this report site to its public landing page and the standalone EMA-R dashboard.
+title: SOMA
+exclude:
+  - "*.md"
+  - multi_loss
+  - review_20261108
+  - AUTHOR_DECISIONS.md
+  - B_FINAL_CODE_README.md
+  - CODE_UPLOAD_STATUS_20261108.md
+  - DELIVERY_STATUS.md
+  - EXPERIMENT_AUDIT.md
+  - EXPERIMENT_PLAN.md
+  - PROJECT_STRUCTURE.md
+  - PROTOCOL_CONFLICTS.md
+  - TASK_STATUS.md

@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>SOMA · 固定两次扩维的成本与成绩</title>
+<style>
+:root{color-scheme:light;--bg:#f3f6f6;--card:#fff;--ink:#152f3a;--minor:#4f656e;--line:#d9e3e5;--light:#ecf2f4;--teal:#006b60;--tint:#e4f4ef;--warm:#924310;--sun:#fff0df;--blue:#2e5891;--violet:#755793;--hero:#103541;--focus:#2286bf}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0e191e;--card:#172930;--ink:#edf5f6;--minor:#b4c9cf;--line:#365059;--light:#20383f;--teal:#74dfc6;--tint:#173f3d;--warm:#ffc187;--sun:#462e1b;--blue:#95c7ff;--violet:#d7afff;--hero:#112b33;--focus:#86d1fa}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}
+main,.inner{width:min(1100px,94%);margin:auto}header{background:var(--hero);color:#f6fcfd;padding:25px 0 22px}
+.kicker,.num{font-size:12px;font-weight:650;letter-spacing:1.4px;color:var(--teal)}.kicker{color:#8be0cd;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(24px,3.2vw,35px);line-height:1.35;letter-spacing:.01em;margin:9px 0}header p{color:#d3e8e9;max-width:900px}
+nav{display:flex;flex-wrap:wrap;gap:7px;padding:15px 0}button,select{appearance:auto;cursor:pointer;color:var(--ink);border:1px solid var(--line);border-radius:8px;background:var(--card);font:inherit;line-height:1.5;padding:7px 13px;min-height:39px}
+button:hover,select:hover{border-color:var(--teal)}button[aria-pressed="true"]{background:var(--tint);border-color:var(--teal);color:var(--teal);font-weight:650}
+nav button{color:var(--minor);background:transparent;border-color:transparent;font-weight:550}
+nav button[aria-pressed="true"]{color:var(--card);background:var(--teal)}:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+section,.card{background:var(--card);padding:21px 24px;border:1px solid var(--line);border-radius:13px;margin-bottom:15px;min-width:0}
+h2{font-size:21px;line-height:1.45;margin:3px 0 9px}h3{font-size:16px;margin:8px 0}
+p+p{margin-top:10px}b,strong{font-weight:650}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px}
+.stats div{padding:13px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.stats strong{font-size:clamp(20px,2.8vw,26px);line-height:1.45;display:block}
+.stats span,small,.sub,figcaption{font-size:13px;color:var(--minor)}.stats span{display:block}
+.filters{display:flex;align-items:end;gap:12px 18px;flex-wrap:wrap;margin:9px 0 15px}
+.filters label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--minor);flex:1 1 120px}
+.filters label:first-child{flex:1.6 1 190px}
+select{width:100%;font-size:15px}
+.fhead{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:0 12px}
+.call,.math,.plain{padding:12px 15px;background:var(--tint);border-radius:9px;color:var(--teal);margin:12px 0}
+.amber{color:var(--warm);background:var(--sun)}.plain,.math{background:var(--light);color:var(--ink)}
+.math{font:16px/1.85 ui-serif,Georgia,"PingFang SC",serif;overflow-wrap:anywhere}
+.good{background:var(--tint);color:var(--teal);font-weight:650}.neg{color:var(--warm)}.pos{color:var(--teal)}
+.wrap{overflow-x:auto;margin:9px 0 6px}table{border-collapse:collapse;text-align:right;white-space:nowrap;width:100%;font-size:14px}
+td,th{padding:10px 11px;border-bottom:1px solid var(--line)}th{background:var(--light);font-weight:580;color:var(--minor);font-size:13px}
+th:first-child,td:first-child{text-align:left}td{vertical-align:top}tr:last-child td{border-bottom:none}td span{display:block}
+.prose{white-space:normal;text-align:left}.prose td:first-child{font-weight:550;width:18%}.prose td:nth-child(2){width:34%}.prose td:last-child{color:var(--minor)}
+details{margin-top:13px}summary{cursor:pointer;font-weight:600;color:var(--teal)}
+[hidden]{display:none!important}
+#time{margin:12px 0 4px;min-height:100px}#time svg{width:100%;display:block;overflow:visible}
+#time text{font-family:inherit;font-variant-numeric:tabular-nums}
+.line{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:1px solid var(--line);padding:7px 0}
+.line:last-child{border:none}.line>span{color:var(--minor)}.line b{font-size:15px}.big{font-size:25px;font-weight:650;margin:4px 0 9px}
+.tag{font-size:13px;color:var(--teal);background:var(--tint);padding:5px 9px;border-radius:7px;white-space:normal}
+.budget{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}.space{flex:1}
+footer{margin:18px auto 40px;border-top:1px solid var(--line);padding:14px 0;color:var(--minor);font-size:12px;overflow-wrap:anywhere}footer button{font-size:13px}
+@media(max-width:720px){body{font-size:14px}.split{grid-template-columns:1fr;gap:0}.stats{grid-template-columns:1fr 1fr;gap:8px}section,.card{padding:15px}td,th{padding:8px;font-size:13px}.prose{min-width:515px}.filters{gap:8px}select,button{min-height:42px;font-size:16px}.filters label:first-child{flex-basis:100%}nav{display:grid;grid-template-columns:1fr 1fr;gap:5px}nav button{font-size:14px;padding:6px 4px}h2{font-size:19px}.kicker{letter-spacing:.6px}.stats div{padding:10px}.stats span{font-size:12px}.math{font-size:15px}.line b{font-size:14px}}
+@media print{body{font-size:11pt}header{background:none;color:black}header p,.kicker{color:#373737}nav,footer button{display:none}.tab[hidden]{display:block!important}section,.card{break-inside:avoid}table{font-size:10pt}.wrap{overflow:visible}}
+</style></head>
+<body>
+<header><div class="inner"><div class="kicker"><span>SOMA　 /　固定两次扩维</span><span>开发组　·　9001 / 9002 / 9003</span></div>
+<h1>扩维时机、惩罚与下游表现</h1>
+<p>每条轨迹必须增加两个共享维度。三种方法只决定何时增加，模型最终都到 10 维。训练保留 KL 和分离正则，扩维时实际扣分为 0。</p></div></header>
+<main>
+<nav aria-label="面板视图">
+<button type="button" data-tab="case" aria-pressed="true">逐次查看扩维</button>
+<button type="button" data-tab="cost" aria-pressed="false">惩罚怎么算</button>
+<button type="button" data-tab="params" aria-pressed="false">参数与设置依据</button>
+<button type="button" data-tab="scores" aria-pressed="false">四组成绩与复核</button>
+</nav>
+<noscript>请在允许使用本地脚本的浏览器中打开，才能切换数据和查看实测值。</noscript>
+<div id="case" class="tab">
+<div class="stats">
+<div>固定预算<strong>8 → 9 → 10</strong><span>共享 4 → 6，私有始终 4</span></div>
+<div>实际 P3 扣分<strong class="pos">0</strong><span>全部数据源的系数都为 0</span></div>
+<div>执行扩维<strong>90 / 90</strong><span>45 条轨迹，各 2 次</span></div>
+<div>其中短期收益为负<strong class="neg">38 次</strong><span>收益只记录，未用于验收</span></div>
+</div>
+<section>
+<div class="fhead"><h2>选一条轨迹，查看当时的决策</h2><span class="sub">四数据集 · controlled 有两种生成器</span></div>
+<div class="filters">
+<label>数据来源<select id="source"><option value="product_fourier">controlled · 乘积傅里叶</option><option value="mixed_harmonics">controlled · 混合谐波</option><option value="cifar">CIFAR / CIFAR-C</option><option value="dsprites">dSprites</option><option value="shapes3d">Shapes3D</option></select></label>
+<label>种子<select id="seed"><option>9001</option><option>9002</option><option>9003</option></select></label>
+<label>触发方式<select id="arm"><option value="ema_R">EMA-R</option><option value="periodic">定期</option><option value="random">随机</option></select></label>
+<label>扩维次序<select id="which"><option value="1">第 1 次 · 8 → 9</option><option value="2">第 2 次 · 9 → 10</option></select></label>
+</div>
+<div class="call" id="decision" aria-live="polite"></div>
+<div class="split">
+<div><h3>结构成本</h3><div id="unit"></div></div>
+<div><h3>独立评估池上的拟合损失 J</h3><div id="gain"></div></div>
+</div>
+<p class="plain" id="verdict"></p>
+<p class="sub">G = min(扩维前 J，同预热不扩维 J) − 扩维后 J。高斯负对数似然含常数，允许出现负值。三项均用同一批评估样本，J 越小越好。</p>
+</section>
+<section>
+<div class="fhead"><h2>同一批数据，三个扩维时刻表</h2><span class="tag" id="schedule"></span></div>
+<figure><div id="time"></div><figcaption>横轴为主训练步。竖虚线标出实际切换，空心点表示 EMA-R 确认上升，实心圆表示扩维，方块表示截止兜底。切换标记只供事后核对。</figcaption></figure>
+<div id="times" class="wrap"></div>
+<p class="sub">每次扩维在该步主训练更新之后发生。BA 是第 3000 步的任务平均平衡准确率。验证 MSE 按三个阶段等权平均，使用后验均值重构。</p>
+<details open><summary>查看这次触发的分数</summary><div id="signal"></div></details>
+</section>
+<section>
+<div class="fhead"><h2>扩维当步的训练损失</h2><span id="losstag" class="tag"></span></div>
+<p>以下数值来自当步主训练批次。上方的三个 J 使用独立评估池，样本和计算时点都不同。</p>
+<div id="train" class="wrap"></div><p id="traintext" class="sub"></p>
+<details><summary>展开当前轨迹的分任务得分与验证误差</summary><div id="tasks" class="wrap"></div><p id="mse" class="sub"></p></details>
+</section>
+</div>
+<div id="cost" class="tab" hidden>
+<section>
+<div class="num">01　扩维时的结构成本</div>
+<h2>先计算容量增量，实际扣分再乘以零</h2>
+<p>初始只有一个节点，整个实验保持 K=1、E=0。每次 Grow 给共享潜变量 c 新增一维。图结构保持不变，图描述长度差为 0。固定预算组仍然记录 P3 的单位成本。</p>
+<div class="math">U(d,h) = [ ln((d+2)/(d+1)) + (3h+2) × ln(2048)/2 ] / 2048<br>实际扣分 C = λ<sub>eff</sub> × U(d,h) = 0 × U(d,h) = 0</div>
+<div class="wrap" id="unitTable"></div>
+<p class="sub">U 取自实际运行日志，保留 8 位小数。两次增加共享维度时，d 依次为 4 和 5。h 是解码器首个线性投影的输出宽度。</p>
+<h3>为什么单位成本相差这么多？</h3>
+<p>新增共享维度需要编码器额外预测均值和对数方差，各增加 h 个权重和 1 个偏置。解码器的直接潜变量输入再增加 h 个有效权重。因此容量估计为 2(h+1)+h=3h+2。单节点时居中节点向量为零，另外两路图输入也为零，容量估计没有把它们当作有效自由度。</p>
+<p>ln((d+2)/(d+1)) 是宽度代价 ln(1+d) 的增量。ln(2048)/2 按历史 P3 的方式折算每个自由度的代价，2048 是沿用的参考规模。当前每次真正用于评估的是 512 行，二者用途不同。这个公式是一种容量近似，未经本实验验证为最优惩罚。</p>
+<p class="call"><b>为什么 λ 设为 0？</b> 这轮要固定最终容量，避免某种方法仅因少扩了一维而落后。三个触发组都直接保留扩维分支，代码跳过了收益验收。即使某次 G 小于零，结果仍然是扩维。</p>
+<p>因此，单独把乘数改为正值、同时保持强制扩维的执行逻辑，不能检验惩罚的效果。若要验证 P3，需要另设允许拒绝的对照并报告接受数、末维和计算量。</p>
+</section>
+<section>
+<div class="num">02　训练中持续生效的约束</div>
+<h2>每个训练批次优化什么？</h2>
+<div class="math">J = L<sub>rec</sub> + 0.01 (KL<sub>c</sub> + KL<sub>r</sub>) + 0.1 L<sub>sep</sub> + 0.1 L<sub>use</sub></div>
+<div class="wrap"><table class="prose"><tr><th>训练项</th><th>计算方法</th><th>设置逻辑</th></tr>
+<tr><td>重构</td><td>按输入坐标求和，再对批次求均值。每坐标为 50(x̂ − x)² + ln(0.1√(2π))。</td><td>σ=0.1 时，1/(2σ²)=50。四个数据集统一高斯观测模型，便于复现。不同输入长度会改变重构项相对正则项的尺度。</td></tr>
+<tr><td>KL</td><td>共享先验标准差 0.1，私有先验标准差 1。两部分合计乘 0.01。</td><td>限制后验偏离先验的程度。系数沿用主动 SOMA 设置。日志只保存 KL 总和。</td></tr>
+<tr><td>分离项</td><td>0.1 × ‖Σ<sub>cr</sub>‖²<sub>F</sub> / [(tr Σ<sub>cc</sub> + ε)(tr Σ<sub>rr</sub> + ε)]</td><td>降低共享和私有表示的线性相关性。Σ 来自后验均值，迹以 0 为下限，ε=10⁻⁶。主训练的一、二阶矩新批权重为 0.05。</td></tr>
+<tr><td>利用率项</td><td>0.1 × 各节点的 [max(0, 0.5/K − w̄) / (0.5/K)]² 均值</td><td>防止多节点时有节点长期闲置。这里只有一个节点，平均责任度 w̄=1，高于 0.5，整项恒为 0。</td></tr>
+</table></div>
+<p class="sub">EMA-R 只用于安排扩维时刻。P3 只记录在结构检查中。两者都不参与训练损失的反向传播。</p>
+</section>
+<section><div class="num">03　90 次实际记录</div><h2>如果只看短期收益，会看到什么？</h2>
+<div id="gainTable" class="wrap"></div><p>表中分数表示 G&gt;0 的次数占全部扩维的比例。三种方式实际保留率都是 100%。这些统计描述已走过的轨迹。若第一次真的拒绝了扩维，后续模型和收益都可能变化，不能由此推算另一种策略的最终 BA。</p></section>
+</div>
+<div id="params" class="tab" hidden>
+<section>
+<div class="num">01　公平比较的范围</div><h2>固定扩维次数，比较时机</h2>
+<p>每次固定一个数据来源和种子，三种方式共享同一初始模型、主训练样本顺序、既定探针池与扩维操作。只允许 Grow，每次增加一维共享潜变量。固定初始与最终宽度能减少容量差异的干扰。</p>
+<div class="math">初始 (c=4, r=4)　→　首次扩维 (5,4)　→　二次扩维 (6,4)</div>
+<p>早扩维的模型会在更高维数下学习更久。相同的更新次数和末维并不能保证总浮点运算量、耗时或各次预热样本完全相同。</p>
+<div class="wrap"><table class="prose"><thead><tr><th>项目</th><th>实际值</th><th>为什么这样设</th></tr></thead><tbody>
+<tr><td>初始结构</td><td>K=1，E=0，d<sub>c</sub>=4，d<sub>r</sub>=4</td><td>从同种子的 1+4 模型在主训练前补齐 3 个共享坐标。起始总维为 8。本轮未检验增删边或节点拆分。</td></tr>
+<tr><td>新坐标</td><td>均值权重标准差 0.005，均值偏置 0。对数方差权重置零，偏置 ln(0.1²)。解码器对应新输入列置零。</td><td>新增坐标先不改变原有解码输出，再用预热学到作用。旧坐标继承 Adam 状态，新坐标从零开始。</td></tr>
+<tr><td>主训练</td><td>3000 步，batch 128。Adam 学习率 0.001，β₁=0.9，β₂=0.999，ε=10⁻⁸。</td><td>沿用相同在线训练预算。每条轨迹经历两次数据切换，切换时刻随种子变化。</td></tr>
+<tr><td>结构检查</td><td>预热池和评估池各 512 行，取四个已到达的检查点，每点每池 128 行。</td><td>两个池的样本身份互斥。扩维与不扩维分支从同一快照出发，使用相同预热索引和旧坐标采样噪声。</td></tr>
+<tr><td>预热</td><td>两个分支各 20 步，batch 64，学习率 0.00025。</td><td>学习率为主训练的 1/4，给新维度一次短暂适应机会。20 步只评价短期拟合，尚未验证其能预测长期任务收益。</td></tr>
+<tr><td>更新预算</td><td>每条轨迹两次检查，共额外计算 80 次更新，实际保留 40 次。</td><td>计入两个分支为 3080 次更新，最终模型经历 3040 次。横轴只计 3000 个在线步，预热不单独占用时间轴。相同轨迹前缀可能复用。</td></tr>
+</tbody></table></div>
+</section>
+<section><div class="num">02　无标签 EMA-R</div><h2>从残差到报警，再等待 100 步</h2>
+<p>每步取重构残差 x̂−x。controlled 保留原始 64 维，图像展平后乘以固定高斯投影，投影系数标准差为 1/8。前 20 个批次建立参考，随后使用上一步参考白化，计算读数后才更新参考。EMA 每批更新率 0.005，对角收缩系数 0.1，数值下限 10⁻⁶。</p>
+<div class="math">R<sub>t</sub> = ln[max(λ<sub>max,t</sub>, 10⁻¹²) / 4]　　MP 边缘 = (1 + √(64/64))² = 4</div>
+<p>每个批次有 128 个样本，窗口取最后 64 行白化残差，按列去均值，计算协方差 ZᵀZ/63 的最大特征值。64 行表示样本数。EMA-R 保留了边缘以下的变化，因此允许取负值。</p>
+<div class="math">S = [min(b₂₁, b₂₂) − M] / max(1.4826 × MAD, 10⁻⁶)<br>确认上升的条件为 S &gt; 6.961766684440559</div>
+<p>每 10 步判断一次，按顺序把 220 个读数分成 22 块。b 是每块的平均 R，M 是前 20 块的中位数，MAD 是这 20 块到 M 的绝对距离的中位数。最后两块都偏高才会确认，降低单次尖峰引起的触发。1.4826 是常用的正态一致性校正系数。</p>
+<p class="plain">门槛来自 dSprites 和 Shapes3D 的 3780 个历史非切换检查点，取经验 99.9% 分位数。该值约束上升分数 S。它不代表本轮每个数据集的实际误报率都为 0.1%，也不适用于直接比较原始 R。</p>
+<div class="wrap"><table class="prose"><tr><th>时机</th><th>两次机会</th><th>解释</th></tr>
+<tr><td>EMA-R</td><td>可确认区间为 510–1550、1660–2700。确认后再训练 100 步。未及时确认则按 1650、2800 执行。</td><td>区间内保留等待时间，使决定只依赖已到达的信号。截止兜底保证最终扩维两次。</td></tr>
+<tr><td>定期</td><td>第 1080 和 2230 步。</td><td>取两个机会区间 510–1650 与 1660–2800 的中点，无需报警。</td></tr>
+<tr><td>随机</td><td>在两个机会区间的十步格点上各随机抽一次。</td><td>按种子固定抽样。各方式共享两个截止步，随机组还可以在各自窗口最初的 100 步内扩维。</td></tr></table></div>
+<h3>100 步的依据</h3>
+<p>比较上升、双向两种规则，各配 0、10、20、30、40、60、80、100 步等待，共 16 条候选。每到一个数据集，保留均值同时高于定期与随机的规则。开发组最后留下只看上升、等待 100 步这一种。</p>
+<div class="wrap"><table><tr><th>筛选顺序</th><th>进入</th><th>通过</th></tr>
+<tr><td>controlled</td><td>16</td><td>16</td></tr><tr><td>CIFAR / CIFAR-C</td><td>16</td><td>2</td></tr><tr><td>dSprites</td><td>2</td><td>1</td></tr><tr><td>Shapes3D</td><td>1</td><td>1</td></tr></table></div>
+<p class="sub">100 步是本轮候选中最长的等待，选择依据是开发组的末步成绩。未检验更长等待，不可推断理论最优。虽然 EMA-R 不读取真实阶段，两个时间窗口仍然利用了预计发生两次变化的先验。</p>
+</section>
+<section><div class="num">03　数据与探针</div><h2>共享一套超参数，输入模型按任务适配</h2>
+<div class="wrap"><table class="prose"><tr><th>数据集</th><th>输入与编码器</th><th>第 3000 步的探针</th></tr>
+<tr><td>controlled</td><td>64 维向量，MLP 64 → 128 → 128，ReLU。两种生成器分别训练。</td><td>6 项。S1 的角度 θ，S2 的 θ 和 φ，S3 的 θ、φ 和局部四分支。角度均分为 8 类。</td></tr>
+<tr><td>CIFAR / CIFAR-C</td><td>32×32 彩图，卷积通道 64、128、256。</td><td>3 项。清晰图、三级运动模糊、三级霜冻的 10 类分类。后两个阶段来自同一组原测试图身份，属于开发研究。</td></tr>
+<tr><td>dSprites</td><td>64×64 单通道，卷积通道 32、64、128。</td><td>6 项。S1 横纵坐标、尺度、朝向，S2 形状，S3 朝向。此轮也使用高斯重构。</td></tr>
+<tr><td>Shapes3D</td><td>64×64 彩图，卷积通道 32、64、128、256。</td><td>7 项。S1 地面、墙面和物体色调、尺度、朝向，S2 形状，S3 朝向。</td></tr></table></div>
+<p>图像骨干使用 4×4 卷积，步幅 2，填充 1，GELU。解码端用转置卷积和 sigmoid。controlled 使用线性输出。探针读取编码器的共享和私有后验均值，冻结模型，只训练线性 softmax 分类器。</p>
+<p>每项探针训练、验证和评估样本数分别为 512、256、512。只用探针训练集标准化，标准差下限 10⁻⁶。根据验证交叉熵选择 L2 系数 0.0001、0.001 或 0.01。LBFGS 最多迭代 100 次。</p>
+<p class="sub">探针标签不参与触发与扩维。开发组的最终探针成绩参与了整套计时规则筛选，须与新种子复核成绩分开。</p>
+</section></div>
+<div id="scores" class="tab" hidden>
+<section><div class="num">开发筛选　·　每个数据集 3 个种子</div><h2>末步任务平均 BA</h2>
+<div class="wrap" id="overview"></div>
+<p class="sub">差值为 EMA-R 均值减去两个对照中较高的均值，单位为百分点，使用未舍入值。绿色表示同行最高均值。自然次数列只统计 EMA-R。BA 先对每类召回率取平均，再对各任务等权平均。controlled 再在同一种子内平均两种生成器，最后平均种子。</p>
+<p class="call amber">开发组的 30 次 EMA-R 扩维中有 27 次源于自然上升，另外 3 次都是 CIFAR 在第 1650 步的首次截止兜底。四项领先是含兜底规则的开发结果。</p>
+</section>
+<section><h2>三种方式的分种子成绩</h2>
+<div class="wrap" id="seedrows"></div><p class="sub">表中 MSE 是各数据集三个阶段的验证 MSE 均值。输入单位不同，宜在同一数据集内比较。</p></section>
+<section><div class="num">分开报告　·　另 12 个复核种子</div><h2>固定规则后，四项领先没有重现</h2>
+<div class="wrap" id="replica"></div><p>保持起始 8 维、两次强制扩维和等待 100 步，换为 26301–26312 共 12 个配对种子。只有 CIFAR 的 EMA-R 均值同时领先两个对照，且首次扩维均依赖兜底。固定组 8 项单侧配对符号检验没有一项通过 0.00625 的门槛。</p>
+<p class="sub">新增种子改变初始化、数据顺序和切换时刻。图像仍来自原来的数据源。此结果不支持宣称 EMA-R 在四个数据集上普遍领先，也没有比较非零 P3 的效果。</p></section>
+</div>
+<footer>
+<div class="budget"><button type="button" id="export">导出 90 次扩维记录</button><button type="button" id="exportBA">导出 45 条轨迹成绩</button><span class="space"></span><span>固定预算　/　b0 · up100　/　离线可用</span></div>
+<details><summary>查看核验依据</summary><p>使用选定规则的 45 份训练记录及其对应模型、探针输出，逐条核对哈希、训练时刻、初始状态、P3 成本和拟合收益。开发组共有 5 个数据来源 × 3 个种子 × 3 种方式。表中不混入无兜底且要求 G&gt;0 的另一组结果。</p>
+<p>项目目录 soma_ema_common_20261216。配置文件 configs/plan.json、configs/threshold.json、core/reference/configs/run.json。触发与强制执行见 unified.py、policies.py。拟合收益与单位成本见 run9.py、core/topology.py。训练与探针见 core/reference/src/model.py、assess.py。复核摘要取自 reports/selected.json。</p></details>
+</footer></main>
+<script id="raw" type="application/json"><!--FIXED-DATA--></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), db=JSON.parse($('raw').textContent);
+const arms=['ema_R','periodic','random'], datasets=['controlled','cifar','dsprites','shapes3d'];
+const labs={ema_R:'EMA-R',periodic:'定期',random:'随机',controlled:'controlled',dsprites:'dSprites',shapes3d:'Shapes3D',cifar:'CIFAR / CIFAR-C'};
+const reason={rise:'上升确认',periodic:'预设中点',random:'随机抽取',deadline:'截止兜底'};
+const task={theta:'角度 θ',phi:'新角度 φ',branch:'局部分支',class:'类别',x:'横坐标',y:'纵坐标',scale:'尺度',shape:'形状',orientation:'朝向',floor_hue:'地面色调',wall_hue:'墙面色调',object_hue:'物体色调'};
+const f=(n,d=6)=>Number(n).toFixed(d), sg=(n,d=3)=>(n>0?'+':'')+f(n,d), pct=(n,d=2)=>f(n,d)+'%';
+const sumFor=(ds,a)=>db.summary.find(x=>x.dataset===ds&&x.arm===a);
+const line=(name,value)=>'<div class="line"><span>'+name+'</span><b>'+value+'</b></div>';
+const table=(id,header,rows)=>{$(id).innerHTML='<table><thead><tr>'+header.map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((v,i)=>'<td'+(typeof v==='object'?' class="'+v.c+'"':'')+'>'+(typeof v==='object'?v.t:v)+'</td>').join('')+'</tr>').join('')+'</tbody></table>'};
+const hl=(t,cond)=>({t,c:cond?'good':''});
+function staticTables(){
+  const h=['数据集','EMA-R','定期','随机','对最强对照 / 点'];
+  function overview(r,dev){
+    const top=Math.max(...arms.map(k=>r[k])),m=sumFor(r.dataset,'ema_R');
+    return [labs[r.dataset],...arms.map(k=>hl(pct(r[k]),r[k]===top)),sg(r.lead),...(dev?[m.rise+' / '+m.attempts]:[])];
+  }
+  table('overview',[...h,'自然 / 全部'],db.overview.map(x=>overview(x,true)));
+  table('replica',h,db.confirm.map(x=>overview(x,false)));
+  table('unitTable',['数据集','投影宽度 h','容量增量 3h+2','第一次 U','第二次 U','每次实际扣分'],datasets.map(ds=>{
+    const x=sumFor(ds,'ema_R');return [labs[ds],x.h,x.h*3+2,f(x.u1,8),f(x.u2,8),hl('0',true)]}));
+  table('gainTable',['数据集','EMA-R 收益为正','定期收益为正','随机收益为正','实际保留'],datasets.map(ds=>{
+    const a=arms.map(k=>sumFor(ds,k));return [labs[ds],...a.map(r=>r.positive+' / '+r.attempts),a.reduce((s,v)=>s+v.kept,0)+' 次']}));
+  table('seedrows',['数据集','方式','9001','9002','9003','平均 BA','验证 MSE'],db.summary.map(r=>[labs[r.dataset],labs[r.arm],...r.seed_BA.map(v=>pct(v,3)),pct(r.BA,3),f(r.MSE,8)]));
+}
+function getSet(){return arms.map(k=>db.cases.find(r=>r.family===$('source').value&&String(r.seed)===$('seed').value&&r.arm===k))}
+function timeline(){
+ const cases=getSet(),root=$('time'), w=Math.max(200,root.clientWidth||770),x0=w<500?57:79,end=w-18, x=n=>x0+(end-x0)*n/3000;
+ const chosen=$('arm').value,idx=Number($('which').value)-1;
+ const positions=w<520?[0,1000,2000,3000]:[0,500,1000,1500,2000,2500,3000];
+ const text=(at,y,s,c,align='middle')=>'<text x="'+at+'" y="'+y+'" text-anchor="'+align+'" font-size="12" fill="'+c+'">'+s+'</text>';
+ let svg='<svg role="img" aria-label="三种触发方式两次扩维的实测时间，数值列于下表。" width="'+w+'" height="150" viewBox="0 0 '+w+' 150">';
+ for (const t of positions)svg+=text(x(t),145,t,'var(--minor)');
+ cases[0].edges.forEach((n,j)=>{svg+='<path stroke-dasharray="4 4" stroke="var(--minor)" d="M'+x(n)+' 23 V126"/>'+text(x(n),14,''+n,'var(--minor)')});
+ cases.forEach((r,i)=>{
+   const c=['var(--teal)','var(--blue)','var(--violet)'][i],y=40+i*35;
+   svg+=text(1,y+4,labs[r.arm],c,'start')+'<path d="M'+x0+' '+y+' H'+end+'" stroke="var(--line)" stroke-width="2"/>';
+   r.events.forEach((e,j)=>{
+    const tx=x(e.when),sel=r.arm===chosen&&idx===j;
+    if(e.alarm!==null){
+     svg+='<path d="M'+x(e.alarm)+' '+y+' H'+tx+'" stroke="'+c+'" stroke-width="2"/><circle cx="'+x(e.alarm)+'" cy="'+y+'" r="3.6" stroke-width="1.6" stroke="'+c+'" fill="var(--card)"/>';
+    }
+    if(sel)svg+='<circle cx="'+tx+'" cy="'+y+'" r="10" fill="none" stroke="var(--ink)" stroke-width="1.5"/>';
+    svg+=e.reason==='deadline'?'<rect x="'+(tx-5)+'" y="'+(y-5)+'" width="10" height="10" fill="var(--warm)"/>':'<circle cx="'+tx+'" cy="'+y+'" r="4.8" fill="'+c+'"/>';
+   })
+ });
+ root.innerHTML=svg+'</svg>';
+}
+function update(){
+ const group=getSet(),r=group.find(v=>v.arm===$('arm').value),i=Number($('which').value)-1,e=r.events[i],coef=e.multiplier;
+ const timing=e.alarm!==null?'第 '+e.alarm+' 步确认上升，等待 '+(e.when-e.alarm)+' 步':e.reason==='deadline'?'在有效确认区间内没有上升报警，采用截止兜底':e.reason==='periodic'?'按预设窗口中点执行':'按当前种子的随机时刻执行';
+ $('decision').innerHTML='<b>'+labs[r.arm]+' · '+reason[e.reason]+'</b>　'+timing+'。第 <b>'+e.when+'</b> 步完成主更新，随后扩维到 <b>'+(e.d+5)+'</b> 维。';
+ $('decision').className=e.reason==='deadline'?'call amber':'call';
+ $('unit').innerHTML=line('共享宽度 d',e.d+' → '+(e.d+1))+line('投影宽度 h',e.h)+line('P3 单位成本 U',f(e.raw_cost,8))+line('生效系数 λ',coef)+line('实际扣分 C','<span class="pos">'+f(e.raw_cost,6)+' × 0 = 0</span>');
+ $('gain').innerHTML=line('编辑前',f(e.Jpre,7))+line('不扩维，预热 20 步',f(e.Jnull,7))+line('扩维，预热 20 步',f(e.Jgrow,7))+line('短期收益 G','<span class="'+(e.gain<0?'neg':'pos')+'">'+sg(e.gain,9)+'</span>')+line('实际决策','固定保留');
+ $('verdict').innerHTML='<b>'+ (e.gain<0?'即使短期拟合较差，本次也扩维。':'本次扩维的短期拟合也有收益。')+'</b>　'+
+  (e.gain<0?'扩维后的 J 比两项参考中较小的值高 '+f(-e.gain,9)+'。':'扩维后的 J 比两项参考中较小的值低 '+f(e.gain,9)+'。')+
+  '分支的保留由两次固定预算决定，G 的正负没有参与判断。';
+ $('schedule').textContent='真实切换 '+r.edges.join(' / ')+' 步';
+ table('times',['方式','第一次扩维','第二次扩维','最终 BA','验证 MSE'],group.map(v=>[
+  hl(labs[v.arm],v.arm===r.arm),...v.events.map((z,k)=>hl(z.when+(z.reason==='deadline'?' · 兜底':''),v.arm===r.arm&&i===k)),pct(v.BA,3),f(v.MSE,8)]));
+ timeline();
+ $('signal').innerHTML=e.alarm!==null?'<p class="math">S = [min('+f(e.block1)+', '+f(e.block2)+') − ('+f(e.ref_median)+')] / '+f(e.ref_scale)+' ≈ <b>'+f(e.alarm_score,4)+'</b> &gt; '+f(db.threshold,4)+'</p><p>第 '+e.alarm+' 步的原始 R 为 '+f(e.R_alarm)+'。上升分数 S 比较最近两个 10 步块与前 20 块的历史分布。两块都明显抬高，触发等待。到第 '+e.when+' 步时，R 为 '+f(e.R_edit)+'。等待结束直接执行，无须再次超阈。</p>':
+ (e.reason==='deadline'?'<p class="call amber">没有自然确认时刻，报警分数不适用。本次由截止兜底触发扩维，不能计作 EMA-R 命中。':'<p class="plain">本组按时刻表扩维，不使用 EMA-R 分数。')+'该步记录的 R 为 '+f(e.R_edit)+'。</p>';
+ $('losstag').textContent=labs[r.arm]+' · 第 '+e.when+' 步';
+ table('train',['高斯重构项 ≈','0.01 × KL','0.1 × 分离项','0.1 × 利用率','训练 J'],[[f(e.NLL_derived,7),f(e.KL_weighted,7),f(e.sep_weighted,7),'0',hl(f(e.train_loss,7),true)]]);
+ $('traintext').textContent='原始 MSE 为 '+f(e.train_MSE,9)+'，KL 合计为 '+f(e.train_KL,6)+'。单节点利用率罚分为零，日志中的辅助项等于加权分离项。重构项由训练总损失减去加权 KL 和辅助项反推，存在浮点舍入误差。';
+ table('tasks',['末步探针','EMA-R','定期','随机'],Object.keys(r.tasks).map(k=>[k.slice(0,2)+' '+task[k.slice(3)],...group.map(v=>pct(v.tasks[k],3))]));
+ $('mse').textContent=labs[r.arm]+' 的分阶段验证 MSE　'+r.validation.map((m,j)=>'S'+(j+1)+' 为 '+f(m,8)).join('，')+'。';
+}
+function view(id){
+ for(const el of document.querySelectorAll('nav button'))el.setAttribute('aria-pressed',String(el.dataset.tab===id));
+ for(const el of document.querySelectorAll('.tab'))el.hidden=el.id!==id;
+ if(id==='case')timeline();
+}
+function csvFile(name,rows){
+ const cols=Array.from(new Set(rows.flatMap(r=>Object.keys(r))));
+ const quoted=v=>v==null?'':'"'+String(v).replaceAll('"','""')+'"';
+ const text=[cols.join(','),...rows.map(r=>cols.map(k=>quoted(r[k])).join(','))].join(String.fromCharCode(13,10));
+ const address=URL.createObjectURL(new Blob([String.fromCharCode(65279)+text],{type:'text/csv;charset=utf-8'}));
+ const anchor=document.createElement('a');anchor.href=address;anchor.download=name;document.body.appendChild(anchor);anchor.click();anchor.remove();setTimeout(()=>URL.revokeObjectURL(address),4000);
+}
+$('export').addEventListener('click',()=>csvFile('fixed_dev_edits.csv',db.cases.flatMap(r=>r.events)));
+$('exportBA').addEventListener('click',()=>csvFile('fixed_dev_scores.csv',db.cases.map(r=>({dataset:r.dataset,family:r.family,seed:r.seed,arm:r.arm,BA:r.BA,MSE:r.MSE,step1:r.events[0].when,step2:r.events[1].when,...r.tasks}))));
+for(const btn of document.querySelectorAll('nav button'))btn.addEventListener('click',()=>view(btn.dataset.tab));
+for(const id of ['source','seed','arm','which'])$(id).addEventListener('change',update);
+window.addEventListener('resize',()=>{if(!$('case').hidden)timeline()});
+staticTables();update();
+</script></body></html>

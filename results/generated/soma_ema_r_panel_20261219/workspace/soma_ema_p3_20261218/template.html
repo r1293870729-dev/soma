@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOMA · EMA-R 正惩罚与编辑时机</title>
+<style>
+:root{color-scheme:light dark;--ink:#162839;--mut:#485f6e;--teal:#00685c;--bad:#ae432a;--bg:#f3f6f6;--paper:#fff;--line:#dae3e6;--soft:#eef4f4;--h:#0c3043;--text:#f1ffff;--note:#98e2d6}
+@media(prefers-color-scheme:dark){:root{--ink:#f1f6fb;--mut:#bacdd4;--teal:#77d8c6;--bad:#ffa384;--bg:#101b21;--paper:#162630;--line:#344852;--soft:#203741;--h:#113349}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.68 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+header{background:var(--h);color:var(--text);padding:38px 0 30px}header>div,main{margin:auto;max-width:1160px;width:94%}h1{font-size:clamp(23px,3.6vw,39px);line-height:1.34;margin:18px 0 12px;letter-spacing:-.6px}header p{max-width:940px;color:var(--text);margin:8px 0}header .row,.row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:9px 15px}header .row,header strong{font-size:14px;color:var(--note)}nav,.links{display:flex;flex-wrap:wrap;gap:16px 22px;margin:20px 0 18px}a,summary{color:var(--teal);font-weight:600;text-decoration-thickness:1px;text-underline-offset:4px}nav a{text-decoration:none}a:hover{text-decoration:underline}
+section{background:var(--paper);border:1px solid var(--line);border-radius:13px;margin:16px 0;padding:clamp(15px,3vw,30px)}.fresh{border-top:4px solid var(--teal)}h2,h3{line-height:1.48}h2{margin:0;font-size:22px}h3{font-size:16px;margin:22px 0 8px}p{margin:8px 0 13px;color:var(--mut)}.foot,.hint{font-size:14px}.hint{margin:12px 0}.overflow{overflow:auto;margin:14px 0 18px}table{font-size:15px;border-collapse:collapse;text-align:right;white-space:nowrap;width:100%}td,th{border-bottom:1px solid var(--line);padding:10px 11px}td:first-child,th:first-child{text-align:left}thead th{font-weight:500;color:var(--mut);background:var(--soft);font-size:14px}tbody th{font-weight:500}tbody tr:hover{background:var(--soft)}.gain{color:var(--teal)}.loss{color:var(--bad)}.gain,.loss{font-weight:600}summary{cursor:pointer;padding:11px 0}details{border-top:1px solid var(--line)}details details{padding-left:12px}details[open] summary{margin-bottom:6px}.formula{background:var(--soft);border-left:3px solid var(--teal);padding:13px 18px;overflow-wrap:anywhere;line-height:1.95;font-size:17px;margin:15px 0}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:0 30px}h3+p{margin:0}footer{margin:28px 0 50px;color:var(--mut);font-size:14px}code{font-size:14px;overflow-wrap:anywhere}strong,b{font-weight:680}li{margin:8px 0}ul{padding-left:21px}
+@media(max-width:600px){header{padding:24px 0}h2{font-size:19px}td,th{padding:9px 8px}.formula{font-size:15px}.links,nav{gap:7px 15px}}
+@media print{header,body,section{color:#111;background:#fff}header .row,header p,header strong{color:#111}a,summary,nav{display:none}section{break-inside:avoid}main,header>div{width:100%}table{font-size:11px}td,th,thead th{font-size:11px;padding:4px}.overflow{overflow:visible}}
+</style></head>
+<body>
+<header><div><div class="row"><b>SOMA　/　主动编辑时机</b><span>@@STAT@@</span></div>
+<h1>@@TITLE@@</h1><p>@@VERDICT@@</p>
+<strong>@@RULE@@</strong></div></header>
+<main>
+<nav><a href="#results">配对成绩</a><a href="#effect">惩罚的实际影响</a><a href="#penalty">公式与算例</a><a href="#protocol">实验设置</a><a href="#files">完整记录</a></nav>
+<div id="results"><p class="hint">每个数值是第 3000 步的平均平衡准确率（BA）。差值 = EMA-R 均值 − max(定期均值，随机均值)，单位为百分点。正数表示高于两组。胜平负按相同种子逐对计算。</p>
+@@DETAILS@@</div>
+<section id="effect"><h2>加回惩罚后，什么变化可以归因于它？</h2>
+<p>上一轮固定两次时，程序直接保留 Grow，成本系数为零。这样三组最后都到 10 维，适合观察相同扩维次数下的时机差异。上一轮无兜底时，程序虽允许拒绝，但只要求 G &gt; 0。</p>
+<p>此处只比较两次<b>无兜底</b>实验，均只检测上升、等待 100 步。唯一规则变化是把 G &gt; 0 改为 G &gt; 0.00016 × U。前三列为加回惩罚后 BA 的变化（百分点），后三列为首次改变接受决定的轨迹数 / 总轨迹数。出现分歧后，按新决定继续训练至末步并重新评分。</p>
+@@EFFECT@@
+<p>分数没有变化时，请看右侧是否为 0 条。正罚分只有在收益接近门槛时才会改变验收结果。加回惩罚可能同时改善对照组。</p>
+<p>另一个需要区分的情况是没有保留任何新增维度。开发组 controlled 共 6 个生成器与种子配对，其中 4 个配对的三组都未扩维。拒绝后仍然使用刚预热的不扩维分支，更新时刻与数据不同也会改变 BA，因此总分不能完全归因于新增维度。</p>
+</section>
+<section id="penalty"><h2>从一次结构申请到是否保留</h2>
+<p>EMA-R 决定什么时候申请。每次从同一个快照比较新增一维共享潜变量的模型和维度不变的模型。两支分别预热 20 步，再用相同的独立验收数据比较。G 是扩维带来的损失下降量。</p>
+<div class="formula">G = min(J<sub>编辑前</sub>, J<sub>等预算不扩维</sub>) − J<sub>扩维</sub><br>
+U = [ ln((d+2)/(d+1)) + (3h+2) × ln(2048) / 2 ] / 2048<br>
+<b>仅当 G &gt; λ × U 才保留新增维度</b>　·　否则保留预热后的不扩维分支</div>
+<p>表中 λ = @@LAMBDA@@。这是本轮采用的 P3 增量成本。这里只允许 Grow，节点 K = 1、边 E = 0。图结构保持不变，图的编码增量自然为零。扩维带来的容量成本始终为正。</p>
+@@COST@@
+<details><summary>为什么更大的系数被淘汰？两套入选规则如何取舍？</summary>
+<p>在 3 个开发种子的 controlled 上，λ = 1 或 0.01 时，所有触发策略在所有等待时间下均未保留任何新增维度。即使表面 BA 有高低，也不能据此论证扩维时机。λ = 0.00016 和约 0.00005333 都允许选择性接受。</p>
+<p>只有单侧上升、确认后等待 100 步的两个小系数组合在四个数据集上都领先。两者的最小领先幅度均为 0.377 个百分点，三组总额外更新均为 3240 次。按预定顺序选择 0.00016，没有同时做两次独立复核后再挑更高者。</p>
+<p>验收损失通过单精度计算。在 Shapes3D 已用和开发种子的损失数量级下，0.00366043 约为该处相邻可表示数间距的 3.75 倍。极接近门槛的判定仍可能对数值实现敏感。这里不把这一系数解释成统计显著性阈值。</p></details>
+<div class="cols"><div><h3>为什么 h 不同？</h3><p>d 是当前共享维数，初值为 4。h 是编码器输出和解码器输入投影的宽度。controlled 用 128 维 MLP，图像依卷积特征图展平得到 h。新增一维需要均值和对数方差两组权重及偏置、解码器一列权重，合计 2(h+1)+h。各组沿用同一公式，没有按 BA 分别选 h。</p></div>
+<div><h3>为什么 λ 这样设置？</h3><p>保留 P3 原有的 2048 参考尺度与自然对数。将一次性容量成本按名义上的 @@WEIGHT@@ 步、每步 128 个样本分摊，权重参照 KL 的 0.01，得到 λ = 0.01 × 2048 / (@@WEIGHT@@ × 128)。这里的样本呈现次数包含重复，不能解释为独立样本量。这是有待验证的工程假设。</p></div></div>
+<h3>实测算例 · controlled / product_fourier / 种子 9002</h3>
+<p>在仅上升、等待 100 步、λ = 0.00016 的条件下，第一次申请发生在第 970 步。G 约为 0.00002289，罚分约为 0.00011498，所以拒绝。第 2270 步 G 约为 0.00013733，超过同一门槛，接受。与零惩罚相比，最终仍然只扩了一维，但时刻变了，末步 BA 从 80.05% 变为 82.05%。单条轨迹仅用于解释规则。</p>
+</section>
+<section id="protocol"><h2>实验设置与结论边界</h2>
+<div class="cols"><div><h3>模型和训练</h3><p>三组均为 SOMA，初始共享 4 维、私有 4 维，节点数固定。主训练 3000 步，batch 128。Adam 学习率 0.001，预热学习率 0.00025，batch 64。每次分别使用 512 行预热池及 512 行独立验收池，数据均已到达。</p><p>J = 高斯负对数似然（σ = 0.1）+ 0.01 KL + 0.1 分离项 + 0.1 使用项。每样本重构项按输入维度求和，再做批均值。只有一个节点时，它的责任度始终为 1，使用项实际为零。P3 在决定是否扩维时单独扣一次。</p></div>
+<div><h3>报警与申请</h3><p>无标签 EMA-R 使用 R = ln(max(λ<sub>max</sub>, 10⁻¹²) / b<sub>MP</sub>)。残差投影 64 维、窗长 64 行，EMA 更新率 0.005，收缩系数 0.1。每 10 步比较最近两个 10 步块与此前 20 块的中位数，按 1.4826 × MAD 标准化，两个块须同向超过阈值 6.96177。阈值沿用 3780 个历史校准读数的 99.9% 分位数。</p></div>
+<div><h3>比较时机</h3><p>EMA-R 先自然申请，不设截止兜底。只把总次数 N 交给定期和随机，每次拒绝也计数。三组申请范围为 610–2800 步，间隔至少 320 步。N = 0 时均不申请。对照不知道 EMA-R 的申请时刻、实际切换或探针结果。N 要等全程结束才知道，属于事后配平时机比较。</p></div>
+<div><h3>评分与选择</h3><p>末步冻结编码器，用共享和私有均值训练独立线性探针。BA 是各类别召回率的平均。各任务等权，四个数据集分别为 6、3、6、7 项任务。controlled 在种子内先平均两种生成器。按四个数据集最小领先幅度选择，平局先看总额外更新量，再按登记顺序选择。</p></div></div>
+<p class="foot">已用种子不参与本轮自动选择。新的训练种子不等于全新的图像来源。信号和惩罚使用相同规则，骨干结构随输入变化，同一数据集内三组完全配对。此实验不检验图拓扑编辑收益，也没有直接检验相对全程不申请的收益。</p>
+</section>
+<section id="files"><h2>可复核记录</h2>
+<p>主表共核查 @@NROWS@@ 个策略结果条目和 @@NACTIONS@@ 次申请。@@REUSED@@ 个条目沿用原档案，@@RETRAINED@@ 个条目使用本轮生成的分支。配置之间可以共用轨迹，条目数不代表独立样本量。对重用记录重新核对了触发时刻、全部接受决定、模型与探针哈希。原始旧文件保留当时的 cut，当前正罚分见逐次验收记录。</p>
+<div class="links"><a href="summary.csv">汇总表</a><a href="paired.csv">按种子配对</a><a href="decisions.csv">逐次验收</a><a href="trajectories.csv">轨迹与任务</a><a href="screen.csv">24 组筛选</a><a href="branch_changes.csv">惩罚改变的分支</a><a href="penalty_effect.csv">惩罚净变化</a><a href="../protocol/plan.json">选参方案</a><a href="../protocol/confirmation.json">复核方案</a>@@FRESH@@</div></section>
+<footer>本地报告 · @@STAMP@@　/　配置指纹 <code>@@SIG@@</code></footer>
+</main></body></html>

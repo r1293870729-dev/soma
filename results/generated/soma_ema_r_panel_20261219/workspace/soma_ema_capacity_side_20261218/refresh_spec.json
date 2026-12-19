@@ -1,0 +1,8 @@
+{
+  "purpose": "Secondary stability diagnostic after seeing high raw terminal MSE in the first seven generator runs. No edits to the primary plan. No inspection of trial probe BA for this choice.",
+  "scope": "Separate descriptive check of necessity at 3000, no feedback to the parent. Apply a common decoder-only maintenance check on current model with already-arrived unlabelled reservoir, never add or relearn any extra encoder direction. Test old code alone, plus all the deployed extra coordinates or none. This does not retrain the VAE.",
+  "samples": "At 32 prior uniform times out of 3000, use 16 new examples from each of two independent unlabeled roles (fit and confirmation). Support dates and observations fixed across arms. No true change time available to rule. All six downstream probes are after selection only.",
+  "gate": "Keep residual correction when held-out per-example loss reduction beats 2 paired SE plus parameter charge. Require positive margins over both the no-edit decoder and refitted original latents to keep growth. Never turn on unused latent coordinates. Report fraction passing and downstream BA with unused columns turned off. Report independent held-out MSE across stages.",
+  "groups": "Both delays for all streams. Inspect seeds 67101..67104 separately, describe 67105..67112 as remaining, not a new primary test. Do not alter weights to improve BA.",
+  "reuse": "With no extra encoder the frozen probe is exactly the parent probe. With the extra encoder the frozen probe is the one already computed. No score enters selection."
+}

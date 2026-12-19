@@ -1,0 +1,9 @@
+{
+  "rows": 450,
+  "natural_pairs": 75,
+  "fixed_pairs": 75,
+  "verified_paths": 450,
+  "lock": "5f3bccc90510f8bdde9454c35e05ccde342551128c59b90baa4688ecd07380f4",
+  "choice": "1459d73471c4ebc76b332ebd6bc98f655c174732611679fce6190b806d558192",
+  "natural": "97cec21d032f3ae3f802da36fa154a89de97680ae6ce03235b6b82f19103eb72"
+}
