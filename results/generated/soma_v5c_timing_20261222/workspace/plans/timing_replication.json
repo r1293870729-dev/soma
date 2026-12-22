@@ -1,0 +1,49 @@
+{
+  "label": "V5-C additional timing comparison",
+  "registered_local": "2026-12-22 00:24:47 +0800",
+  "seeds": [
+    122411,
+    122412,
+    122413,
+    122414,
+    122415,
+    122416,
+    122417,
+    122418,
+    122419,
+    122420,
+    122421,
+    122422
+  ],
+  "cover": 122402,
+  "previous_12": [
+    122311,
+    122312,
+    122313,
+    122314,
+    122315,
+    122316,
+    122317,
+    122318,
+    122319,
+    122320,
+    122321,
+    122322
+  ],
+  "previous_hashes": {
+    "macro_units.csv": "ab44b8e7bb753a2330cc8777a59c5ab1317b5219d602dc6cdf85648685dfac7a",
+    "study.json": "943de3dd8d084064a1bd3f0ba8e0c7c5e2a52e80d97605bc371bf7d89a74c0af",
+    "frozen.json": "9ce5b466cfe677f293b2681eddf81c20a60bd74e3f9ac316c4f5dc8b95908cf9",
+    "seed_units.csv": "c1f9a5cfe09b947902dce77b67c9d040c590edd89a047f234c8d96b8fe5a2f44",
+    "parents.json": "6718ac7b9c92daa4d619326494d9e4b9ae2d9a7801cce3e707d3a9da629823ac",
+    "chain.csv": "15a1e411f6efdf6fac067fd6891ebb2a8376810f71a06bafa22a5662d76b556c",
+    "validation.json": "f730bd4b013657d7d90c23e672161f3e460bb338069aa60e4d9ae5fce54175fe",
+    "runner8.py": "6a1482c9bf26cc8df8a0d881a35c660a967ae8321772bbbecd5fcb117dadf78b",
+    "analysis.json": "1d54099a33222f9eede86d8e244d9ed6836c022033766c7427661768561376af",
+    "timing_events.csv": "31468a4e089d66c08bcd7582a58f42831335646697d790d120be4bf2e94eeef9"
+  },
+  "rule": "No training protocol changes, same V5-C, h, gradient gate, P3, two slots/no fallback, common eligibility and per-parent N matching; include all no-ops and ties. Independent single interventions from the unedited parent. 5 sources, 3000 updates each; keep original physical role split. No evaluation-time feedback. Stop after ALL 12, no selection based on performance.",
+  "endpoint": "User requested comparison: V5-C mean BA across all seen tasks at offsets 1,50,...,500 after each transition, equal transitions, equal generators within controlled then four equal datasets, one paired observation per training seed.",
+  "inference": "Evaluate NEW fixed 12 only. Two EMA-minus-control macro comparisons, two-sided exact paired sign flips (4096 patterns, under symmetry), Holm adjusted together. Claim overall mean superiority only if BOTH advantages positive and both adjusted p<0.05. Dataset claims separately require two positive differences and both adjusted p<0.05 within one family of 8 paired contrasts. All ties and failures retained. Descriptive 95% percentile intervals via paired resampling of entire seeds, 20000 draws, RNG 772666. Report original old-task recovery gap analysis separately. Timing hits, no-edit, actual requests, vetoes, and costs are secondary. Previous 12 and combined 24 estimates descriptive only. Do not interpret timing as causal improvement in probe BA.",
+  "metadata": "Same source images as prior experiment. This is an independent training-seed check, not a final unseen-image evaluation. No extension in response to results."
+}

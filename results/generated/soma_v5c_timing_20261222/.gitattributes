@@ -1,0 +1,5 @@
+# Three small split-index arrays (60,128 / 737,408 / 480,128 bytes).
+# Keep the portable V5-C data usable offline. Other files retain repository defaults.
+workspace/plans/cifar_roles.npy -filter -diff -merge -text
+workspace/plans/dsprites_roles.npy -filter -diff -merge -text
+workspace/plans/shapes3d_roles.npy -filter -diff -merge -text

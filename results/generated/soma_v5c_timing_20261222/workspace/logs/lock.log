@@ -1,0 +1,9 @@
+./veto6.py:75: RuntimeWarning: divide by zero encountered in matmul
+  assert paired_ridge(x@rot,y,x,True)['delta']>.8
+./veto6.py:75: RuntimeWarning: overflow encountered in matmul
+  assert paired_ridge(x@rot,y,x,True)['delta']>.8
+./veto6.py:75: RuntimeWarning: invalid value encountered in matmul
+  assert paired_ridge(x@rot,y,x,True)['delta']>.8
+PASS input linear readout, identity tie, harmful old representation, affine scaling, rotation
+PASS exact V5 reuse for expansion, V6 for compression, no reopening and no method-dependent rule.
+locked 749518d4b0641c738fc6e7810458654df2eb3d3fcbb93c6eef43ef2c7b2dbc5e

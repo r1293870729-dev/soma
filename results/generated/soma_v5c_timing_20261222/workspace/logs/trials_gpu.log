@@ -1,0 +1,473 @@
+./veto6.py:20: RuntimeWarning: divide by zero encountered in matmul
+  w=np.linalg.solve(a.T@a+RULE['ridge']*np.eye(x.shape[1]),a.T@y[train])
+./veto6.py:20: RuntimeWarning: overflow encountered in matmul
+  w=np.linalg.solve(a.T@a+RULE['ridge']*np.eye(x.shape[1]),a.T@y[train])
+./veto6.py:20: RuntimeWarning: invalid value encountered in matmul
+  w=np.linalg.solve(a.T@a+RULE['ridge']*np.eye(x.shape[1]),a.T@y[train])
+./veto6.py:21: RuntimeWarning: divide by zero encountered in matmul
+  loss[test]=np.square(y[test]-x[test]@w).sum(1)/scale
+./veto6.py:21: RuntimeWarning: overflow encountered in matmul
+  loss[test]=np.square(y[test]-x[test]@w).sum(1)/scale
+./veto6.py:21: RuntimeWarning: invalid value encountered in matmul
+  loss[test]=np.square(y[test]-x[test]@w).sum(1)/scale
+ridge_check 0 256 1.1102230246251565e-16
+ridge_check 1 512 1.3877787807814457e-17
+stable cifar_122402 600 48.62
+ridge_check 0 256 2.220446049250313e-16
+ridge_check 1 512 1.734723475976807e-17
+ridge_check 0 256 1.1102230246251565e-16
+ridge_check 1 512 1.734723475976807e-17
+ridge_check 0 256 1.6653345369377348e-16
+ridge_check 1 512 4.163336342344337e-17
+ridge_check 0 256 2.220446049250313e-16
+ridge_check 1 512 3.8163916471489756e-17
+stable cifar_122402 1000 166.5
+ridge_check 0 256 1.1102230246251565e-16
+ridge_check 1 512 3.469446951953614e-17
+ridge_check 0 256 1.1102230246251565e-16
+ridge_check 1 512 4.163336342344337e-17
+stable cifar_122402 1300 257.42
+validated cifar_122402 0 7
+stable dsprites_122402 600 30.46
+stable dsprites_122402 1000 142.21
+ridge_check 0 256 2.220446049250313e-16
+ridge_check 1 512 1.8648277366750676e-17
+stable dsprites_122402 1300 225.68
+validated dsprites_122402 0 1
+stable shapes3d_122402 600 36.34
+stable shapes3d_122402 1000 177.69
+stable shapes3d_122402 1300 273.42
+validated shapes3d_122402 0 0
+schedule cifar_122411 {'ema': [1210, 2150], 'periodic': [1100, 2140], 'random': [890, 1960]}
+ridge_check 0 256 1.6653345369377348e-16
+ridge_check 1 512 1.6046192152785466e-17
+inspect cifar_122411 890 random grow 95.9
+ridge_check 0 256 1.1102230246251565e-16
+ridge_check 1 512 1.0842021724855044e-17
+inspect cifar_122411 1100 periodic grow 238.0
+ridge_check 0 256 1.1102230246251565e-16
+ridge_check 1 512 1.474514954580286e-17
+inspect cifar_122411 1210 ema grow 138.7
+ridge_check 0 256 1.1102230246251565e-16
+ridge_check 1 512 1.3877787807814457e-17
+inspect cifar_122411 1960 random grow 77.9
+ridge_check 0 256 2.220446049250313e-16
+ridge_check 1 512 2.970713952610282e-17
+inspect cifar_122411 2140 periodic split 145.5
+inspect cifar_122411 2150 ema None 18.7
+scored cifar_122411 273 calls 75.9
+schedule dsprites_122411 {'ema': [1210, 2150], 'periodic': [1100, 2100], 'random': [1370, 1900]}
+inspect dsprites_122411 1100 periodic None 19.3
+inspect dsprites_122411 1210 ema None 17.7
+inspect dsprites_122411 1370 random None 17.1
+inspect dsprites_122411 1900 random None 17.5
+inspect dsprites_122411 2100 periodic None 18.7
+inspect dsprites_122411 2150 ema None 17.4
+scored dsprites_122411 154 calls 50.8
+schedule shapes3d_122411 {'ema': [1220, 2150], 'periodic': [1100, 2100], 'random': [820, 1760]}
+inspect shapes3d_122411 820 random None 17.8
+inspect shapes3d_122411 1100 periodic None 17.2
+inspect shapes3d_122411 1220 ema None 17.0
+inspect shapes3d_122411 1760 random None 16.6
+ridge_check 0 256 6.661338147750939e-16
+ridge_check 1 512 4.85722573273506e-17
+inspect shapes3d_122411 2100 periodic split 167.6
+ridge_check 0 256 8.881784197001252e-16
+ridge_check 1 512 8.326672684688674e-17
+inspect shapes3d_122411 2150 ema split 147.1
+scored shapes3d_122411 533 calls 138.0
+schedule cifar_122412 {'ema': [2210], 'periodic': [1600], 'random': [1900]}
+inspect cifar_122412 1600 periodic None 12.0
+ridge_check 0 256 1.1102230246251565e-16
+ridge_check 1 512 3.0357660829594124e-17
+inspect cifar_122412 1900 random grow 61.6
+ridge_check 0 256 1.6653345369377348e-16
+ridge_check 1 512 1.2576745200831851e-17
+inspect cifar_122412 2210 ema grow 105.3
+scored cifar_122412 157 calls 27.8
+schedule dsprites_122412 {'ema': [1190, 2210], 'periodic': [1100, 2100], 'random': [1300, 2340]}
+inspect dsprites_122412 1100 periodic None 13.4
+ridge_check 0 256 1.1102230246251565e-16
+ridge_check 1 512 1.8214596497756474e-17
+inspect dsprites_122412 1190 ema split 120.3
+inspect dsprites_122412 1300 random None 12.8
+inspect dsprites_122412 2100 periodic None 12.6
+inspect dsprites_122412 2210 ema None 12.4
+inspect dsprites_122412 2340 random None 12.5
+scored dsprites_122412 274 calls 60.9
+schedule shapes3d_122412 {'ema': [1190, 2210], 'periodic': [1100, 2050], 'random': [1340, 2450]}
+ridge_check 0 256 9.992007221626409e-16
+ridge_check 1 512 8.933825901280557e-17
+inspect shapes3d_122412 1100 periodic split 180.4
+inspect shapes3d_122412 1190 ema None 15.2
+inspect shapes3d_122412 1340 random None 15.0
+inspect shapes3d_122412 2050 periodic None 14.8
+inspect shapes3d_122412 2210 ema None 14.7
+inspect shapes3d_122412 2450 random None 14.6
+scored shapes3d_122412 351 calls 82.9
+schedule cifar_122413 {'ema': [1050, 2120], 'periodic': [1100, 2100], 'random': [1530, 2410]}
+ridge_check 0 256 1.1102230246251565e-16
+ridge_check 1 512 2.42861286636753e-17
+inspect cifar_122413 1050 ema grow 107.4
+inspect cifar_122413 1100 periodic None 11.6
+ridge_check 0 256 1.1102230246251565e-16
+ridge_check 1 512 2.5153490401663703e-17
+inspect cifar_122413 1530 random grow 61.2
+ridge_check 0 256 2.220446049250313e-16
+ridge_check 1 512 3.8163916471489756e-17
+inspect cifar_122413 2100 periodic split 109.1
+ridge_check 0 256 1.1102230246251565e-16
+ridge_check 1 512 4.336808689942018e-17
+inspect cifar_122413 2120 ema split 106.1
+ridge_check 0 256 1.6653345369377348e-16
+ridge_check 1 512 9.107298248878237e-18
+inspect cifar_122413 2410 random grow 67.4
+scored cifar_122413 293 calls 56.8
+schedule dsprites_122413 {'ema': [1040, 2120], 'periodic': [1100, 2100], 'random': [1080, 2330]}
+inspect dsprites_122413 1040 ema None 12.7
+ridge_check 0 256 2.220446049250313e-16
+ridge_check 1 512 3.469446951953614e-17
+inspect dsprites_122413 1080 random split 104.0
+inspect dsprites_122413 1100 periodic None 12.4
+ridge_check 0 256 1.1102230246251565e-16
+ridge_check 1 512 2.168404344971009e-17
+inspect dsprites_122413 2100 periodic split 117.4
+inspect dsprites_122413 2120 ema None 12.3
+inspect dsprites_122413 2330 random None 12.6
+scored dsprites_122413 372 calls 86.5
+schedule shapes3d_122413 {'ema': [1040, 2120], 'periodic': [1120, 2100], 'random': [1150, 1790]}
+inspect shapes3d_122413 1040 ema None 16.1
+inspect shapes3d_122413 1120 periodic None 15.9
+inspect shapes3d_122413 1150 random None 16.0
+inspect shapes3d_122413 1790 random None 15.4
+inspect shapes3d_122413 2100 periodic None 15.4
+inspect shapes3d_122413 2120 ema None 15.5
+scored shapes3d_122413 183 calls 42.9
+schedule cifar_122414 {'ema': [1150, 2170], 'periodic': [1100, 2110], 'random': [1300, 2600]}
+ridge_check 0 256 5.551115123125783e-17
+ridge_check 1 512 1.1275702593849246e-17
+inspect cifar_122414 1100 periodic grow 120.7
+ridge_check 0 256 1.1102230246251565e-16
+ridge_check 1 512 1.3877787807814457e-17
+inspect cifar_122414 1150 ema grow 103.4
+inspect cifar_122414 1300 random None 12.3
+ridge_check 0 256 1.1102230246251565e-16
+ridge_check 1 512 4.336808689942018e-17
+inspect cifar_122414 2110 periodic grow 116.7
+ridge_check 0 256 5.551115123125783e-17
+ridge_check 1 512 2.6454533008646308e-17
+inspect cifar_122414 2170 ema split 110.5
+inspect cifar_122414 2600 random None 12.9
+scored cifar_122414 317 calls 62.9
+schedule dsprites_122414 {'ema': [1160, 2170], 'periodic': [1100, 2100], 'random': [880, 1740]}
+inspect dsprites_122414 880 random None 12.2
+inspect dsprites_122414 1100 periodic None 11.6
+inspect dsprites_122414 1160 ema None 11.9
+ridge_check 0 256 1.1102230246251565e-16
+ridge_check 1 512 9.540979117872439e-18
+inspect dsprites_122414 1740 random split 65.6
+inspect dsprites_122414 2100 periodic None 12.3
+inspect dsprites_122414 2170 ema None 12.0
+scored dsprites_122414 194 calls 42.4
+schedule shapes3d_122414 {'ema': [1150, 2170], 'periodic': [1110, 2110], 'random': [870, 2410]}
+inspect shapes3d_122414 870 random None 17.2
+inspect shapes3d_122414 1110 periodic None 16.1
+inspect shapes3d_122414 1150 ema None 16.2
+inspect shapes3d_122414 2110 periodic None 16.4
+inspect shapes3d_122414 2170 ema None 15.5
+inspect shapes3d_122414 2410 random None 15.4
+scored shapes3d_122414 183 calls 45.9
+schedule cifar_122415 {'ema': [1100, 2020], 'periodic': [1100, 2100], 'random': [1180, 1880]}
+ridge_check 0 256 1.1102230246251565e-16
+ridge_check 1 512 1.214306433183765e-17
+inspect cifar_122415 1100 ema/periodic grow 108.0
+ridge_check 0 256 5.551115123125783e-17
+ridge_check 1 512 1.2576745200831851e-17
+inspect cifar_122415 1180 random grow 85.6
+ridge_check 0 256 1.1102230246251565e-16
+ridge_check 1 512 1.474514954580286e-17
+inspect cifar_122415 1880 random grow 58.1
+inspect cifar_122415 2020 ema None 11.4
+ridge_check 0 256 5.551115123125783e-17
+ridge_check 1 512 2.0383000842727483e-17
+inspect cifar_122415 2100 periodic grow 85.0
+scored cifar_122415 249 calls 46.2
+schedule dsprites_122415 {'ema': [1100, 2020], 'periodic': [1100, 2100], 'random': [1120, 2110]}
+ridge_check 0 256 1.1102230246251565e-16
+ridge_check 1 512 2.2551405187698492e-17
+inspect dsprites_122415 1100 ema/periodic split 116.5
+ridge_check 0 256 1.1102230246251565e-16
+ridge_check 1 512 3.9898639947466563e-17
+inspect dsprites_122415 1120 random split 106.5
+inspect dsprites_122415 2020 ema None 12.0
+inspect dsprites_122415 2100 periodic None 12.0
+inspect dsprites_122415 2110 random None 11.8
+scored dsprites_122415 394 calls 83.1
+schedule shapes3d_122415 {'ema': [1110, 2020], 'periodic': [1110, 2100], 'random': [980, 1850]}
+inspect shapes3d_122415 980 random None 16.5
+ridge_check 0 256 8.881784197001252e-16
+ridge_check 1 512 8.933825901280557e-17
+inspect shapes3d_122415 1110 ema/periodic split 141.6
+inspect shapes3d_122415 1850 random None 14.9
+inspect shapes3d_122415 2020 ema None 14.8
+ridge_check 0 256 3.3306690738754696e-16
+ridge_check 1 512 2.0166160408230382e-17
+inspect shapes3d_122415 2100 periodic split 115.9
+scored shapes3d_122415 481 calls 118.9
+schedule cifar_122416 {'ema': [1180, 2140], 'periodic': [1100, 2100], 'random': [1540, 2460]}
+inspect cifar_122416 1100 periodic None 12.2
+ridge_check 0 256 1.1102230246251565e-16
+ridge_check 1 512 1.0842021724855044e-17
+inspect cifar_122416 1180 ema grow 104.4
+ridge_check 0 256 1.1102230246251565e-16
+ridge_check 1 512 1.3010426069826053e-17
+inspect cifar_122416 1540 random grow 59.5
+ridge_check 0 256 2.220446049250313e-16
+ridge_check 1 512 1.8865117801247777e-17
+inspect cifar_122416 2100 periodic split 110.6
+inspect cifar_122416 2140 ema None 12.2
+inspect cifar_122416 2460 random None 12.1
+scored cifar_122416 213 calls 40.0
+schedule dsprites_122416 {'ema': [1180, 2130], 'periodic': [1100, 2100], 'random': [740, 2020]}
+ridge_check 0 256 1.1102230246251565e-16
+ridge_check 1 512 6.613633252161577e-18
+inspect dsprites_122416 740 random split 67.8
+inspect dsprites_122416 1100 periodic None 12.2
+ridge_check 0 256 2.220446049250313e-16
+ridge_check 1 512 1.214306433183765e-17
+inspect dsprites_122416 1180 ema merge 113.0
+inspect dsprites_122416 2020 random None 12.4
+inspect dsprites_122416 2100 periodic None 12.3
+inspect dsprites_122416 2130 ema None 12.2
+scored dsprites_122416 306 calls 67.4
+schedule shapes3d_122416 {'ema': [1180, 2130], 'periodic': [1130, 2100], 'random': [740, 2480]}
+inspect shapes3d_122416 740 random None 16.2
+ridge_check 0 256 1.1102230246251565e-16
+ridge_check 1 512 3.3285006695304986e-17
+inspect shapes3d_122416 1130 periodic split 160.1
+inspect shapes3d_122416 1180 ema None 14.7
+inspect shapes3d_122416 2100 periodic None 14.7
+inspect shapes3d_122416 2130 ema None 14.5
+inspect shapes3d_122416 2480 random None 14.8
+scored shapes3d_122416 339 calls 69.4
+schedule cifar_122417 {'ema': [1210, 2190], 'periodic': [1100, 2130], 'random': [1550, 2020]}
+ridge_check 0 256 1.1102230246251565e-16
+ridge_check 1 512 1.7780915628762273e-17
+inspect cifar_122417 1100 periodic grow 132.0
+inspect cifar_122417 1210 ema None 11.2
+inspect cifar_122417 1550 random None 11.7
+ridge_check 0 256 1.6653345369377348e-16
+ridge_check 1 512 1.1275702593849246e-17
+inspect cifar_122417 2020 random grow 60.3
+ridge_check 0 256 1.1102230246251565e-16
+ridge_check 1 512 1.6479873021779667e-17
+inspect cifar_122417 2130 periodic grow 118.1
+ridge_check 0 256 1.1102230246251565e-16
+ridge_check 1 512 1.1709383462843448e-17
+inspect cifar_122417 2190 ema grow 111.1
+scored cifar_122417 295 calls 55.0
+schedule dsprites_122417 {'ema': [1200, 2190], 'periodic': [1100, 2100], 'random': [860, 2290]}
+inspect dsprites_122417 860 random None 12.1
+inspect dsprites_122417 1100 periodic None 12.3
+inspect dsprites_122417 1200 ema None 11.8
+inspect dsprites_122417 2100 periodic None 11.9
+inspect dsprites_122417 2190 ema None 11.9
+inspect dsprites_122417 2290 random None 12.1
+scored dsprites_122417 154 calls 37.8
+schedule shapes3d_122417 {'ema': [1200, 2190], 'periodic': [1090, 2080], 'random': [1420, 2180]}
+inspect shapes3d_122417 1090 periodic None 17.1
+inspect shapes3d_122417 1200 ema None 16.6
+inspect shapes3d_122417 1420 random None 16.2
+inspect shapes3d_122417 2080 periodic None 14.9
+inspect shapes3d_122417 2180 random None 14.7
+inspect shapes3d_122417 2190 ema None 15.0
+scored shapes3d_122417 183 calls 44.2
+schedule cifar_122418 {'ema': [1180, 2020], 'periodic': [1100, 2090], 'random': [860, 2310]}
+ridge_check 0 256 1.1102230246251565e-16
+ridge_check 1 512 8.456776945386935e-18
+inspect cifar_122418 860 random grow 64.3
+ridge_check 0 256 5.551115123125783e-17
+ridge_check 1 512 1.0408340855860843e-17
+inspect cifar_122418 1100 periodic grow 120.4
+ridge_check 0 256 5.551115123125783e-17
+ridge_check 1 512 1.3010426069826053e-17
+inspect cifar_122418 1180 ema grow 99.9
+ridge_check 0 256 1.6653345369377348e-16
+ridge_check 1 512 5.204170427930421e-18
+inspect cifar_122418 2020 ema grow 106.0
+inspect cifar_122418 2090 periodic None 12.7
+ridge_check 0 256 1.6653345369377348e-16
+ridge_check 1 512 1.2197274440461925e-17
+inspect cifar_122418 2310 random grow 64.4
+scored cifar_122418 289 calls 53.9
+schedule dsprites_122418 {'ema': [1170, 2020], 'periodic': [1100, 2100], 'random': [890, 1810]}
+ridge_check 0 256 1.1102230246251565e-16
+ridge_check 1 512 1.9136168344369153e-17
+inspect dsprites_122418 890 random split 63.9
+inspect dsprites_122418 1100 periodic None 12.1
+inspect dsprites_122418 1170 ema None 11.6
+inspect dsprites_122418 1810 random None 11.6
+inspect dsprites_122418 2020 ema None 11.5
+inspect dsprites_122418 2100 periodic None 11.7
+scored dsprites_122418 188 calls 43.0
+schedule shapes3d_122418 {'ema': [1170, 2020], 'periodic': [1100, 2110], 'random': [760, 1670]}
+inspect shapes3d_122418 760 random None 16.3
+inspect shapes3d_122418 1100 periodic None 16.0
+inspect shapes3d_122418 1170 ema None 15.8
+inspect shapes3d_122418 1670 random None 14.8
+inspect shapes3d_122418 2020 ema None 14.5
+inspect shapes3d_122418 2110 periodic None 14.6
+scored shapes3d_122418 183 calls 36.4
+schedule cifar_122419 {'ema': [1080, 2070], 'periodic': [1100, 2100], 'random': [1500, 2480]}
+ridge_check 0 256 1.1102230246251565e-16
+ridge_check 1 512 1.3010426069826053e-17
+inspect cifar_122419 1080 ema grow 105.7
+inspect cifar_122419 1100 periodic None 11.4
+ridge_check 0 256 1.1102230246251565e-16
+ridge_check 1 512 1.0408340855860843e-17
+inspect cifar_122419 1500 random grow 58.9
+ridge_check 0 256 1.1102230246251565e-16
+ridge_check 1 512 1.1709383462843448e-17
+inspect cifar_122419 2070 ema split 99.1
+inspect cifar_122419 2100 periodic None 11.8
+ridge_check 0 256 1.1102230246251565e-16
+ridge_check 1 512 7.48099499014998e-18
+inspect cifar_122419 2480 random grow 60.8
+scored cifar_122419 227 calls 40.1
+schedule dsprites_122419 {'ema': [1070, 2070], 'periodic': [1100, 2100], 'random': [1420, 2080]}
+ridge_check 0 256 2.220446049250313e-16
+ridge_check 1 512 1.8214596497756474e-17
+inspect dsprites_122419 1070 ema split 115.7
+ridge_check 0 256 2.220446049250313e-16
+ridge_check 1 512 1.734723475976807e-17
+inspect dsprites_122419 1100 periodic split 104.0
+inspect dsprites_122419 1420 random None 11.7
+inspect dsprites_122419 2070 ema None 11.9
+ridge_check 0 256 2.220446049250313e-16
+ridge_check 1 512 1.0842021724855044e-17
+inspect dsprites_122419 2080 random split 107.6
+inspect dsprites_122419 2100 periodic None 12.0
+scored dsprites_122419 538 calls 123.1
+schedule shapes3d_122419 {'ema': [1080, 2070], 'periodic': [1100, 2100], 'random': [830, 2100]}
+inspect shapes3d_122419 830 random None 16.3
+inspect shapes3d_122419 1080 ema None 16.6
+inspect shapes3d_122419 1100 periodic None 16.1
+ridge_check 0 256 2.220446049250313e-16
+ridge_check 1 512 2.2551405187698492e-17
+inspect shapes3d_122419 2070 ema split 139.0
+ridge_check 0 256 1.1102230246251565e-16
+ridge_check 1 512 1.474514954580286e-17
+inspect shapes3d_122419 2100 periodic/random split 128.7
+scored shapes3d_122419 505 calls 104.6
+schedule cifar_122420 {'ema': [1130, 2090], 'periodic': [1100, 2100], 'random': [980, 2070]}
+ridge_check 0 256 1.1102230246251565e-16
+ridge_check 1 512 1.214306433183765e-17
+inspect cifar_122420 980 random grow 60.8
+ridge_check 0 256 1.1102230246251565e-16
+ridge_check 1 512 6.071532165918825e-18
+inspect cifar_122420 1100 periodic grow 107.1
+ridge_check 0 256 5.551115123125783e-17
+ridge_check 1 512 1.5612511283791264e-17
+inspect cifar_122420 1130 ema grow 101.7
+ridge_check 0 256 1.6653345369377348e-16
+ridge_check 1 512 1.6479873021779667e-17
+inspect cifar_122420 2070 random grow 114.3
+inspect cifar_122420 2090 ema None 12.9
+ridge_check 0 256 1.6653345369377348e-16
+ridge_check 1 512 1.7780915628762273e-17
+inspect cifar_122420 2100 periodic grow 109.2
+scored cifar_122420 333 calls 62.4
+schedule dsprites_122420 {'ema': [1120, 2090], 'periodic': [1100, 2100], 'random': [1580, 2550]}
+ridge_check 0 256 2.220446049250313e-16
+ridge_check 1 512 1.0842021724855044e-17
+inspect dsprites_122420 1100 periodic split 119.0
+inspect dsprites_122420 1120 ema None 11.5
+inspect dsprites_122420 1580 random None 10.8
+inspect dsprites_122420 2090 ema None 12.0
+ridge_check 0 256 1.1102230246251565e-16
+ridge_check 1 512 1.6479873021779667e-17
+inspect dsprites_122420 2100 periodic split 111.4
+inspect dsprites_122420 2550 random None 13.0
+scored dsprites_122420 428 calls 93.9
+schedule shapes3d_122420 {'ema': [1120, 2090], 'periodic': [1100, 2100], 'random': [820, 2190]}
+inspect shapes3d_122420 820 random None 14.7
+inspect shapes3d_122420 1100 periodic None 14.5
+inspect shapes3d_122420 1120 ema None 14.4
+inspect shapes3d_122420 2090 ema None 14.6
+inspect shapes3d_122420 2100 periodic None 14.5
+inspect shapes3d_122420 2190 random None 15.1
+scored shapes3d_122420 183 calls 40.3
+schedule cifar_122421 {'ema': [1220, 2200], 'periodic': [1100, 2080], 'random': [1540, 1990]}
+ridge_check 0 256 1.1102230246251565e-16
+ridge_check 1 512 9.540979117872439e-18
+inspect cifar_122421 1100 periodic grow 135.1
+ridge_check 0 256 1.1102230246251565e-16
+ridge_check 1 512 1.3010426069826053e-17
+inspect cifar_122421 1220 ema grow 100.8
+inspect cifar_122421 1540 random None 11.7
+ridge_check 0 256 1.1102230246251565e-16
+ridge_check 1 512 4.683753385137379e-17
+inspect cifar_122421 1990 random grow 58.6
+inspect cifar_122421 2080 periodic None 11.5
+ridge_check 0 256 1.6653345369377348e-16
+ridge_check 1 512 2.7972416050126014e-17
+inspect cifar_122421 2200 ema split 105.4
+scored cifar_122421 265 calls 51.7
+schedule dsprites_122421 {'ema': [1220, 2200], 'periodic': [1100, 2100], 'random': [980, 1770]}
+inspect dsprites_122421 980 random None 12.9
+inspect dsprites_122421 1100 periodic None 12.7
+inspect dsprites_122421 1220 ema None 12.5
+inspect dsprites_122421 1770 random None 12.4
+inspect dsprites_122421 2100 periodic None 12.3
+inspect dsprites_122421 2200 ema None 11.7
+scored dsprites_122421 154 calls 33.1
+schedule shapes3d_122421 {'ema': [1210, 1880], 'periodic': [1090, 2070], 'random': [1020, 2530]}
+inspect shapes3d_122421 1020 random None 16.5
+inspect shapes3d_122421 1090 periodic None 15.9
+inspect shapes3d_122421 1210 ema None 15.8
+inspect shapes3d_122421 1880 ema None 15.6
+inspect shapes3d_122421 2070 periodic None 14.6
+inspect shapes3d_122421 2530 random None 14.8
+scored shapes3d_122421 183 calls 45.6
+schedule cifar_122422 {'ema': [1050, 2030], 'periodic': [1100, 2100], 'random': [820, 1750]}
+ridge_check 0 256 1.1102230246251565e-16
+ridge_check 1 512 1.9081958235744878e-17
+inspect cifar_122422 820 random grow 62.3
+ridge_check 0 256 1.6653345369377348e-16
+ridge_check 1 512 1.3010426069826053e-17
+inspect cifar_122422 1050 ema grow 102.3
+ridge_check 0 256 1.1102230246251565e-16
+ridge_check 1 512 2.2551405187698492e-17
+inspect cifar_122422 1100 periodic grow 89.4
+ridge_check 0 256 5.551115123125783e-17
+ridge_check 1 512 3.122502256758253e-17
+inspect cifar_122422 1750 random grow 59.8
+ridge_check 0 256 2.220446049250313e-16
+ridge_check 1 512 1.7780915628762273e-17
+inspect cifar_122422 2030 ema grow 105.7
+ridge_check 0 256 1.1102230246251565e-16
+ridge_check 1 512 1.431146867680866e-17
+inspect cifar_122422 2100 periodic grow 92.2
+scored cifar_122422 327 calls 59.4
+schedule dsprites_122422 {'ema': [1050, 2020], 'periodic': [1100, 2100], 'random': [1350, 2180]}
+ridge_check 0 256 1.1102230246251565e-16
+ridge_check 1 512 1.214306433183765e-17
+inspect dsprites_122422 1050 ema split 113.3
+inspect dsprites_122422 1100 periodic None 12.1
+inspect dsprites_122422 1350 random None 11.8
+inspect dsprites_122422 2020 ema None 12.1
+inspect dsprites_122422 2100 periodic None 10.8
+inspect dsprites_122422 2180 random None 12.1
+scored dsprites_122422 274 calls 59.4
+schedule shapes3d_122422 {'ema': [1050, 2020], 'periodic': [1120, 2100], 'random': [1510, 1740]}
+inspect shapes3d_122422 1050 ema None 8.7
+ridge_check 0 256 6.661338147750939e-16
+ridge_check 1 512 2.47198095326695e-17
+inspect shapes3d_122422 1120 periodic split 73.4
+inspect shapes3d_122422 1510 random None 8.4
+ridge_check 0 256 6.661338147750939e-16
+ridge_check 1 512 4.90059381963448e-17
+inspect shapes3d_122422 1740 random split 49.0
+inspect shapes3d_122422 2020 ema None 8.1
+inspect shapes3d_122422 2100 periodic None 8.0
+scored shapes3d_122422 365 calls 48.4

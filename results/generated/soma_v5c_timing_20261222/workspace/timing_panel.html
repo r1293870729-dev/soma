@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SOMA · V5-C 的三种编辑时机</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#102e3d;--blue:#3155a5;--white:#fff;--teal:#007765;--rust:#a23e1c;--ink:#183645;--rule:#dbe5e6;--faint:#eff5f5;--sub:#496572}
+body{margin:0;background:#f3f7f7;color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,3.5vw,39px);line-height:1.32}h2{font-size:21px}h3{font-size:17px;margin-top:18px}
+main,.wrap{width:min(1160px,94%);margin:auto}header{background:var(--navy);color:var(--white);padding:32px 0 34px;border-top:5px solid #60ddba}header p{color:#cee4ed;margin-top:9px;max-width:890px}.kicker{font-size:12px;color:#79e5c9;letter-spacing:1.7px;font-weight:bold;margin-bottom:11px}a{color:#115a89;text-decoration-thickness:1px;text-underline-offset:3px}
+nav{display:flex;flex-wrap:wrap;gap:8px 23px;padding:14px 0 0;font-weight:550}section{border:1px solid var(--rule);border-radius:14px;background:var(--white);padding:22px 25px;margin:17px 0}
+.row{display:flex;align-items:center;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.chips{display:flex;align-items:center;gap:4px;flex-wrap:wrap;background:var(--faint);padding:4px;border-radius:9px}
+.chips button,select{background:transparent;border:0;border-radius:7px;padding:8px 12px;color:var(--ink);font:inherit;cursor:pointer;font-weight:520;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--navy);color:var(--white)}
+select{background:var(--white);border:1px solid #bacdd4}label,.sub{color:var(--sub);font-size:14px}.sub{margin:9px 0}.new{color:var(--teal);font-weight:620}summary{cursor:pointer;color:#075a72;padding:9px 0;font-weight:590}details{margin-top:12px;border-top:1px solid var(--rule)}
+.scroll{overflow:auto;max-width:100%;margin:12px 0}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}td,th{padding:9px 12px;white-space:nowrap;text-align:right;border-bottom:1px solid var(--rule);background:var(--white)}th{background:#edf4f6;font-weight:550;color:#3d5764}
+th:first-child,td:first-child{position:sticky;left:0;z-index:1;text-align:left}
+tr.macro td{background:#f1f7f8;font-weight:660}tbody tr:hover td{background:#f9f7ed}
+td b{font-weight:690;color:#153b4d;border-bottom:2px solid #1c9b85}.pos{color:var(--teal)}.neg{color:var(--rust)}
+.note{border-left:3px solid var(--teal);background:#edf8f5;border-radius:0 8px 8px 0;padding:12px 14px;margin-top:14px}
+.call{font-size:13px;letter-spacing:0.6px;color:var(--teal);font-weight:630}
+.summ{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:15px 0}
+.summ div{padding:14px;background:#f3f7f7;border-radius:8px}.summ strong{display:block;font-size:clamp(20px,2.3vw,27px);color:var(--ink)}.summ span{font-size:13px;color:var(--sub)}
+#forest{display:grid;gap:0;margin:8px 0}
+.pair{display:grid;grid-template-columns:144px 1fr 235px;gap:18px;align-items:center;padding:4px 0;font-size:13px}
+.pair span{text-align:right}.ticks{display:flex;justify-content:space-between;color:var(--sub);font-size:12px}
+.strip{height:23px;position:relative;background:linear-gradient(90deg,#fff4ef 50%,#ebf8f5 50%);border-radius:3px}
+.strip:before{content:'';height:100%;width:1px;position:absolute;left:50%;background:#98a9ae}
+.strand,.point{position:absolute;top:50%;background:currentColor}.strand{height:3px;transform:translateY(-50%);border-radius:2px}
+.point{width:10px;height:10px;transform:translate(-50%,-50%);border-radius:50%}
+.pair strong{font-size:14px;font-weight:540}footer{font-size:13px;color:var(--sub);margin:14px 0 28px}
+@media(max-width:750px){.pair{grid-template-columns:114px 1fr;gap:4px 10px;padding:7px 0}.pair span{grid-column:2}.pair strong{font-size:13px}.summ{gap:7px}.summ div{padding:10px}.summ span{display:block;font-size:12px}td,th{padding:8px 10px}section{padding:16px 12px}header{padding:20px 0}.chips button{padding:8px 7px}h2{font-size:19px}}
+@media(max-width:460px){.summ{grid-template-columns:1fr}.summ div{display:grid;align-items:center;grid-template-columns:2fr 3fr}.summ strong{font-size:18px;text-align:right}.summ span:last-child{grid-column:1/-1}.pair{grid-template-columns:90px 1fr}.pair span{font-size:12px}.chips{gap:0}.chips button{font-size:13px}.ticks{font-size:11px}label,select{max-width:100%}}
+@media print{.scroll{overflow:visible}th,td{font-size:10px;padding:5px}nav,.chips{display:none}section{break-inside:avoid}*{print-color-adjust:exact}}
+</style></head><body>
+<header><div class="wrap"><div class="kicker">SOMA　 /　 V5-C　 /　 12 + 12 PAIRED SEEDS</div>
+<h1>固定编辑验收后，哪种时机更有利？</h1><p id="summary"></p></div></header>
+<main>
+<nav aria-label="报告目录"><a href="#effect">配对差异</a><a href="#seed">逐种子</a><a href="#cost">申请与接受</a><a href="#rules">计算方法</a><a href="details.html#path">实测探针曲线 ↗</a><a href="RESULTS.md">文字版结果</a></nav>
+<section>
+<div class="row"><h2>切换后 500 步的平均平衡准确率</h2><div id="batch" class="chips" aria-label="种子批次"><button data-id="added">新增 12</button><button data-id="before">原 12</button><button data-id="pooled">合并 24</button></div></div>
+<p id="scope" class="sub"></p><div id="cards" class="summ"></div>
+<div id="table" class="scroll"></div>
+<p class="sub">高亮该行三种触发方式中的最高均值。差值取 EMA-R 减去定期、随机两者中较高的均值，单位为百分点。胜平负在每个种子内分别判断，平局计入总数。</p>
+<div class="note" id="dsnote"></div><p class="sub" id="twotests"></p>
+</section>
+<section id="effect"><div class="row"><h2>EMA-R 分别领先或落后多少？</h2><div class="chips" id="against"><button data-id="periodic">对定期</button><button data-id="random">对随机</button></div></div>
+<p id="legend" class="sub"></p><div id="forest"></div><div id="compare" class="scroll"></div>
+<p id="inference" class="sub"></p></section>
+<section id="seed"><div class="row"><h2>同一个种子，三种触发</h2><label>范围　<select id="domain"><option value="macro">四集等权</option><option value="controlled">controlled</option><option value="cifar">CIFAR / CIFAR-C</option><option value="dsprites">dSprites</option><option value="shapes3d">Shapes3D</option></select></label></div>
+<p class="sub">每条父轨迹三种方式的申请数相同。保留次数由各自的编辑收益决定。下方的预算表也随范围切换。</p>
+<div id="pairs" class="scroll"></div></section>
+<section id="cost"><h2 id="costlabel">触发与实际编辑</h2>
+<div id="budget" class="scroll"></div><p class="sub" id="hits"></p>
+<p class="sub">命中指切换后 500 步内有申请，包括被拒的申请。窗口计数含 controlled 两个来源，四集命中率先将它们平均。预算按单独运行每个策略计算，实际检查重合时共享。旧任务相对恢复缺口越低越好。</p>
+<div id="more" class="scroll"></div>
+<p id="oldgap" class="sub"></p></section>
+<section id="rules"><h2>怎样读这项验证</h2>
+<p class="sub">全部策略都用 V5-C。每次切换后按第 1、50、100、…、500 步统计已出现任务的平均 BA。每条父轨迹从未编辑快照单独分支，两个切换各占一半。controlled 两个生成器等权，四个数据集再等权。各训练种子在相同原图划分上比较。</p>
+<details><summary>EMA-R、定期与随机怎样配对？</summary><p>双门、梯度资格、候选顺序、每个候选 20 步预热、P3 和验收均与原批相同。EMA-R 先在父轨迹上自然申请，最多两次，不设兜底。其他两组只取得总次数和可选时点，定期取最接近区间中点的合格时刻，随机用独立种子抽取。零申请、拒绝和失败均保留，拒绝不补。适用范围限于事后次数匹配的单次编辑对照。</p></details>
+<details><summary>什么证据才支持 EMA-R 更好？</summary><p>新增 12 个种子的平均 BA 是本次追加比较的依据。对同一种子的差值做双侧符号翻转检验，要求零假设下差值符号可交换。四集平均两项对照一起校正，四个数据集各两项对照组成另外八项校正。两项差值都为正并且两项 Holm 校正 p 都小于 0.05，才判断同时优于两种对照。判定使用完整精度。</p></details>
+<details><summary>与此前 10 胜、2 平、0 负的关系</summary><p>此前固定 EMA-R，比较 V5-C 和 V5 两种验收。本次固定 V5-C，改变申请时机。这两组比较回答不同问题。切换定位能力、编辑通过率和后续探针成绩也分别报告。</p></details>
+<nav><a href="../plans/timing_replication.json">运行前方案</a><a href="v5c_groups.csv">汇总表</a><a href="v5c_paired.csv">逐种子分数</a><a href="v5c_tests.csv">配对检验</a><a href="v5c_costs.csv">计算预算</a><a href="validation.json">核对记录</a><a href="details.html">轨迹与验收附录</a></nav>
+</section><footer>本页按完整配对报告，未筛除不利种子。本轮为训练随机性复核，未启用新的最终测试集。</footer>
+</main>
+<script id="payload" type="application/json"><!--TIMING--></script>
+<script>
+const $=s=>document.getElementById(s),D=JSON.parse($('payload').textContent),L={ema:'EMA-R',periodic:'定期',random:'随机',macro:'四集等权',controlled:'controlled',cifar:'CIFAR / CIFAR-C',dsprites:'dSprites',shapes3d:'Shapes3D'},A=['ema','periodic','random'];
+let batch='added',against='periodic';
+const part=(k)=>D[k].filter(t=>t.batch===batch),fmt=(a,n=4)=>a.toFixed(n),pct=a=>fmt(a)+'%',sg=a=>(a>=.00005?'+':'')+(Math.abs(a)<.00005?'0.0000':fmt(a)),color=a=>a>1e-9?'pos':a< -1e-9?'neg':'',mark=a=>'<span class="'+color(a)+'">'+sg(a)+'</span>',w=t=>[t.wins,t.ties,t.losses].join(' / '),hi=r=>A.map(a=>r[a]===Math.max(...A.map(z=>r[z]))?'<b>'+pct(r[a])+'</b>':pct(r[a]));
+const tab=(id,head,rows)=>$(id).innerHTML='<table><thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr class="'+(r[0]==='四集等权'?'macro':'')+'">'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+$('summary').textContent=D.headline+' '+D.overview;
+function render(){
+ const g=part('groups'),best=g[0],newbatch=batch==='added',rr=part('tests').filter(t=>t.control===against),scope=$('domain').value;
+ for(const b of document.querySelectorAll('.chips button'))b.setAttribute('aria-pressed',String((b.parentNode.id==='batch'?batch:against)===b.dataset.id));
+ $('scope').textContent=({added:'新增 122411–122422 · 独立复核',before:'原 122311–122322 · 已观察的历史结果',pooled:'原 12 + 新增 12 · 合并结果仅作描述'})[batch]+'　|　平衡准确率越高越好';
+ const card=(a,b,c)=>'<div><span>'+a+'</span><strong>'+b+'</strong><span>'+c+'</span></div>';
+ $('cards').innerHTML=card('四集等权 · EMA-R',pct(best.ema),'与不编辑相比 '+sg(best.over_plain)+' 点')+card('相对较强触发对照',mark(best.over_best),'百分点 · 对照为'+(Math.abs(best.periodic-best.random)<1.e-9?'两者并列':best.periodic>best.random?'定期':'随机'))+card('单种子胜 / 平 / 负',w(best),'每个种子都比较两个对照');
+ tab('table',['数据集','EMA-R','定期','随机','不编辑','对较强对照 / 点','胜 / 平 / 负'],g.map(q=>[L[q.dataset],...hi(q),pct(q.plain),mark(q.over_best),w(q)]));
+ $('dsnote').textContent=newbatch?D.ds_note:'此批次有 '+g.slice(1).filter(t=>t.over_best>1e-9).length+'/4 个数据集的 EMA-R 样本均值同时领先。仅新增批次用于本轮假设检验。';
+ $('twotests').textContent=newbatch?D.summary_tests:'';
+ $('hits').textContent=newbatch&&scope==='macro'?D.hit_tests:'';
+ $('legend').textContent='点为 EMA-R 减去'+L[against]+'的平均差，线段为按种子配对重抽的描述性 95% 区间，单位为百分点。';
+ const ext=Math.max(.001,...rr.map(x=>Math.max(Math.abs(x.lo),Math.abs(x.hi),Math.abs(x.delta))))*1.1;
+ const x=a=>(a+ext)/(2*ext)*100;
+ $('forest').innerHTML='<div class="pair"><div></div><div class="ticks"><span>−'+fmt(ext,3)+'</span><span>0</span><span>+'+fmt(ext,3)+'</span></div></div>'+rr.map(q=>'<div class="pair"><strong>'+L[q.dataset]+'</strong><div class="strip '+color(q.delta)+'" aria-hidden="true"><div class="strand" style="left:'+x(q.lo)+'%;width:'+(x(q.hi)-x(q.lo))+'%"></div><div class="point" style="left:'+x(q.delta)+'%"></div></div><span>'+mark(q.delta)+'　['+sg(q.lo)+', '+sg(q.hi)+']</span></div>').join('');
+ tab('compare',['数据集','对'+L[against]+' / 点','胜 / 平 / 负','删一种子均差范围','Holm p'],rr.map(q=>[L[q.dataset],mark(q.delta),w(q),sg(q.loo_min)+' 至 '+sg(q.loo_max),newbatch?fmt(q.holm,5):'仅描述']));
+ $('inference').textContent='正值有利于 EMA-R。每次删去一个种子，再计算余下种子的平均差。95% 区间不作多重校正。'+(newbatch?'四集总体校正两项，单数据集校正八项。':'');
+ tab('pairs',['种子','EMA-R','定期','随机','比定期 / 点','比随机 / 点','共同申请','保留（EMA-R / 定期 / 随机）'],part('paired').filter(q=>q.dataset===scope).map(q=>[q.seed,...hi(q),mark(q.delta_periodic),mark(q.delta_random),q.N,A.map(a=>q[a+'_accepted']).join(' / ')]));
+ const costs=part('costs').filter(q=>q.dataset===scope);
+ $('costlabel').textContent='申请与编辑 · '+L[scope];
+ tab('budget',['方式','申请','切换后命中','命中率','接受','搜索更新','额外编码行','旧任务缺口 ↓'],costs.map(q=>[L[q.arm],q.N,q.checks_in_window+'/'+q.nwindows,pct(q.h500),q.accepted,q.updates,q.extra_encodes,pct(q.gap)]));
+ tab('more',['方式','扩维','拆分','合并','剪枝','当前阶段新增任务 BA','旧任务 BA','切换后第 500 步 BA'],costs.map(q=>[L[q.arm],q.grow,q.split,q.merge,q.prune,pct(q.new),pct(q.old),pct(q.end)]));
+ $('oldgap').textContent=(newbatch&&scope==='macro')?'旧任务恢复缺口按原验收研究的三项比较校正。以对照缺口减去 EMA-R 缺口，'+D.gap.map(q=>'相对'+L[q.b]+'为 '+sg(q.advantage)+' 点（校正 p = '+fmt(q.holm,5)+'）').join('，')+'。':'本表中的效果指标按相同权重汇总，次数为实际记录总数。';
+}
+for(const b of document.querySelectorAll('.chips button')) b.onclick=()=>{if(b.parentNode.id==='batch')batch=b.dataset.id;else against=b.dataset.id;render()};
+$('domain').onchange=render;render();
+</script>
+</body></html>

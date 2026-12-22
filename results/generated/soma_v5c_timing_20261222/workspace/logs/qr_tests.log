@@ -1,0 +1,30 @@
+ridge_check 0 256 2.220446049250313e-16
+ridge_check 0 256 2.220446049250313e-16
+ridge_check 1 256 5.759824041329242e-18
+./veto6.py:75: RuntimeWarning: divide by zero encountered in matmul
+  assert paired_ridge(x@rot,y,x,True)['delta']>.8
+./veto6.py:75: RuntimeWarning: overflow encountered in matmul
+  assert paired_ridge(x@rot,y,x,True)['delta']>.8
+./veto6.py:75: RuntimeWarning: invalid value encountered in matmul
+  assert paired_ridge(x@rot,y,x,True)['delta']>.8
+ridge_check 1 256 4.440892098500626e-16
+ridge_check 1 256 4.440892098500626e-16
+ridge_check 1 256 4.440892098500626e-16
+PASS input linear readout, identity tie, harmful old representation, affine scaling, rotation
+./veto6.py:20: RuntimeWarning: divide by zero encountered in matmul
+  w=np.linalg.solve(a.T@a+RULE['ridge']*np.eye(x.shape[1]),a.T@y[train])
+./veto6.py:20: RuntimeWarning: overflow encountered in matmul
+  w=np.linalg.solve(a.T@a+RULE['ridge']*np.eye(x.shape[1]),a.T@y[train])
+./veto6.py:20: RuntimeWarning: invalid value encountered in matmul
+  w=np.linalg.solve(a.T@a+RULE['ridge']*np.eye(x.shape[1]),a.T@y[train])
+./veto6.py:21: RuntimeWarning: divide by zero encountered in matmul
+  loss[test]=np.square(y[test]-x[test]@w).sum(1)/scale
+./veto6.py:21: RuntimeWarning: overflow encountered in matmul
+  loss[test]=np.square(y[test]-x[test]@w).sum(1)/scale
+./veto6.py:21: RuntimeWarning: invalid value encountered in matmul
+  loss[test]=np.square(y[test]-x[test]@w).sum(1)/scale
+ridge_check 0 256 2.220446049250313e-16
+ridge_check 0 256 4.440892098500626e-16
+ridge_check 0 256 4.440892098500626e-16
+ridge_check 0 256 2.220446049250313e-16
+PASS comparison against torch QR

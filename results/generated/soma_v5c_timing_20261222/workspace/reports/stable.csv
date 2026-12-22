@@ -1,0 +1,6 @@
+﻿source,opportunities,signals,requests,forced,accepted_v5,accepted_v6,accepted_v5c,rollback
+product_fourier,70,0,0,8,2,0,0,True
+mixed_harmonics,70,0,0,8,0,0,0,True
+cifar,70,0,0,8,7,4,6,True
+dsprites,70,0,0,8,1,0,1,True
+shapes3d,70,0,0,8,0,0,0,True

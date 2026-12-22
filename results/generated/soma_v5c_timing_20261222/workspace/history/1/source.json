@@ -1,0 +1,11 @@
+{
+ "source": "soma_ema_replication_20261221",
+ "files": {
+  "editor5.py": "ab77742853d3ca366d076e80d69b4e946d086eac8c18517e18d6e9e325948404",
+  "gates.py": "09b7bf7c4fe44f61d708e9118a09ea3d53b90a68ee29b51205cc1166f95056c1",
+  "common4.py": "4b5d895d99a51d8e804c75c0b72676aeff527fde2fda40e22b2fa0b4091ce1b6",
+  "operators4.py": "e40c47d0a254d0e4200ecbba28d2ab8e10947689227ed660b90b293bd9ed54dd",
+  "readout4.py": "8aafa020ddbea06507837e1d1a037a033e156537a64eafc7f58086010a2705e5",
+  "plans/protocol.json": "397c4eb2471dc374be683221757d20dd947c27cde9e08eea8a074c5000a4a983"
+ }
+}
