@@ -1,0 +1,9 @@
+﻿control,dataset,contribution
+periodic,controlled,0.022350079499608693
+periodic,cifar,-0.020165791169998542
+periodic,dsprites,0.0031705234886244917
+periodic,shapes3d,0.003209895285009553
+random,controlled,0.00139720875893475
+random,cifar,0.04339443898237416
+random,dsprites,0.004686717492179859
+random,shapes3d,0.0030196288366715804

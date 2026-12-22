@@ -1,0 +1,65 @@
+{
+  "project": "V7 operation-specific edit acceptance on frozen clocks",
+  "population": "New training seeds 122211..122222 inclusive, stable 122202, fit 82601 inherited. Same five stream families under four dataset weights. All failures, abstentions and refusals retained. Identical underlying source partitions as before. No final test.",
+  "branches": "Use existing, unmodified, chronologically simulated gate and V5 candidate code. Each arm branches from the same unedited parent. Paired methods are post hoc count-matched on its eligibility grid, not independent policy deployments. Reuse each actually accepted V5 fork and same-warm continuation. V6 only vetoes. On a veto take the unedited reference at future times and zero net edit benefit, with no alternate candidate, extra attempts or retiming. Evaluate all V5 forks even if vetoed, for a paired counterfactual. V7 and V6 are parallel filters over the V5 first winner. Promote or veto independently. No substitutions. Only the scoring branch, never the acceptance procedure, uses probes.",
+  "guard": {
+    "folds": 2,
+    "ridge": 1,
+    "blocks": 8,
+    "old_se": 1,
+    "std_floor": 1e-06,
+    "current_n": 256,
+    "anchor_n": 512,
+    "warm_steps": 20
+  },
+  "metrics": "Primary downstream metric relative old BA gap (lower) vs periodic, random, V6 EMA, V5 EMA. Secondary average all-seen BA (+1..500), event +500, new-task BA, old BA, all requests mean edit-vs-null BA at +50/100/150/200, veto costs. All per plans/analysis.json. No decisions based on scores.",
+  "inference": "Average two transitions, both controlled generators, four datasets, per seed. Resample training seeds together for descriptive 95% percentile intervals. Two-sided sign flips under seed-level symmetry, Holm over four primary gap contrasts, timing Holm separately. Exploratory secondary outcomes. Show raw paired counts too. No interim selection.",
+  "bootstrap": {
+    "reps": 20000,
+    "seed": 772666
+  },
+  "primary": "gap",
+  "secondary": [
+    "seen",
+    "ba_gain"
+  ],
+  "versions": [
+    "v5",
+    "v6",
+    "v7"
+  ],
+  "arm_order": [
+    "ema",
+    "periodic",
+    "random"
+  ],
+  "contrasts": [
+    [
+      "v7",
+      "ema",
+      "v7",
+      "periodic"
+    ],
+    [
+      "v7",
+      "ema",
+      "v7",
+      "random"
+    ],
+    [
+      "v7",
+      "ema",
+      "v6",
+      "ema"
+    ],
+    [
+      "v7",
+      "ema",
+      "v5",
+      "ema"
+    ]
+  ],
+  "rule_v6": "For a V5 acceptance, independently of timing arm and without future observations or task labels, use arrived current inputs ('future' is the 256-row held-out present block for the earlier progress audit; no future losses loaded) and S1 white anchor (512 private reference inputs queried at t=500). No test feedback. Both disjoint from warm/eval/audit and probes by source roles. Use frozen means of [c,r]. Twofold cross-fitted standardized ridge, penalty 1 in sum-squared-error units (one standardized observation), train means only. Score mean per-row squared error divided by train-mean reference error on each held-out half. Current target = full input, anchor target = pre-edit encoder means on the old block, per-dimension train-scaled. Delta = error after matched no-edit warm minus error after edited warm. Retain iff current delta >0 and old delta >= -1 block SE. Eight blocks over held-out row errors. SE is a tolerance only. No parameter search. These are proxies, not BA or proof of retention.",
+  "rule": "V7 on same V5 first winner: all operations require anchor delta >= -SE from V6. Prune requires V6 current delta >0 AND two-fold ridge on pre-edit code to predict the removed mean from remaining means in both current and anchor. Mean of eight blocks (squared prediction error - exp(logvar)) + SE <=0 within each bank; natural posterior noise tolerance, not proof of redundancy. Merge requires V6 and recovering former routing w0-w1 on both banks no worse than null minus 1 SE by cross-fitted ridge on edited codes vs warmed null, unless flat variance <=1e-16 on either half. Grow requires current delta >= -SE and new mean sd>1e-6 with direct decoder column norm>1e-6. Split requires two live routes (each assigned mass >=1 sample on 256, sd contrast >1e-6), pixel superiority is not required. Tolerance 1e-6 is V6 standardization floor. No extra fitted model updates or search. These are label-free engineering choices, not handout requirements. No changes to training loss, P3, clock, budget or thresholds.",
+  "timing": "Separate family: fraction of all jittered switch windows [tau,tau+500) containing an actual request. Compare EMA against periodic and random, Holm for two. Sensitivity horizons 50,100,150,200,300,500. Penalized delay 500 on miss. Show raw clock starts and stable opportunities. Descriptive control for fixed time alignment: compare each schedule with boundaries from the other 11 seeds of same source, aggregated in the identical way. Does not test early warning. No threshold selection."
+}

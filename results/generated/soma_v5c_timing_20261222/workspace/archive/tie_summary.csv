@@ -1,0 +1,5 @@
+﻿dataset,windows,no_request,no_accepted,same_tasks,total_checks,candidates,saved,passes_old,passes_new,changed_by_cost,independent_better,helps_readout,fit_only
+controlled,12,1,8,8,32,128,10,6,12,0,8,6,3
+cifar,6,0,0,0,18,72,16,3,19,0,16,10,6
+dsprites,6,0,3,3,18,72,3,12,3,0,3,1,2
+shapes3d,6,0,4,4,18,72,3,2,4,0,3,2,1

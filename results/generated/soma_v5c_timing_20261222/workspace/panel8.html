@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V5-C · 轨迹与编辑附录</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:66px}body{margin:0;background:#f2f5f6;color:#172e3e;font:15px/1.64 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main,.wrap{width:min(1210px,94%);margin:auto}header{color:#fcfffe;background:#103347;border-bottom:4px solid #20a991;padding:32px 0 29px}
+header .wrap{display:grid;grid-template-columns:3fr 1fr;gap:24px;align-items:center}h1{font-size:clamp(25px,4vw,40px);margin:8px 0;line-height:1.33}h2{font-size:23px;margin:0 0 14px;line-height:1.4}h3{font-size:17px;margin:20px 0 7px}p{margin:6px 0 10px}header p{color:#c5dce4;font-size:15px}
+.tag,.num{font:bold 12px/1.5 ui-monospace,monospace;letter-spacing:1.2px}.tag{color:#74decb}.num{background:#e5f4f0;color:#146859;border-radius:6px;padding:6px 8px;vertical-align:4px;margin-right:10px}
+.progress{padding:12px 16px;border-left:1px solid #60909c;font-size:14px}.progress b{font-size:26px;display:block;color:#fff}.progress div{color:#c5dce4}
+nav{background:white;box-shadow:0 2px 3px #0d375509;position:sticky;top:0;z-index:4}nav div{display:flex;gap:25px;overflow:auto;padding:13px 0}
+a{color:#12625e;text-decoration:none;white-space:nowrap;font-weight:600}a:hover{text-decoration:underline}
+section{margin:19px 0;padding:24px 28px;background:#fff;border:1px solid #dce5e9;border-radius:14px}section#key{border-top:3px solid #138674}
+.row,.legend{display:flex;flex-wrap:wrap;align-items:center;gap:9px 14px;margin:12px 0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tile{border:1px solid #dbe6e9;border-radius:10px;padding:15px;background:#fafdfe}.tile strong{display:block;font-size:25px;line-height:1.45;letter-spacing:-.8px;color:#103e54}
+.tile small,.mini,footer{display:block;color:#516877;font-size:13px}.mini{margin:8px 0 12px}.tile p{margin:4px 0 0;font-size:14px}
+.notice,.method{border-left:3px solid #168371;padding:12px 16px;margin:13px 0;background:#eff8f5;border-radius:0 6px 6px 0}.warn{border-color:#b1792c;background:#fff7e9}
+table{border-collapse:collapse;min-width:100%;font-size:14px}td,th{text-align:right;white-space:nowrap;padding:10px 12px;border-bottom:1px solid #e2eaef}
+th{background:#f0f5f7;color:#40596a;font-size:13px}td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:#f9fbfc}th:first-child{background:#f0f5f7}
+tr.focus td{background:#ebf6f2;font-weight:600}tbody tr:hover td{background:#edf5fb}.scroll{overflow:auto;max-width:100%;margin:8px 0}
+.good{color:#006e5a;font-weight:700}.bad{color:#ac3e28}.muted{color:#5f7480}.note{text-decoration:underline dotted;text-underline-offset:3px}
+select,button{font:inherit;font-size:14px;max-width:100%;padding:7px 11px;border:1px solid #b8cdd5;color:#123245;background:#fff;border-radius:7px;cursor:pointer;min-height:37px}
+button:hover{background:#ecf8f6}button.on,button.cta{color:white;background:#086b5f;border-color:#086b5f}label{color:#4a6271;font-size:13px;display:flex;gap:7px;flex-wrap:wrap;align-items:center;max-width:100%}select:focus,button:focus{outline-color:#197e76}
+summary{color:#13655f;font-weight:600;cursor:pointer;padding:9px 0}details{border-top:1px solid #e1e9ec;margin-top:12px;padding:4px 0}.chart{width:100%;min-width:0}
+svg{display:block;width:100%;overflow:visible}svg text{fill:#476170;font:12px ui-monospace,monospace}.legend i{display:inline-block;width:22px;vertical-align:middle;border-top:3px solid;margin-right:6px}
+.legend span{font-size:13px}.smallTitle{color:#344d60;font-weight:650}.chartout{padding:8px 12px;background:#f0f5f7;border-radius:5px;font-size:13px}
+footer{text-align:center;padding:4px 0 25px}code{overflow-wrap:anywhere}.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:760px){header .wrap,.grid,.split{grid-template-columns:1fr;gap:9px}header{padding:18px 0 17px}.progress{border-left:none;padding:0}.progress b{font-size:18px}.progress div{font-size:12px}nav div{gap:19px}nav a{font-size:14px}h2{font-size:19px}section{padding:15px 12px;margin:11px 0}.tile{padding:10px 12px}.tile strong{font-size:22px}td,th{font-size:13px;padding:9px}body{font-size:14px}.row{gap:9px}.mini{font-size:12px}}
+</style></head><body>
+<header><div class="wrap"><div><div class="tag">SOMA　/　Q2　 ·　新种子复核　 ·　V5 / V5-C / V6</div><h1>附录 · 时机与结构验收</h1><p>同一父模型、相同申请次数、相同候选预热。保持双门与 P3 不变，单独检验保护剪枝和合并的作用。</p></div><div class="progress" id="progress"></div></div></header>
+<nav><div class="wrap"><a href="index.html">返回主报告</a><a href="#key">本轮结果</a><a href="#rep">历史与本批</a><a href="#time">时机命中</a><a href="#clocks">三种触发</a><a href="#paired">配对差值</a><a href="#review">拦截效果</a><a href="#path">逐次复核</a><a href="#design">实验设计</a></div></nav>
+<main>
+<section id="key"><h2><span class="num">01</span>同次数下的检查时机与任务收益</h2>
+<div class="grid" id="cards"></div><div id="takeaway" class="notice"></div>
+<div id="signalstory" class="notice"></div><div class="scroll" id="mac"></div>
+<h3>申请命中切换后，有多少编辑真正改善探针？</h3>
+<div class="scroll" id="chain"></div>
+<div class="mini">事后分解。窗内通过仅计切换后 500 步内申请并获准的编辑。以申请后第 50、100、150、200 步的平均 BA 相对等量续训的差值计算正负。0.1 和 0.5 点两列检查是否仅有微小变化。窗外正向单列，最后一列使用全部申请。每列统计范围不同，次数多也可能单次改善较小。</div>
+<p class="mini">本轮四集等权，先在每个种子内平均 controlled 的两种生成器。时机只影响检查发生的时刻，三种验收规则均在同一个母模型的同一个候选上作判断。</p></section>
+<section id="rep"><h2>为什么原报告看起来更好？</h2>
+<div class="notice">原 V5 只有 3 个种子。EMA-R 相对不编辑增加 0.092 个百分点，其中约 0.063 点来自 dSprites 种子 92813 的一次扩维。这个贡献按该窗口在完整实验中的权重折算。</div>
+<div class="row"><label>逐批对照<select id="legacyMetric"><option value="seen">全部任务 BA ↑</option><option value="gap">旧任务恢复缺口 ↓</option></select></label></div>
+<div class="scroll" id="batches"></div><div class="mini">各批都用原始 V5。每批各自计算，切勿跨批比较绝对 BA。胜平负按数据集与种子逐对计算，正优势代表该指标上 EMA-R 同时优于两种对照。</div>
+<h3>哪类操作拉高或拉低了平均分？</h3>
+<div class="row"><label>触发方式<select id="legacyArm"></select></label></div><div class="scroll" id="attrib"></div>
+<div class="mini">每行的四项贡献加起来，等于本批该方案相对未编辑父轨迹的任务差异。单元格括号中为全部接受次数，含窗口外申请。正值表示有利。此分解没有随机分配操作类别。</div>
+<details><summary>原始报告逐次查看 EMA-R 的九次编辑</summary><div class="scroll" id="nine"></div></details></section>
+<section id="time"><h2>切换之后，谁先提出申请？</h2>
+<div class="row"><label>查看范围 <select id="howfast"></select></label></div>
+<div id="flabel" class="legend"></div><div class="chart" id="fast"></div>
+<div id="alarm" class="notice"></div><div class="scroll" id="speed"></div>
+<div class="mini">分母含未申请的切换，窗口从切换的第一批开始。¹ 没命中按 500 步延迟计。错配列保留同一申请表，换为同一来源其他 11 个种子的切换时间。只看真实时间与错配时间的差异，不能推出提前预警。</div>
+<div class="scroll" id="stat"></div>
+<div class="mini">单独校正两项时机比较。原始窗口计数把 controlled 的两个来源各算一次，四数据集比例平均时将两者先合并。</div></section>
+<section id="clocks"><h2><span class="num">02</span>三种触发方式的结果</h2>
+<div class="row"><button class="on" id="v5">V5 · 原版</button><button id="v5c">V5-C · 仅保护压缩</button><button id="v6">V6 · 统一保护</button><label>终点<select id="metric"></select></label></div>
+<div id="verdict" class="notice"></div><div id="compare" class="scroll"></div><p id="explain" class="mini"></p>
+<div id="seeds" class="chart"></div>
+<div class="mini">每个点为同一数据集和同一训练种子下，EMA-R 相对当次较强对照的差值。右边表示同时领先。表中先求各方式均值后再比较，胜平负逐个种子计算。训练种子间的赢家可能不同。</div>
+<details><summary>查看每个种子的成绩及去掉一个种子后的范围</summary><div id="sensitivity" class="scroll"></div><div id="individual" class="scroll"></div></details>
+</section>
+<section id="paired"><h2><span class="num">03</span>这些差异有多稳定？</h2><div class="row"><label>比较指标<select id="estimand"></select></label></div>
+<div id="interval" class="chart"></div><div id="inference" class="scroll"></div>
+<p class="mini">右侧代表前一个方案更好。一次抽取整个种子对应的四数据集结果，以 12 个种子为配对单位，重复抽样 20,000 次得到描述性 95% 区间。V5 的缺口和 BA 合计 4 项主要比较，V5-C 的缺口另 3 项，分组执行 Holm 校正。空白校正值为描述性分析。</p>
+</section>
+<section id="review"><h2><span class="num">04</span>新增验收挡住了什么？</h2><p>V5 初筛后，V6 对所有候选额外检查，V5-C 仅检查压缩操作。即使被否决，也将 V5 原候选实际续训，与相同预热的未编辑模型比较。</p>
+<div class="row"><label>统计范围<select id="scope"></select></label></div><div id="veto" class="scroll"></div>
+<p class="mini">“避免损害”和“错过改善”使用申请后 200 步内四个实测时点对等量续训的平均 BA 差判定。正数为改善，负数为损害。这是方向统计，微小变化也会计入。合计按真实检查次数统计。</p>
+<details open><summary>每个触发器的实际编辑与预算</summary><div id="budget" class="scroll"></div><div id="ops" class="scroll"></div><div class="mini">¹ 以 V5 获准候选为参照。每次搜索 100 次额外更新。V6、V5-C 另做编码和线性读出，不增加模型参数更新。共享时点只计算一次，分策略表按各自单独运行所需的预算统计。</div></details>
+<details><summary>查看稳定流的自然报警与强制检查</summary><div id="stable" class="scroll"></div><div class="mini">稳定流的强制检查绕过双门，不计入自然误报。每个来源仅一条短稳定流。</div></details>
+</section>
+<section id="path"><h2><span class="num">05</span>回到同一条轨迹看下游探针</h2>
+<div class="row"><label>来源 · 种子<select id="case"></select></label><label>切换<select id="stage"><option value="2">S1 → S2</option><option value="3">S2 → S3</option></select></label><label>方式<select id="arm"></select></label><label>探针<select id="task"></select></label></div>
+<div id="which" class="notice"></div><div class="row"><label>未编辑父模型 · 每 10 步 <select id="clockmetric"><option value="shock">双向变化强度</option><option value="R">EMA-R 两点均值</option><option value="g">梯度与当时上限之比</option></select></label></div>
+<div class="chart" id="actplot"></div><p class="mini" id="actinfo"></p><h3>同一任务的平衡准确率</h3><div class="row" id="curve"></div>
+<div class="chart" id="plot"></div><div class="chartout" id="hover"></div>
+<p class="mini">只连接实际测量点。新增任务在出现之后参与平均。不同方式未编辑时会重合，可以单独勾选。竖线标记切换与该窗口首次申请。表格同时包含窗口外的检查。</p><div id="detail" class="scroll"></div>
+</section>
+<section id="design"><h2><span class="num">06</span>如何保证可比</h2>
+<div class="split"><div><h3>冻结的共同设置</h3><p>共享维度 4，私有维度 4，初始两个节点。每条父轨迹训练 3000 步。EMA-R 使用双向连续变化分数，阈值 6.96177。先等 100 步，再给至多 100 步等候梯度门，连续两次低于上限才申请。上限取稳定期与近期第 80 百分位的较大值，每个时段最多一次，无兜底。</p>
+<p>按本条 EMA-R 的实际申请总数，在共同资格表上安排定期和随机检查，不读取它的时刻或任务得分。属于事后次数匹配。每次都从未编辑快照独立分支，验证单次时机的价值。</p></div>
+<div><h3>三版如何控制风险</h3>
+<p>V5 在每次申请时给 Split、Grow、Merge 和 Prune 各一次机会，与编辑前和等量续训比较拟合收益。V5-C 只对会删除信息的合并、剪枝加保护，保留扩维和拆分的原始验收。V6 对四类操作全部加保护。</p>
+<p>保护要求当前样本的无标签线性读出改善，并且 S1 固定样本上的旧编码预测误差增幅不超过一个分块标准误。回归仅访问已到达样本，探针成绩不能反向改变验收。</p></div></div>
+<p class="mini">基础目标沿用高斯重构 σ=0.1、KL 权重 1、分离与使用项各 0.1。P3 扣分为 0.00016 × (L新 − L旧) / 2048，L 为条件结构描述长度加 0.5 × 容量估计 × ln(2048)。每次四候选和原模型各预热 20 步。分操作规则为本轮研究假设，一个标准误是工程容差。</p>
+<div class="notice warn">这是同一原图划分上的新训练种子复核。当前输入和旧编码的线性可读性是无标签替代量，仍须用独立任务评分检验。没有测试连续多次编辑策略或启用最终测试。</div>
+<div class="row" id="downloads"></div></section></main><footer>离线结果 · 所有图表由本次实验记录生成</footer>
+<script type="application/json" id="data"><!--DATA--></script><script>
+
+'use strict';
+const $=id=>document.getElementById(id),D=JSON.parse($('data').textContent),
+DT={controlled:'controlled',cifar:'CIFAR / CIFAR-C',dsprites:'dSprites',shapes3d:'Shapes3D',macro:'四集等权',all:'四集合计'},
+ST={...DT,product_fourier:'controlled · 乘积傅里叶',mixed_harmonics:'controlled · 混合谐波'},
+M={ema:'EMA-R',periodic:'定期',random:'随机',plain:'不编辑',unique:'全部时点去重'},
+K={gap:'旧任务恢复缺口 ↓',seen:'全部任务平均 BA ↑',ba_gain:'申请后平均增益 ↑',old:'旧任务 BA ↑',new:'新增任务 BA ↑',end:'切换后第 500 步 BA ↑'},
+H={retained:'通过',failed_anchor:'旧信息损失',failed_current:'当前未改善',failed_both:'两项均未过',base_reject:'原版未通过'},
+all=['controlled','cifar','dsprites','shapes3d'],methods=['ema','periodic','random'],
+match=(ls,d)=>ls.filter(x=>Object.entries(d).every(([a,b])=>x[a]===b)),first=(ls,d)=>match(ls,d)[0],
+sum=(ls,k)=>ls.reduce((a,x)=>a+x[k],0),mean=arr=>arr.reduce((a,x)=>a+x,0)/arr.length,
+f=(x,n=3)=>x==null?'—':Number(x).toFixed(n),pct=x=>x==null?'—':f(x)+'%',
+diff=x=>x==null?'—':(x>1e-9?'+':'')+(Math.abs(x)<1e-9?'0.000':f(x)),style=(x,c)=>'<span class="'+c+'">'+x+'</span>',
+dp=x=>style(diff(x),x>1e-9?'good':x< -1e-9?'bad':'muted'),
+opts=(k,dict)=>$(k).innerHTML=Object.entries(dict).map(([a,b])=>'<option value="'+a+'">'+b+'</option>').join(''),
+tab=(id,head,rows,hi=()=>false)=>$(id).innerHTML=rows.length?'<table><thead><tr>'+head.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr class="'+(hi(row)?'focus':'')+'">'+row.map(t=>'<td>'+(t??'—')+'</td>').join('')+'</tr>').join('')+'</tbody></table>':'<div class="mini">等待完整配对</div>',
+name=(t,a)=>t.toUpperCase().replace('5C','5-C')+' '+M[a],op=x=>x?x[0].toUpperCase()+x.slice(1):'—',wins=x=>[x.win,x.tie,x.loss].join(' / '),
+card=(a,b,c)=>'<div class="tile">'+a+'<strong>'+b+'</strong><small>'+c+'</small></div>',
+n=D.shared.length,ready=n===12;
+let version='v5c';
+$('progress').innerHTML='<b>'+D.verify.length+' / 60 条已评分</b><div>完整跨数据集种子 '+n+' / 12　·　'+(ready?'已完成':'阶段性结果')+'</div>';
+opts('metric',K);$('metric').value='seen';opts('estimand',K);opts('scope',{unique:M.unique,ema:M.ema,periodic:M.periodic,random:M.random});
+opts('case',D.cases.map(x=>ST[x.source]+' · '+x.seed));opts('arm',{ema:M.ema,periodic:M.periodic,random:M.random});
+const batchName=['原报告','复核一','复核二','本轮'];
+function historyView(){
+ const k=$('legacyMetric').value,arm=$('legacyArm').value,coh=match(D.cohorts,{arm:'ema'}),tone=k==='gap'?'gap_help':'contribution';
+ tab('batches',['V5 批次','种子','EMA-R','定期','随机','对较强对照 / 点','胜 / 平 / 负','命中窗口'],coh.map(q=>{
+    const i=q.cohort,lead=first(D.leader_history,{cohort:i,metric:k});
+    return [batchName[i],q.seed_min+'–'+q.seed_max,...methods.map(a=>pct(first(D.cohorts,{arm:a,cohort:i})[k])),dp(lead.advantage),wins(lead),q.hits+'/'+q.events]
+ }),r=>r[0]==='本轮');
+ tab('attrib',['V5 批次','扩维','拆分','合并','剪枝','相对不编辑 / 点'],coh.map(q=>{
+   let z=match(D.attribution,{cohort:q.cohort,arm});return [batchName[q.cohort],...z.map(t=>dp(t[tone])+' ('+t.accepted+')'),dp(sum(z,tone))]
+ }));
+ tab('nine',['轨迹','阶段','申请步','操作','未编辑 BA','编辑 BA','对等预热 / 点','对总体 BA 的贡献 / 点'],match(D.cases_ema,{cohort:0}).map(z=>[z.name,'S'+z.stage,z.step,op(z.op),pct(z.baseline),pct(z.after),dp(z.gain_vs_warm),dp(z.contribution)]));
+}
+function summary(){
+ opts('legacyArm',Object.fromEntries(methods.map(a=>[a,M[a]])));
+ $('legacyArm').onchange=historyView;$('legacyMetric').onchange=historyView;historyView();
+ let r=match(D.groups,{dataset:'macro'}),e=first(r,{version:'v5',arm:'ema'}),c=first(r,{version:'v5c',arm:'ema'}),v=first(r,{version:'v6',arm:'ema'}),t=first(D.timing,{dataset:'macro',arm:'ema'});
+ if(e&&c&&v){
+  const u=first(D.leaders,{dataset:'macro',version:'v5',metric:'seen'}),g=first(D.leaders,{dataset:'macro',version:'v5',metric:'gap'});
+  $('cards').innerHTML=card('EMA-R · 切换后 500 步命中',t.hit+' / '+t.windows,'原始窗口数，按四集等权为 '+pct(t.h500))+card('V5 · EMA-R 全部任务 BA',pct(e.seen),'对较强对照的优势 '+dp(u.vs_stronger)+' 点')+card('V5 · EMA-R 旧任务缺口',pct(e.gap),'对较强对照的优势 '+dp(g.vs_stronger)+' 点');
+  const pair=k=>match(D.contrasts,{family:'original',metric:k}).filter(z=>z.holm<.05&&z.advantage>0).length;
+  $('takeaway').innerHTML=ready?'V5 同时领先定期和随机的证据须通过两项比较。全部任务 BA 通过 '+pair('seen')+' / 2，旧任务恢复缺口通过 '+pair('gap')+' / 2。':'当前为完整种子的阶段性结果。';
+  $('signalstory').innerHTML='同一批 EMA-R 申请，V5 保留 '+e.accepted+' 次，V5-C 保留 '+c.accepted+' 次，V6 保留 '+v.accepted+' 次。只增加压缩保护后，BA 变化 '+dp(c.seen-e.seen)+' 点，旧任务缺口改善 '+dp(e.gap-c.gap)+' 点。此处比较相同触发器的不同验收规则。';
+  if(ready){
+   const delta=first(D.contrasts,{id:4,metric:'seen'}),g2=first(D.contrasts,{id:2,metric:'gap'});
+   $('signalstory').innerHTML+='<br><b>相同申请次数下的时机</b>　'+D.timing_contrasts.map(q=>'相对'+M[q.against]+'的 500 步命中率差 '+dp(q.advantage)+' 点（校正 p = '+f(q.holm,5)+'）').join('，')+'。<br><b>验收变化</b>　同用 EMA-R 时，V5-C 对 V5 全部任务平均 BA 的种子胜 / 平 / 负为 '+wins(delta)+'，仅作描述。V5-C 下 EMA-R 对定期的旧任务缺口优势为 '+dp(g2.advantage)+' 点（校正 p = '+f(g2.holm,5)+'，负值代表定期更好）。';
+  }
+ }else $('takeaway').textContent='等待五个来源完成首个共同种子，历史对照和已有单数据集结果可在下方查看。';
+ tab('mac',['方法','旧任务缺口 ↓','平均 BA ↑','全部申请收益 / 点','总申请','保留','窗内申请'],r.filter(y=>y.arm!=='plain'||y.version==='v5').map(y=>[y.arm==='plain'?M.plain:name(y.version,y.arm),pct(y.gap),pct(y.seen),y.arm==='plain'?'—':dp(y.ba_gain),y.N,y.accepted,y.checks_in_window]),row=>row[0].includes('EMA'));
+ tab('chain',['版本和方式','申请','命中','窗内通过','正向','负向','≥0.1 点','≥0.5 点','窗外正向','全部申请增益 / 点'],D.chain.map(z=>[name(z.version,z.arm),z.requests,z.hits,z.accepted,z.positive,z.neg,z.over01,z.over05,z.offwindow_positive,dp(z.macro_all_requests)]),u=>u[0].includes('EMA'));
+ let ds=[...new Set(D.timing.map(x=>x.dataset))];if(ds.includes('macro'))ds=['macro',...ds.filter(d=>d!=='macro')];
+ opts('howfast',Object.fromEntries(ds.map(a=>[a,DT[a]])));
+ $('howfast').onchange=clockchart;clockchart();
+ tab('stat',['EMA-R 相对','500 步命中率差 / 点','描述性 95% 区间','胜 / 平 / 负','校正 p'],D.timing_contrasts.map(t=>[M[t.against],dp(t.advantage),diff(t.lower)+' 至 '+diff(t.upper),wins(t),f(t.holm,5)]));
+}
+function clockchart(){
+ let rows=match(D.timing,{dataset:$('howfast').value});
+ if(!rows.length)return;
+ const span=[50,100,150,200,300,500],w=Math.max(268,$('fast').clientWidth),h=250,b=h-30;
+ const X=u=>40+(w-64)*(u-50)/450,Y=v=>b-(b-20)*v/100,cs=['#087768','#4763ab','#bc5b25'];
+ let c='<svg role="img" aria-label="切换后不同窗口中，至少申请一次检查的比例" viewBox="0 0 '+w+' '+h+'">';
+ for(let i of [0,25,50,75,100])c+='<path stroke="#dbe5eb" d="M40 '+Y(i)+'H'+(w-18)+'"/><text x="1" y="'+(Y(i)+4)+'">'+i+'%</text>';
+ for(let v of span)c+='<text x="'+X(v)+'" y="'+(b+20)+'" text-anchor="middle">'+v+'</text>';
+ for(let i of [2,1,0]){
+  let d=rows[i];c+='<polyline stroke="'+cs[i]+'" stroke-width="2.6" fill="none" points="'+span.map(v=>[X(v),Y(d['h'+v])].join(',')).join(' ')+'"/>';
+  for(let v of span)c+='<circle cx="'+X(v)+'" cy="'+Y(d['h'+v])+'" r="'+(3+i)+'" fill="'+cs[i]+'"><title>'+M[d.arm]+' · '+v+' 步 · '+pct(d['h'+v])+'</title></circle>'
+ }
+ $('fast').innerHTML=c+'</svg>';
+ $('flabel').innerHTML=rows.map((d,i)=>'<span><i style="border-color:'+cs[i]+'"></i>'+M[d.arm]+'</span>').join('')+'<span>横轴为切换后观察的训练步数</span>';
+ tab('speed',['触发方式','命中窗口',...span.map(x=>x+' 步'),'平均延迟¹','错配 500 步'],rows.map(d=>[M[d.arm],d.hit+'/'+d.windows,...span.map(x=>f(d['h'+x],1)+'%'),f(d.delay,1),pct(d.placebo)]));
+ $('alarm').textContent='切换后头 50 步，原始 EMA-R 变化确认覆盖 '+pct(rows[0].alarm50)+' 的窗口。此后还需等待并通过梯度门，图中统计的是实际申请。';
+}
+
+function lead(){
+ for(let tag of ['v5','v6','v5c'])$(tag).classList.toggle('on',version===tag);
+ let k=$('metric').value,fmt=k==='ba_gain'?dp:pct,q=match(D.leaders,{version,metric:k}),mode=k==='gap'?-1:1;
+ const winners=q.filter(z=>z.dataset!=='macro'&&z.vs_stronger>1e-9).map(z=>DT[z.dataset]);
+ $('verdict').innerHTML=version.toUpperCase().replace('5C','5-C')+'　'+(winners.length?'EMA-R 均值同时优于定期和随机的有 <b>'+winners.join('、')+'</b>。':'当前没有 EMA-R 同时领先的已评分数据集。')+(ready?' 绿色仅标出三种方式的唯一最优均值。':' 本页尚未完成全量复核。');
+ tab('compare',['数据集','种子','EMA-R','定期','随机','不编辑','对较强对照 / 点','胜 / 平 / 负'],[...all,'macro'].map(ds=>{
+  let u=first(q,{dataset:ds});if(!u)return[DT[ds],'0/12',...Array(6).fill('—')];
+  let b=Math.max(...methods.map(a=>u[a]*mode));
+  return[DT[ds],u.n+'/12',...methods.map(a=>(Math.abs(u[a]*mode-b)<1e-9&&methods.filter(c=>Math.abs(u[c]*mode-b)<1e-9).length===1)?style(k==='ba_gain'?diff(u[a]):pct(u[a]),'good'):k==='ba_gain'?diff(u[a]):pct(u[a])),k==='ba_gain'?'—':pct(u.plain),dp(u.vs_stronger),wins(u)]
+ }),r=>r[0]===DT.macro);
+ $('explain').innerHTML=k==='ba_gain'?'从申请时点开始，在第 50、100、150、200 步比较编辑与同等预热原模型的 BA。使用申请时已经出现的任务，拒绝和无申请记零。':'切换前 3 次读数中的最高旧任务 BA 为基准。切换后第 1、50、100、…、500 步共 11 次读数。缺口是低于基准的相对幅度取平均。其他 BA 使用对应的任务集合，第 500 步指标单取最后一个点。';
+ const rows=[];for(let s of match(D.seed_units,{version,arm:'ema'})){
+    let x=match(D.seed_units,{version,dataset:s.dataset,seed:s.seed}),[e,p,r]=methods.map(a=>first(x,{arm:a})[k]);rows.push([s.dataset,s.seed,e,p,r,Math.min(mode*(e-p),mode*(e-r))])
+ }
+ tab('individual',['数据集','种子','EMA-R','定期','随机','相对较强对照 / 点'],rows.map(x=>[DT[x[0]],x[1],...x.slice(2,5).map(t=>k==='ba_gain'?diff(t):pct(t)),dp(x[5])]));
+ tab('sensitivity',['数据集','删一种子后最小优势 / 点','最大优势 / 点'],q.map(x=>[DT[x.dataset],dp(x.loo_min),dp(x.loo_max)]));
+ drawRange('seeds',all.map(d=>DT[d].split(' /')[0]),rows.map(x=>({i:all.indexOf(x[0]),avg:x[5],lab:x[1],j:x[1]-122411})),false);
+}
+function drawRange(id,names,rows,interval){
+ const box=$(id);if(!rows.length){box.innerHTML='<div class="mini">等待所有配对种子完成</div>';return}
+ const width=Math.max(265,box.clientWidth),left=interval?(width<550?119:195):width<500?80:130,space=width-left-16,
+ h=names.length*55+37,extent=Math.max(.001,...rows.flatMap(q=>[q.avg,q.low??0,q.high??0]).map(Math.abs))*1.08;
+ const X=v=>left+space*(v/extent+1)/2;
+ let s='<svg viewBox="0 0 '+width+' '+h+'" role="img">';
+ for(let m of (width<600?[-.75,0,.75]:[-.8,-.4,0,.4,.8])){
+  let v=m*extent,x=X(v);s+='<line x1="'+x+'" x2="'+x+'" y1="3" y2="'+(h-26)+'" stroke="'+(m===0?'#364e62':'#d7e3e9')+'"/><text x="'+x+'" y="'+(h-8)+'" text-anchor="middle">'+f(v,extent<.1?3:2)+'</text>'
+ }
+ names.forEach((a,i)=>{s+='<text x="0" y="'+(33+i*55)+'" style="font-size:'+(interval&&width<550?10:12)+'px">'+a+'</text>'});
+ for(let z of rows){
+   let y=29+55*z.i+(interval?0:(z.j-5.5)*3.7),color=z.avg>1e-9?'#007668':z.avg< -1e-9?'#b65032':'#748496';
+   if(interval)s+='<line x1="'+X(z.low)+'" x2="'+X(z.high)+'" y1="'+y+'" y2="'+y+'" stroke="'+color+'" stroke-width="3"/>';
+   s+='<circle r="'+(interval?5:3.7)+'" cx="'+X(z.avg)+'" cy="'+y+'" fill="'+color+'" opacity=".87"><title>'+z.lab+' · '+diff(z.avg)+'</title></circle>';
+ }
+ box.innerHTML=s+'</svg>';
+}
+function inference(){
+ let rows=match(D.contrasts,{metric:$('estimand').value}),names=rows.map(z=>z.b==='ema'?z.v1.toUpperCase().replace('5C','5-C')+' 对 '+z.v2.toUpperCase().replace('5C','5-C')+' EMA':z.v1.toUpperCase().replace('5C','5-C')+' EMA 对'+M[z.b]);
+ drawRange('interval',names,rows.map((z,i)=>({i,lab:names[i],avg:z.advantage,low:z.lower,high:z.upper})),true);
+ tab('inference',['比较','平均优势 / 点','95% 区间','胜 / 平 / 负','删一种子范围','Holm 校正 p'],rows.map((z,i)=>[names[i],dp(z.advantage),diff(z.lower)+' 至 '+diff(z.upper),wins(z),diff(z.loo_min)+' 至 '+diff(z.loo_max),f(z.holm,4)]),r=>r[0]===names[0]);
+}
+
+function review(){
+ let a=$('scope').value,q=match(D.impact,{arm:a});
+ tab('veto',['数据集','检查','V5 保留','V6 保留','V5-C 保留','V5-C 保留后改善','V5-C 保留后损害'],q.map(v=>[DT[v.dataset],v.checks,v.v5,v.v6,v.v5c,v.v5c_pos,v.v5c_neg]),r=>r[0]===DT.all);
+ tab('budget',['数据集','方式','检查数','窗口内检查','保留','保留后改善','搜索更新','验收加算编码行数','新增验收用时 / 秒'],D.groups.filter(t=>t.arm!=='plain'&&(a==='unique'||a===t.arm)).map(t=>[DT[t.dataset],name(t.version,t.arm),t.N,t.checks_in_window,t.accepted,t.positive,t.updates,t.extra_encodes,f(t.guard_seconds,2)]),r=>r[0]===DT.macro);
+ tab('ops',['去重操作 · 全部方式','候选数','V5 保留','V6 保留','V5-C 保留','相比 V6 找回有益','相比 V6 放回有害','V5-C 避免损害¹','V5-C 错过改善¹','V5-C 保留平均收益'],match(D.operations,{dataset:'all'}).map(t=>[op(t.op),t.attempts,t.base,t.v6,t.v5c,t.restored_pos,t.restored_neg,t.v5c_saved,t.v5c_lost,dp(t.v5c_gain)]));
+ tab('stable',['来源','十步诊断点','报警','申请','强制检查','V5 接受','V6 接受','V5-C 接受'],D.stable.map(x=>[ST[x.source],x.opportunities,x.signals,x.requests,x.forced,x.accepted_v5,x.accepted_v6,x.accepted_v5c]));
+}
+const colors=['#385aab','#a15e29','#008472','#445764','#9864a3'],series=['v5','v6','v5c','plain','warm'],
+labels=['基础 V5','统一 V6','仅保护压缩 V5-C','未编辑父模型','V5 等预热原模型'];
+$('curve').innerHTML=series.map((v,i)=>'<label><input id="toggle'+i+'" type="checkbox" '+(i<3?'checked':'')+'><span style="border-bottom:3px '+(i>2?'dashed':'solid')+' '+colors[i]+'">'+labels[i]+'</span></label>').join('');
+function why(z){return z.v5c?'通过':z.op?'压缩保护否决':'初筛未过'}
+function activity(c,tau) {
+ const w=Math.max(275,$('actplot').clientWidth), l=48,r=w-15,h=248;
+ const on=x=>x.t>=tau-140&&x.t<tau+500;
+ const z=match(D.timeline,{name:c.name}).filter(on);
+ if(!z.length)return;
+ const k=$('clockmetric').value;
+ const mr=k==='shock'?6.961766684440559:k==='g'?1:0;
+ const val=p=>k==='g'?p.g/p.limit:p[k];
+ let lo=Math.min(0,mr,...z.map(val)),hi=Math.max(1,mr,...z.map(val));
+ const x=t=>l+(t-tau+140)*(r-l)/640, y=u=>135-110*(u-lo)/(hi-lo);
+ const cs=['#087768','#4763ab','#bc5b25'],path=(a,b,u,v,col,dash='')=>'<line x1="'+a+'" y1="'+b+'" x2="'+u+'" y2="'+v+'" stroke="'+col+'" stroke-dasharray="'+dash+'"/>';
+ let s='<svg role="img" aria-label="双门读数与三组申请的时点" viewBox="0 0 '+w+' '+h+'">';
+ for(let j=0;j<=3;j++){
+   let t=lo+(hi-lo)*j/3;
+   s+=path(l,y(t),r,y(t),'#dce6ed')+'<text x="'+(l-6)+'" y="'+(y(t)+4)+'" text-anchor="end">'+f(t,hi-lo>50?0:2)+'</text>'
+ }
+ s+=path(x(tau),17,x(tau),217,'#ac6d2c','5 3')+'<text x="'+x(tau)+'" y="12" text-anchor="middle">切换</text>';
+ s+=path(l,y(mr),r,y(mr),'#bf4554','4 3');
+ s+='<polyline fill="none" stroke="#137c72" stroke-width="2" points="'+z.map(p=>[x(p.t),y(val(p))].join(',')).join(' ')+'"/>';
+ for(let a of c.alerts)if(on({t:a.start})){
+   let u=z.find(p=>p.t===a.start);
+   s+='<circle cx="'+x(u.t)+'" cy="'+y(val(u))+'" r="4" fill="#ae3b50"><title>第 '+u.t+' 步确认变化</title></circle>'
+ }
+ for(let i=0;i<3;i++){
+   let cy=158+i*25;
+   s+=path(l,cy,r,cy,'#dfebef')+'<text x="0" y="'+(cy+4)+'">'+['EMA-R','定期','随机'][i]+'</text>';
+   for(let t of c.requests[methods[i]])if(on({t})){
+    let accepted=first(D.applications,{name:c.name,version:'v5c',arm:methods[i],t}).accepted;
+    s+='<circle cx="'+x(t)+'" cy="'+cy+'" r="4.6" stroke-width="2" stroke="'+cs[i]+'" fill="'+(accepted?cs[i]:'#fff')+'"/><text x="'+(x(t)+(x(t)>r-52?-8:8))+'" text-anchor="'+(x(t)>r-52?'end':'start')+'" y="'+(cy+4)+'">'+t+'</text>';
+   }
+ }
+ for(let v of (w<525?[0,200,400]:[-100,0,100,200,300,400]))s+='<text x="'+x(tau+v)+'" y="237" text-anchor="middle">'+(tau+v)+'</text>';
+ $('actplot').innerHTML=s+'</svg>';
+ $('actinfo').textContent=({shock:'绿线为两块同向变化强度，虚线为门槛 6.962。红点是双门流程中被记录的变化起点。',R:'绿线是相隔 10 步的两个 EMA-R 读数的均值，虚线标出零。报警阈值作用在变化强度上。',g:'梯度与当时上限的比值连续两次小于 1 才有资格申请。虚线为 1。'})[k]+' 下方圆点为三组的实际申请，实心表示 V5-C 通过，空心表示拒绝。';
+}
+
+function trace(reset){
+ let c=D.cases[+$('case').value];if(!c)return;
+ let j=+$('stage').value,a=$('arm').value,sel={name:c.name,stage:j},ts=match(D.tasks,sel),
+ e=match(D.events,{...sel,arm:a}),p=first(e,{version:'v5'}),q=first(e,{version:'v6'}),checks=match(D.checks,{name:c.name}),r=first(checks,{t:p.t});
+ if(reset)opts('task',{all:'当时已出现任务平均',old:'旧任务平均',latest:'新增任务平均',...Object.fromEntries([...new Set(ts.map(x=>x.task))].sort().map(t=>[t,t]))});
+ const k=$('task').value;
+ let taskRows=ts.filter(x=>k==='all'||x.task===k||k==='old'&&+x.task[1]<j||k==='latest'&&+x.task[1]===j);
+ let groups=new Map();for(let x of taskRows){if(!groups.has(x.step))groups.set(x.step,[]);groups.get(x.step).push(x)}
+ let vals=[...groups].sort(([a],[b])=>a-b).map(([t,rr])=>[t,...['v5_'+a,'v6_'+a,'v5c_'+a,'plain','warm_'+a].map(z=>mean(rr.map(y=>y[z])))]);
+ $('which').innerHTML='<b>'+ST[c.source]+'　·　'+c.seed+'　·　'+M[a]+'</b>　切换于 '+p.tau+' 步。'+(r?'第 '+p.t+' 步申请，'+(r.op?'V5 接受 '+op(r.op)+'，V6 '+H[r.status]+'，V5-C '+why(r)+'。':'三版均拒绝。'):'本窗口未申请。')+' 窗口内全部任务 BA 为 V5 '+pct(p.seen)+'、V6 '+pct(q.seen)+'、V5-C '+pct(first(e,{version:"v5c"}).seen)+'。';
+ activity(c,p.tau);chart(vals,p.tau,p.t);
+ tab('detail',['申请步','共同选中','确认步','V5 编辑','V6 决定','V5-C 决定','当前可读性差','旧信息差','旧信息下限','V5 申请后增益 / 点'],checks.map(z=>[z.t,z.methods.split('+').map(t=>M[t]).join(' / '),z.shock,op(z.op),H[z.status],why(z),f(z.current,6),f(z.anchor,6),z.anchor_se==null?'—':f(-z.anchor_se,6),dp(z.ba_gain)]),v=>v[0]===p.t);
+}
+function chart(rows,tau,call){
+ let item=$('plot'),w=Math.max(268,item.clientWidth),h=285,b=h-35,l=50,r=w-18,active=series.map((x,i)=>i).filter(i=>$('toggle'+i).checked);
+ if(!active.length||!rows.length){item.innerHTML='请勾选至少一条曲线';$('hover').textContent='';return}
+ let y=rows.flatMap(q=>active.map(i=>q[1+i])),low=Math.min(...y),high=Math.max(...y),pad=Math.max((high-low)*.12,.035);
+ low=Math.max(low-pad,0);high=Math.min(100,high+pad);
+ let X=t=>l+(t-tau+101)*(r-l)/600,Y=x=>b-(x-low)*(b-26)/(high-low);
+ const line=(x1,y1,x2,y2,color,dash='')=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+color+'" stroke-dasharray="'+dash+'"/>';
+ let s='<svg viewBox="0 0 '+w+' '+h+'" tabindex="0" aria-label="平衡准确率曲线">';
+ for(let i=0;i<=4;i++){let z=low+(high-low)*i/4;s+=line(l,Y(z),r,Y(z),'#dce5e7')+'<text x="'+(l-7)+'" y="'+(Y(z)+4)+'" text-anchor="end">'+f(z,high-low<2?2:1)+'</text>'}
+ for(let off of (w<590?[0,200,400]:[-100,0,100,200,300,400,499])){
+ let x=X(tau+off);s+='<text text-anchor="middle" x="'+x+'" y="'+(b+19)+'">'+(tau+off)+'</text>'}
+ s+=line(X(tau),20,X(tau),b,'#b2783d','5 3')+'<text text-anchor="middle" x="'+X(tau)+'" y="13">切换</text>';
+ if(call)s+=line(X(call),19,X(call),b,'#207768','3 3')+'<text text-anchor="'+(X(call)>w-50?'end':'start')+'" x="'+(X(call)+3)+'" y="26">申请</text>';
+ for(let i of [4,3,0,1,2].filter(i=>active.includes(i))){
+    let pts=rows.map(v=>[X(v[0]),Y(v[i+1])]);
+    s+='<polyline fill="none" points="'+pts.map(p=>p.join(',')).join(' ')+'" stroke="'+colors[i]+'" stroke-width="'+(i===0?3.3:2.2)+'" stroke-dasharray="'+(['','6 2','','2 3','7 4'][i])+'"/>';
+    for(let [x,z]of pts)s+='<circle cx="'+x+'" cy="'+z+'" r="'+(i===0?3.4:2.4)+'" fill="'+colors[i]+'"/>';
+ }
+ item.innerHTML=s+line(l,18,l,b,'#223749','2 3')+'</svg>';
+ const svg=item.querySelector('svg');let ind=rows.length-1;
+ function show(i){
+  ind=Math.min(rows.length-1,Math.max(0,i));let x=rows[ind],cursor=svg.lastElementChild;
+  for(let k of ['x1','x2'])cursor.setAttribute(k,X(x[0]));
+  $('hover').textContent='第 '+x[0]+' 步　'+active.map(j=>labels[j]+' '+pct(x[j+1])).join('　')
+ }
+ svg.onpointermove=e=>{const g=svg.getBoundingClientRect(),v=w*(e.clientX-g.left)/g.width;let scores=rows.map(p=>Math.abs(X(p[0])-v));show(scores.indexOf(Math.min(...scores)))};
+ svg.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();show(ind+(e.key==='ArrowRight'?1:-1))}};
+ show(ind)
+}
+function download(k){
+ let rows=D[k],names=[...new Set(rows.flatMap(r=>Object.keys(r)))],q=v=>'"'+String(v??'').replaceAll('"','""')+'"';
+ const s=[names.map(q).join(','),...rows.map(t=>names.map(n=>q(t[n])).join(','))].join('\r\n'),a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob(['\ufeff'+s],{type:'text/csv;charset=utf-8'}));a.download='SOMA_'+k+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+for(let [k,v]of Object.entries({groups:'本轮结果',cohorts:'历史与本批',attribution:'操作贡献',chain:'命中与收益',contrasts:'配对检验',timing:'时机',timing_contrasts:'时机检验',timeline:'双门轨迹',seed_units:'逐种子',events:'切换窗口',checks:'逐次验收',applications:'全部申请',tasks:'逐点探针'})){
+ if(!D[k].length)continue;let btn=document.createElement('button');btn.textContent='下载'+v;btn.dataset.save=k;btn.onclick=()=>download(k);$('downloads').append(btn)
+}
+$('metric').onchange=lead;$('estimand').onchange=inference;$('scope').onchange=review;
+for(let k of ['v5','v6','v5c'])$(k).onclick=()=>{version=k;lead()};
+for(let el of ['case','stage','arm','task','curve','clockmetric'])$(el).onchange=()=>trace(el==='case'||el==='stage');
+summary();lead();inference();review();trace(true);
+let timer;window.addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(()=>{lead();inference();clockchart();trace(false)},180)});
+</script></body></html>
