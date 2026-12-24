@@ -1,0 +1,85 @@
+{
+  "stamp": 1798061618,
+  "time": "2026-12-24 05:33:38 CST",
+  "active": [],
+  "groups": [
+    {
+      "f": "product_fourier",
+      "device": "CPU",
+      "ready": 12,
+      "trained": 12,
+      "scored": 12
+    },
+    {
+      "f": "mixed_harmonics",
+      "device": "CPU",
+      "ready": 12,
+      "trained": 12,
+      "scored": 12
+    },
+    {
+      "f": "cifar",
+      "device": "MPS",
+      "ready": 12,
+      "trained": 12,
+      "scored": 12
+    },
+    {
+      "f": "dsprites",
+      "device": "MPS",
+      "ready": 12,
+      "trained": 12,
+      "scored": 12
+    },
+    {
+      "f": "shapes3d",
+      "device": "MPS",
+      "ready": 12,
+      "trained": 12,
+      "scored": 12
+    }
+  ],
+  "failed": [],
+  "queue": {
+    "stamp": 1798061250.8742242,
+    "pid": 55855,
+    "start": 1798008891.333782,
+    "status": "completed",
+    "groups": 60
+  },
+  "ready": 60,
+  "trained": 60,
+  "scored": 60,
+  "codehash": "83470ee4391819e4ce8caaca05c765052e7a7006be8c4f4f396317c32979acc9",
+  "complete": true,
+  "verdict": "这批独立种子支持等待 50 步取得更高的平均 BA。仍需区分次数和时机的影响。",
+  "state": "已完成并通过复核",
+  "links": [
+    "audit.txt",
+    "performance.csv",
+    "operation_summary.csv",
+    "applications.csv",
+    "index.html",
+    "clock_totals.csv",
+    "scope_by_seed.csv",
+    "paired_cells.csv",
+    "STATUS.md",
+    "per_task.csv",
+    "operations.csv",
+    "signal_summary.csv",
+    "scope_summary.csv",
+    "assignments.csv",
+    "alarm_windows.csv",
+    "paired_by_seed.csv",
+    "primary_by_seed.csv",
+    "contrasts.csv",
+    "progress.json",
+    "events.csv",
+    "analysis.json",
+    "by_seed.csv",
+    "horizons.csv",
+    "timing_breakdown.csv",
+    "../plan.json",
+    "STATUS.md"
+  ]
+}

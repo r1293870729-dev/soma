@@ -1,0 +1,1 @@
+{"lock":"68ddfd46bdf23518221c59352fa9b895f01d9f79456635e134bd5aa05c8d4278","source":"mixed_harmonics","seed":715305,"device":"cpu","edges":[1164,1932],"units":{"abrupt":"a5c7b7fa3f9e23265a60f95b6967188c2f8a086a624415a03de354e541e08e47","gradual":"8bf76d7edca980956e7bd41b36c6d4ee410e0eaf870565112b2914294ae09d8c"},"trained_updates":4837,"seconds":65.58956789970398}
