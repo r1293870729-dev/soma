@@ -1,0 +1,58 @@
+{
+  "version": "Independent V5, V5-C and V6 validation",
+  "dataset": "Same identities by role, new training seeds. No test.",
+  "decision": "Base model objective J unchanged, K2 dc4 dr4. 10-step clock. Use last 2 ten-step means of unsupervised EMA-R, relative to median/1.4826MAD of earlier 20 blocks. Require two in the same direction. Retain archived h=6.961766684440559, no refitting. Intrinsic stage labels absent. An upward or downward break arms the gate, then wait 100 steps. Check every 10 steps for at most another 100 steps. Expire without catchup. First request per fixed half of decision grid, cap 2, no compulsory trigger. 320 steps between alert starts. Return below h required to rearm.",
+  "eligibility": "Two consecutive low smoothed RMS gradients. Threshold = max(S1 fit Q80 per source, rolling Q80 of 10 smooth readings ending before current two-reading average). Among valid grid 610-2600 inclusive (preserves 200-step followup on held snapshots through 2800). One eligible schedule for all strategies. Full rule chronology recomputed on prefixes. The 2600 end supports every fixed event window with jittered edges <=2100.",
+  "counts": "One request maximum per time block [610,1600],[1610,2600] for EMA. For posthoc schedule-matched timing comparators pass only N and common eligible list. For N 2, one midpoint/one independent uniform draw per block, for N 1 midpoint/one uniform of the full eligible time range. Nearest eligible step to midpoint. For zero all abstain. No BA, boundaries or EMA times are passed to either comparator. Also audit timing-only single-change ablations without fitting alternative policies.",
+  "editor": "One top warm evidence proposal of each of Split/Merge/Grow/Prune, first passing in archived calibrated evidence rank. All are evaluated, each shares 20 warm updates x64 (lr .00025) with same prefix & warm null. Signed P3 cost change at inherited lambda=.00016. Independent held-out 256 samples, 8 blocks of 32. Use antithetic common noise. Compare raw paired J gains vs before and equal-warm null. Require both 128-sample halves net positive against both comparators and full average gain > cost + one paired block SE against both. Require positive raw gain for simplification too. Merge and Prune also may not disrupt unlabelled latent Gram geometry more than warmed null plus one block SE (linear centered kernel alignment). No BA guard. This is an engineering filter, not a confidence test. Report shadow fixed margin and independent stable check rates. Full aggregate J for audit, never used to accept.",
+  "limits": "Separate evaluation after every schedule is fixed. Execute all selected times including out-of-window controls, even near changes. Each distinct time branches once. Paired noise and actual subsequent input order required. No repeated online policy. Rejected model uses unedited reference. Empty never deleted.",
+  "metrics": "Preserve teacher gap and post-switch all-seen BA at 11 times from +1 to +500 using first post-switch scheduled point, otherwise ordinary. Pre peak at -101,-51,-1. Secondary all-request matched value compares selected branch to equal-warm continuation for tasks present at decision, at +50/100/150/200 after request. Rejection or no request = 0 policy benefit. Equal mean within trajectory, generator first, then seeds. Report ranks vs both, ties, event support, accepted counts and stable rates. Timing-only coverage reported separately. No new seed retuning. No claims of significance or online utility.",
+  "fit": 82601,
+  "cover": 122402,
+  "seeds": [
+    122411,
+    122412,
+    122413,
+    122414,
+    122415,
+    122416,
+    122417,
+    122418,
+    122419,
+    122420,
+    122421,
+    122422
+  ],
+  "clock": 10,
+  "wait": 100,
+  "patience": 100,
+  "first": 610,
+  "last": 2600,
+  "slots": [
+    [
+      610,
+      1600
+    ],
+    [
+      1610,
+      2600
+    ]
+  ],
+  "h": 6.961766684440559,
+  "quantile": 0.8,
+  "rearm": 320,
+  "blocks": 8,
+  "block_n": 32,
+  "se": 1,
+  "horizons": [
+    50,
+    100,
+    150,
+    200
+  ],
+  "methods": [
+    "ema",
+    "periodic",
+    "random"
+  ]
+}

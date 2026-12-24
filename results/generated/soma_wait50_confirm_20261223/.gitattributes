@@ -1,0 +1,4 @@
+# Keep this run's three small role-index arrays as native Git blobs, like V5-C.
+workspace/engine/plans/cifar_roles.npy -filter -diff -merge -text
+workspace/engine/plans/dsprites_roles.npy -filter -diff -merge -text
+workspace/engine/plans/shapes3d_roles.npy -filter -diff -merge -text

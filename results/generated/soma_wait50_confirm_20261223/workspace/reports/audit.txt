@@ -1,0 +1,5 @@
+125 locked files verified
+scored trajectories 120 verified task observations 99264 aggregates 192 window contrasts 1920
+12 whole paired blocks, mean difference 0.13690777262428533
+unique snapshots 1056, base updates 299520, replay updates 674120
+QR checks 2112, maximum absolute difference 3.8303e-15, minimum distance to representation cutoff 3.029e-05

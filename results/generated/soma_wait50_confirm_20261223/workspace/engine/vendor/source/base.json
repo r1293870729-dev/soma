@@ -1,0 +1,54 @@
+{
+  "probe_head": {
+    "kind": "multinomial linear softmax",
+    "dtype": "float64",
+    "standardization": "probe-train only, std floor 1e-6",
+    "l2_grid": [
+      0.0001,
+      0.001,
+      0.01
+    ],
+    "selection": "probe-val cross entropy",
+    "max_iter": 100,
+    "tolerance_grad": 1e-07,
+    "tolerance_change": 1e-10
+  },
+  "probe_roles": {
+    "probe-train": 512,
+    "probe-val": 256,
+    "probe-test": 512
+  },
+  "generator": {
+    "dimension": 64,
+    "feature_dimension": 8,
+    "noise_std": 0.02,
+    "v0": 0.0,
+    "local_center": [
+      3.141592653589793,
+      0.0
+    ],
+    "local_halfwidth": 1.5707963267948966,
+    "moment_fit_grid": 512,
+    "moment_check_grid": 768,
+    "mean_error_limit": 0.0001,
+    "covariance_relative_error_limit": 0.001,
+    "raw_branch_balanced_accuracy_interval": [
+      0.5,
+      1.0
+    ],
+    "branch_strength": "m=1/lambda_max(Q.T S^-1 R S^-1 Q), maximizing minimum branch covariance transfer subject to exact moment compensation; no search against model/probe/Psi",
+    "branch_directions": "three largest eigenvectors of generator weighted moment S",
+    "branch_labels": "uniform tetrahedron vertex independent of u,v inside fixed Omega; g=0 outside",
+    "bump": "flat interior with C1 cosine-squared joining band; angular band=3*observation_noise_std / min(renderer tangent norm); no model outcome input",
+    "tangent_check_delta": 1e-05,
+    "tangent_rank_floor": 0.0001
+  },
+  "signal": {
+    "window": 64,
+    "alpha": 0.1,
+    "beta": 0.05,
+    "energy_floor": 1e-12,
+    "negative_tolerance": 1e-10,
+    "backend": "auto"
+  }
+}

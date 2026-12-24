@@ -1,0 +1,1 @@
+{"lock":"68ddfd46bdf23518221c59352fa9b895f01d9f79456635e134bd5aa05c8d4278","source":"product_fourier","seed":715312,"device":"cpu","edges":[1014,1745],"units":{"abrupt":"af097767073dfd0b96e8b70c7dfe81f8058d630cc01496790a349a1f7d44d532","gradual":"bf1965a61cf126d04c0c7cccdef82944e44974fc8d16f5e23030058a7c0b5a32"},"trained_updates":4987,"seconds":113.11502408981323}

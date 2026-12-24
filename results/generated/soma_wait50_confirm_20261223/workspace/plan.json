@@ -1,0 +1,80 @@
+{
+  "research": "Paired development replication of the 50 versus 100 minimum wait on fresh model and schedule seeds. No external test or model selection.",
+  "seeds": [
+    715301,
+    715302,
+    715303,
+    715304,
+    715305,
+    715306,
+    715307,
+    715308,
+    715309,
+    715310,
+    715311,
+    715312
+  ],
+  "sources": [
+    "product_fourier",
+    "mixed_harmonics",
+    "cifar",
+    "dsprites",
+    "shapes3d"
+  ],
+  "main": [
+    "abrupt",
+    "gradual"
+  ],
+  "negative": [],
+  "batch": 128,
+  "steps": 3000,
+  "ramp": 200,
+  "follow": 500,
+  "horizons": [
+    1,
+    50,
+    100,
+    150,
+    200,
+    250,
+    300,
+    350,
+    400,
+    450,
+    500
+  ],
+  "change": "Independent timing seeds permuted using Random(4201223), common across data sources, both speeds and policies for each replicate. No timing selection. Draw independent uniform steps in 701..1360 and 1701..2360, rejecting pairs less than 650 apart, stream timing-v1. No clock sees an edge. Abrupt vs linear replacement of arrivals over 200 steps, controlled theta to theta+phi to local tetrahedron, dSprites and Shapes3D added shape then more orientations, CIFAR clean to motion blur to frost severity 3. Same optimization noise and independent warm, evaluate, future and probe roles. No renormalization of the input.",
+  "controls": "Two matched no-edit comparisons (plain and equal-warm); negative noise and stability experiments were separate prior work, not part of this wait comparison.",
+  "clock": "V5-C inherited rules including h and two low smoothed gradients. Common alarms from 610 to 2500, up and down, rearm 320. Wait 50,100 after each alarm then first eligible in next 100 steps. First application per half, no deadline trigger. Primary paired EMA50 minus EMA100. For each delay match N including rejected with midpoint-nearest and uniform clocks over the eligible list using N only. Also use fixed online 1100,2100 and independently randomized online calendar in 610..1500 and 1610..2500 with the same gradient eligibility grace 100. No extra attempts. Keep all absences and off-window applications.",
+  "treatments": "Use cloned unedited states. All distinct requests receive 20 matched warm updates and 200 subsequent updates of Grow and null. For first in-window applications, also follow through the end of the 500-step window. Only Grow and matched warm null are trained; other operations excluded symmetrically. No decision reads probe labels, future snapshots or change times. Choices do not propagate to subsequent edits. Training order is matched by key.",
+  "primary": "Locked late_rep. Same EMA and eligibility across waits. Decision t+100, blind reconstruction of input from latent features improves by more than 1 SE, net J gain after P3 >= -1 SE. 20 matched warm updates for Grow and null. Only the first request inside each 500-step window enters scoring. Before request use parent, from request use warm null unless deployed, then use Grow. All absences count. Acceptances need not match. Same data roles, KL, gradient and P3 across all experiments.",
+  "metrics": "Mean all seen tasks per checkpoint, average eleven checkpoints after each onset, both onsets and generators within dataset and seed, then equal seeds. Cohort identity keyed to change onset, even for gradual replacement. Show old and new task BA separately. Secondary matched change from null at 50,100,150,200 after each request on tasks known at that request. Count all requests including no window. Report wins/ties/losses at seed level. No tuning on results. Pilot sizes limit inference.",
+  "data": "Do not modify historical inputs, weights, data splits or role pools. Source roles loaded from prior checksummed identity maps. Use original architecture and KL=1. Controlled CPU, image GPU MPS. Image tests are development probes, not a final benchmark.",
+  "timing_seed": {
+    "715301": 915310,
+    "715302": 915302,
+    "715303": 915308,
+    "715304": 915305,
+    "715305": 915307,
+    "715306": 915312,
+    "715307": 915303,
+    "715308": 915309,
+    "715309": 915306,
+    "715310": 915304,
+    "715311": 915301,
+    "715312": 915311
+  },
+  "check_seed": 715300,
+  "estimand": "For each of 12 seed pairs average BA differences EMA50 minus EMA100 over all 8 dataset-by-speed cells with equal weights. Equal available probes per point, 11 fixed points per 500 steps, two shifts, two renderers inside controlled. Preserve non-trigger cells. No partial seed pooling across datasets. One primary comparison. 95% percentile interval from 20000 resamples of whole paired seed blocks, RNG seed 20261223, only at 12/12. Two-sided paired sign-flip over all 4096 sign patterns (symmetry assumption). Report effect and counts even if unclear or negative.",
+  "secondary": "Descriptive matched period, random for each delay, two independent online calendars, no-edit, null, raw request, approval and deployment counts, actual extra updates, timings, old vs new tasks, per-condition results, nested 200/300/500-step views. Not standalone confirmatory tests. Separate clocks may make unequal numbers of requests. Replications condition on fixed data pools.",
+  "provenance": {
+    "parent_lock.json": "1dafb243b94d2a2174115a84600cc76e4e939bfa05c8b5014193b5242c4d37ac",
+    "treatment_lock.json": "c374fee85f11beadcbbaf0fd6b292df2231de95ed4aae8814aa6b3e990c3ebc5",
+    "plan.json": "9b85340770a24cb093b9622f287563b05b9ba4d9c144925f207e3591dd3ab7d0",
+    "clocks.py": "ffbc75445fcce2afadc6afb470cabfae646c79b279a0c8bb8190b58b53ab630b",
+    "parents_new.py": "4ce86a224d4980a9dc50a767e3c4b4c74361bdbf6f946a88c738f4f156c39b62",
+    "paired_new.py": "240a3e500370d64d752432085c7d901d86a4c0e985e59e7762a6383a2f060f3f",
+    "score_new.py": "ef2e18a84a025ee91c7e95c1c4c891a1ac562a8b8e47cc53d90c35fabd0bfd5c",
+    "streams_new.py": "50a2b5629b4249781676d28e02d6b112880ca5a0ca558b12befdf965d8824c0b"
+  }
+}

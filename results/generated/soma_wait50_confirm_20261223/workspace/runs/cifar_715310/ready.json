@@ -1,0 +1,1 @@
+{"lock":"68ddfd46bdf23518221c59352fa9b895f01d9f79456635e134bd5aa05c8d4278","source":"cifar","seed":715310,"device":"mps","edges":[936,2278],"units":{"abrupt":"593471e301fe07bbaa76e887480c1eab301863fdb67bbea77dde231da086c61e","gradual":"6b9f8c1051fc5d4721a4b9af4cfed501632ab3a3e3c8db7cb18cc5d62a49268b"},"trained_updates":5065,"seconds":640.767786026001}
