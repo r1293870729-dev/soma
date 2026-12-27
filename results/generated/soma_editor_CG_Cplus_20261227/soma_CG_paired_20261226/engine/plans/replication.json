@@ -1,0 +1,68 @@
+{
+  "project": "SOMA Q2 - frozen replication and prospective representation veto, 2026-12-21",
+  "population": "All 12 new seed IDs 122111 through 122122, 5 streams under 4 equal dataset weights. No exclusion for tied, refused or no actions. Fit seed 82601 unchanged. Cover 122102 used only to measure natural alarms and forced acceptances, never to tune this rule. No IDs from 92811..13 or 82611..13. Original physical roles reused. No final test.",
+  "branches": "Use existing, unmodified, chronologically simulated gate and V5 candidate code. Each arm branches from the same unedited parent. Paired methods are post hoc count-matched on its eligibility grid, not independent policy deployments. Reuse each actually accepted V5 fork and same-warm continuation. V6 only vetoes. On a veto take the unedited reference at future times and zero net edit benefit, with no alternate candidate, extra attempts or retiming. Evaluate all V5 forks even if vetoed, for a paired counterfactual.",
+  "rule": "For a V5 acceptance, independently of timing arm and without future observations or task labels, use arrived current inputs ('future' is the 256-row held-out present block for the earlier progress audit; no future losses loaded) and S1 white anchor (512 private reference inputs queried at t=500). No test feedback. Both disjoint from warm/eval/audit and probes by source roles. Use frozen means of [c,r]. Twofold cross-fitted standardized ridge, penalty 1 in sum-squared-error units (one standardized observation), train means only. Score mean per-row squared error divided by train-mean reference error on each held-out half. Current target = full input, anchor target = pre-edit encoder means on the old block, per-dimension train-scaled. Delta = error after matched no-edit warm minus error after edited warm. Retain iff current delta >0 and old delta >= -1 block SE. Eight blocks over held-out row errors. SE is a tolerance only. No parameter search. These are proxies, not BA or proof of retention.",
+  "guard": {
+    "folds": 2,
+    "ridge": 1,
+    "blocks": 8,
+    "old_se": 1,
+    "std_floor": 0.000001,
+    "current_n": 256,
+    "anchor_n": 512,
+    "warm_steps": 20
+  },
+  "metrics": "Same stage windows, probe and aggregation as V5 plans/analysis.json. Primary: old-task relative BA gap (smaller). Prespecified paired macro comparisons: V5 EMA vs periodic; V5 EMA vs random; V6 EMA vs V5 EMA; V6 EMA vs periodic; V6 EMA vs random. Secondary: average all-seen BA (larger) and paired application benefit at +50/100/150/200 (larger). Also report +500, new and old BA, harm prevented vs forfeit under veto, and missed effects. All-request mean within trajectory; no edit = 0 matched effect. Do not merge development scores.",
+  "inference": "Average generators then 4 datasets within each training seed. Unit = whole seed shared across sources. Paired bootstrap percentile 95% intervals resampling seeds (20000 fixed replicates) are descriptive, not simultaneous. Exact two-sided paired sign-flip of the 12 macro differences under sign symmetry, Holm correction over 5 main contrasts. Directional majority and leave-one-seed-out sensitivity at dataset and macro levels. Conditional accepted/vetoed enrichment is descriptive, not an independent sample. No interim reselection.",
+  "bootstrap": {
+    "reps": 20000,
+    "seed": 772666
+  },
+  "primary": "gap",
+  "secondary": [
+    "seen",
+    "ba_gain"
+  ],
+  "versions": [
+    "v5",
+    "v6"
+  ],
+  "arm_order": [
+    "ema",
+    "periodic",
+    "random"
+  ],
+  "contrasts": [
+    [
+      "v5",
+      "ema",
+      "v5",
+      "periodic"
+    ],
+    [
+      "v5",
+      "ema",
+      "v5",
+      "random"
+    ],
+    [
+      "v6",
+      "ema",
+      "v5",
+      "ema"
+    ],
+    [
+      "v6",
+      "ema",
+      "v6",
+      "periodic"
+    ],
+    [
+      "v6",
+      "ema",
+      "v6",
+      "random"
+    ]
+  ]
+}

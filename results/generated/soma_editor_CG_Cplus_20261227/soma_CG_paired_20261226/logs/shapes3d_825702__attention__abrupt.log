@@ -1,0 +1,10 @@
+launch Sat Dec 26 04:40:49 2026 ['python', '-B', '-u', 'worker.py', 'shapes3d', '825702', 'abrupt', 'attention']
+sealed shapes3d_825702 abrupt plain [] [] 138.4
+sealed shapes3d_825702 abrupt C_ema [1240, 2120] ['grow', 'null'] 187.7
+sealed shapes3d_825702 abrupt C_periodic [1100, 2110] ['null', 'split'] 201.6
+sealed shapes3d_825702 abrupt C_random [870, 1620] ['null', 'grow'] 218.7
+sealed shapes3d_825702 abrupt G_random [870, 1620] ['merge', 'null'] 150.1
+sealed shapes3d_825702 abrupt warm_C_ema [1240, 2120] [] 96.2
+sealed shapes3d_825702 abrupt warm_C_periodic [1100, 2110] [] 102.8
+sealed shapes3d_825702 abrupt warm_C_random [870, 1620] [] 115.9
+complete shapes3d 825702 abrupt 1456.92

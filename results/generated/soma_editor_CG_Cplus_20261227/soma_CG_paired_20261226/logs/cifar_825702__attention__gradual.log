@@ -1,0 +1,3 @@
+launch Sat Dec 26 04:02:00 2026 ['python', '-B', '-u', 'worker.py', 'cifar', '825702', 'gradual', 'attention']
+sealed cifar_825702 gradual plain [] [] 104.4
+complete cifar 825702 gradual 108.92

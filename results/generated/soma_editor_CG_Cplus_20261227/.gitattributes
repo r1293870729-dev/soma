@@ -1,0 +1,7 @@
+# Store the six small role index arrays as ordinary Git blobs.
+soma_CG_paired_20261226/engine/plans/cifar_roles.npy -filter -diff -merge -text
+soma_CG_paired_20261226/engine/plans/dsprites_roles.npy -filter -diff -merge -text
+soma_CG_paired_20261226/engine/plans/shapes3d_roles.npy -filter -diff -merge -text
+soma_Cplus_20261226/engine/plans/cifar_roles.npy -filter -diff -merge -text
+soma_Cplus_20261226/engine/plans/dsprites_roles.npy -filter -diff -merge -text
+soma_Cplus_20261226/engine/plans/shapes3d_roles.npy -filter -diff -merge -text

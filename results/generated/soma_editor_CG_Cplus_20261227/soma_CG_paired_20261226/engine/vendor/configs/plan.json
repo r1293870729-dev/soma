@@ -1,0 +1,225 @@
+{
+  "seeds": [
+    9001,
+    9002,
+    9003
+  ],
+  "confirm": [
+    26301,
+    26302,
+    26303,
+    26304,
+    26305,
+    26306,
+    26307,
+    26308,
+    26309,
+    26310,
+    26311,
+    26312
+  ],
+  "layouts": {
+    "9001": [
+      1001,
+      2001
+    ],
+    "9002": [
+      851,
+      2151
+    ],
+    "9003": [
+      1151,
+      1851
+    ],
+    "9000": [
+      101,
+      201
+    ],
+    "26301": [
+      1043,
+      2133
+    ],
+    "26302": [
+      932,
+      1882
+    ],
+    "26303": [
+      1019,
+      2068
+    ],
+    "26304": [
+      1107,
+      2040
+    ],
+    "26305": [
+      1049,
+      1975
+    ],
+    "26306": [
+      916,
+      2004
+    ],
+    "26307": [
+      985,
+      1923
+    ],
+    "26308": [
+      1130,
+      1922
+    ],
+    "26309": [
+      1147,
+      2034
+    ],
+    "26310": [
+      961,
+      2070
+    ],
+    "26311": [
+      995,
+      2050
+    ],
+    "26312": [
+      1142,
+      1946
+    ]
+  },
+  "packs": {
+    "b0": {
+      "dc": 4,
+      "kl": 0.01,
+      "lr": 0.001
+    },
+    "b1": {
+      "dc": 2,
+      "kl": 0.01,
+      "lr": 0.001
+    },
+    "b2": {
+      "dc": 1,
+      "kl": 0.01,
+      "lr": 0.001
+    },
+    "b3": {
+      "dc": 3,
+      "kl": 0.01,
+      "lr": 0.001
+    },
+    "b4": {
+      "dc": 4,
+      "kl": 0.003,
+      "lr": 0.001
+    },
+    "b5": {
+      "dc": 2,
+      "kl": 0.003,
+      "lr": 0.001
+    },
+    "b6": {
+      "dc": 4,
+      "kl": 0.01,
+      "lr": 0.0005
+    },
+    "b7": {
+      "dc": 1,
+      "kl": 0.01,
+      "lr": 0.0005
+    }
+  },
+  "rules": {
+    "both0": {
+      "side": "both",
+      "wait": 0
+    },
+    "up0": {
+      "side": "up",
+      "wait": 0
+    },
+    "both10": {
+      "side": "both",
+      "wait": 10
+    },
+    "up10": {
+      "side": "up",
+      "wait": 10
+    },
+    "both20": {
+      "side": "both",
+      "wait": 20
+    },
+    "up20": {
+      "side": "up",
+      "wait": 20
+    },
+    "both30": {
+      "side": "both",
+      "wait": 30
+    },
+    "up30": {
+      "side": "up",
+      "wait": 30
+    },
+    "both40": {
+      "side": "both",
+      "wait": 40
+    },
+    "up40": {
+      "side": "up",
+      "wait": 40
+    },
+    "both60": {
+      "side": "both",
+      "wait": 60
+    },
+    "up60": {
+      "side": "up",
+      "wait": 60
+    },
+    "both80": {
+      "side": "both",
+      "wait": 80
+    },
+    "up80": {
+      "side": "up",
+      "wait": 80
+    },
+    "both100": {
+      "side": "both",
+      "wait": 100
+    },
+    "up100": {
+      "side": "up",
+      "wait": 100
+    }
+  },
+  "dc": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "dr": 4,
+  "methods": [
+    "ema_R",
+    "periodic",
+    "random"
+  ],
+  "scale": {
+    "product_fourier": 0.0,
+    "mixed_harmonics": 0.0,
+    "cifar": 0.0,
+    "dsprites": 0.0,
+    "shapes3d": 0.0
+  },
+  "source_order": [
+    "product_fourier",
+    "mixed_harmonics",
+    "cifar",
+    "dsprites",
+    "shapes3d"
+  ],
+  "selection": "First pack with an all-positive margin on development (strictly >0 pp, all eight means EMA-R minus peer). Choose max minimum margin within pack, ties by original list order. One independent replication only, no reselect or tuning on it. The two generators are averaged within controlled seed. No claim based on a subset.",
+  "aim": "Compare EMA-R vs fixed 1080/2230 and paired random. No stage labels, 2 forced Grow, final task macro BA at step 3000 using all tasks. Same Gaussian NLL sigma 0.1 across all datasets, lr on warm-up .00025, batch 128, 20x64 matched warm. Shape and type of network input/output adapt to domain. K=1, no topology change or P3 acceptance.",
+  "filter": "Discard a timing rule as soon as any complete dataset fails the joint development target. Never discard seeds within a dataset. Reuse shared prefixes and terminals if actions are the same and the same data, model and numerical settings apply. Upper and two-sided tests compare min of last two vs previous 20 median using MAD, fixed H. Delay capped by slot deadline. Deadline alone is not a hit.",
+  "validation": "For a fresh 12 paired seeds on all four datasets with new calendars, report separately (i) strictly positive sample mean differences against both controls on all datasets (ii) exact one-sided paired sign tests, family alpha 0.05/8 = 0.00625 per test. All 8 must pass for a stable claim. Test data are not reused for another selection. No repeated search on holdout. Standard scopes are developmental: physical data shared across seed partitions."
+}

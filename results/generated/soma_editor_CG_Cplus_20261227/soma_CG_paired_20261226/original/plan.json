@@ -1,0 +1,83 @@
+{
+  "seeds": [
+    725401,
+    725402,
+    725403
+  ],
+  "check_seed": 725400,
+  "timing_seed": {
+    "725401": 925411,
+    "725402": 925413,
+    "725403": 925412,
+    "82601": 925410
+  },
+  "sources": [
+    "product_fourier",
+    "mixed_harmonics",
+    "cifar",
+    "dsprites",
+    "shapes3d"
+  ],
+  "main": [
+    "abrupt",
+    "gradual"
+  ],
+  "ramp": 200,
+  "steps": 3000,
+  "horizons": [
+    1,
+    50,
+    100,
+    150,
+    200,
+    250,
+    300,
+    350,
+    400,
+    450,
+    500
+  ],
+  "families": [
+    "linear",
+    "attention",
+    "mlp"
+  ],
+  "cells": {
+    "linear": [
+      "A",
+      "B"
+    ],
+    "attention": [
+      "C",
+      "D"
+    ],
+    "mlp": [
+      "E",
+      "F"
+    ]
+  },
+  "seed_fit": 82601,
+  "cal_requests": [
+    500,
+    600,
+    700
+  ],
+  "cons_noise": 0.01,
+  "alpha": 0.05,
+  "primary": "all arrived tasks BA; 11 horizons, 2 changes, two cases, then generator within dataset, equal datasets, paired seed",
+  "ops": [
+    "grow",
+    "split",
+    "merge",
+    "prune",
+    "add",
+    "remove"
+  ],
+  "slot": [
+    610,
+    1600,
+    1610,
+    2600
+  ],
+  "main_clock": "live EMA-R and common no-edit gradient eligibility. match only N on no-edit eligible grid. zero stays zero."
+}

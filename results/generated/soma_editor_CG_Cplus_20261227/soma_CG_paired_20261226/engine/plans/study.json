@@ -1,0 +1,91 @@
+{
+  "project": "SOMA Q2 V5 confirmation, compression ablation, V6 paired comparator",
+  "population": "12 fixed previously unused training seeds 122411-122422. Five sources, four equal dataset weights. Both controlled generators. Single additional stability-only cover 122402, calibration fit 82601 unchanged. Same source partitions as prior studies. Not a new final data test. Stop at 12 independent training seeds with no reranking or interim selection.",
+  "branches": "Use existing, unmodified, chronologically simulated gate and V5 candidate code. Each arm branches from the same unedited parent. Paired methods are post hoc count-matched on its eligibility grid, not independent policy deployments. Reuse each actually accepted V5 fork and same-warm continuation. V6 only vetoes. On a veto take the unedited reference at future times and zero net edit benefit, with no alternate candidate, extra attempts or retiming. Evaluate all V5 forks even if vetoed, for a paired counterfactual.",
+  "rule": "For a V5 acceptance, independently of timing arm and without future observations or task labels, use arrived current inputs ('future' is the 256-row held-out present block for the earlier progress audit; no future losses loaded) and S1 white anchor (512 private reference inputs queried at t=500). No test feedback. Both disjoint from warm/eval/audit and probes by source roles. Use frozen means of [c,r]. Twofold cross-fitted standardized ridge, penalty 1 in sum-squared-error units (one standardized observation), train means only. Score mean per-row squared error divided by train-mean reference error on each held-out half. Current target = full input, anchor target = pre-edit encoder means on the old block, per-dimension train-scaled. Delta = error after matched no-edit warm minus error after edited warm. Retain iff current delta >0 and old delta >= -1 block SE. Eight blocks over held-out row errors. SE is a tolerance only. No parameter search. These are proxies, not BA or proof of retention.",
+  "guard": {
+    "folds": 2,
+    "ridge": 1,
+    "blocks": 8,
+    "old_se": 1,
+    "std_floor": 1e-06,
+    "current_n": 256,
+    "anchor_n": 512,
+    "warm_steps": 20
+  },
+  "metrics": "Frozen task measures per plans/analysis.json. Primary family four contrasts: V5 EMA vs periodic and random under (a) old relative gap, (b) mean all-seen BA. Claim support for simultaneous benefit on a metric only with positive differences and both Holm p<0.05. V5-C extension family three contrasts for old gap only: EMA vs periodic and random within V5-C, and EMA V5-C vs V5. V6, all other measures descriptive. New cohort alone. No interim retuning or control matching by outcome.",
+  "inference": "Each full training seed is a cluster. Average switches, then both controlled generators, then four datasets equally. Exact two-sided paired sign flips of 12 differences under sign symmetry, Holm per stated family. Descriptive 95% intervals via resampling whole seeds, 20000 replicates. Report all directions, costs, sensitivity, failures, vetoes and no-checks. Do not pool earlier studies with this one. Earlier V5-C replays are exploratory only.",
+  "bootstrap": {
+    "reps": 20000,
+    "seed": 772666
+  },
+  "primary": "gap",
+  "secondary": [
+    "seen",
+    "ba_gain"
+  ],
+  "versions": [
+    "v5",
+    "v5c",
+    "v6"
+  ],
+  "arm_order": [
+    "ema",
+    "periodic",
+    "random"
+  ],
+  "contrasts": [
+    [
+      "v5",
+      "ema",
+      "v5",
+      "periodic"
+    ],
+    [
+      "v5",
+      "ema",
+      "v5",
+      "random"
+    ],
+    [
+      "v5c",
+      "ema",
+      "v5c",
+      "periodic"
+    ],
+    [
+      "v5c",
+      "ema",
+      "v5c",
+      "random"
+    ],
+    [
+      "v5c",
+      "ema",
+      "v5",
+      "ema"
+    ],
+    [
+      "v6",
+      "ema",
+      "v6",
+      "periodic"
+    ],
+    [
+      "v6",
+      "ema",
+      "v6",
+      "random"
+    ],
+    [
+      "v6",
+      "ema",
+      "v5c",
+      "ema"
+    ]
+  ],
+  "ablation": "V5-C is V5 unmodified for split and grow. For merge and prune, apply V6 exactly. No alternative candidate after veto, no extra opportunities, no treatment-specific changes. Log real outcomes from the V5 fork even if vetoed. Structural safety motivation: compression drops a coordinate or combines routes irreversibly. This ablation isolates effects of protecting compression without favoring any timing strategy. V6 remains a separate comparator.",
+  "timing": "Separate timing family: actual application in [tau,tau+500) regardless of acceptance, paired four-dataset equal weight vs periodic and random. Holm 2. Sensitivity 50/100/150/200/300. Miss=500 for penalized delay. Use cross-seed switch placebo as descriptive only. Same posthoc count matching as V5. Stable checks separate. Timing is not advance warning.",
+  "numerics": "Frozen exception-only recovery helper recover7.py. Log and verify every single-precision CPU covariance eigensolver nonconvergence resolved using same matrix double precision. Ridge solves independently checked via augmented QR.",
+  "followup": "Additive V5-C timing question, frozen separately before new data in plans/timing_replication.json. Original V5 and gap analysis retained. Earlier data pooled only for descriptive summaries."
+}

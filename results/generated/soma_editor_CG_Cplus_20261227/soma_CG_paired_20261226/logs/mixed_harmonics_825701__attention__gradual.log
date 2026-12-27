@@ -1,0 +1,13 @@
+launch Sat Dec 26 02:00:33 2026 ['python', '-B', '-u', 'worker.py', 'mixed_harmonics', '825701', 'gradual', 'attention']
+sealed mixed_harmonics_825701 gradual plain [] [] 15.4
+sealed mixed_harmonics_825701 gradual C_ema [940, 1960] ['null', 'grow'] 26.4
+sealed mixed_harmonics_825701 gradual C_periodic [1110, 2100] ['null', 'grow'] 14.3
+sealed mixed_harmonics_825701 gradual C_random [640, 2290] ['grow', 'grow'] 17.8
+sealed mixed_harmonics_825701 gradual G_ema [940] ['merge'] 10.8
+sealed mixed_harmonics_825701 gradual G_periodic [1600] ['null'] 9.7
+sealed mixed_harmonics_825701 gradual G_random [2560] ['null'] 5.2
+sealed mixed_harmonics_825701 gradual warm_C_ema [940, 1960] [] 9.2
+sealed mixed_harmonics_825701 gradual warm_C_periodic [1110, 2100] [] 8.9
+sealed mixed_harmonics_825701 gradual warm_C_random [640, 2290] [] 11.2
+sealed mixed_harmonics_825701 gradual warm_G_ema [940] [] 7.3
+complete mixed_harmonics 825701 gradual 224.8

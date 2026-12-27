@@ -1,0 +1,9 @@
+Starting 1 Sat Dec 26 10:43:23 2026
+sealed product_fourier_935802 gradual plain [] [] 16.5
+sealed product_fourier_935802 gradual C_ema [970] ['grow'] 19.4
+sealed product_fourier_935802 gradual C_periodic [1600] ['null'] 13.1
+sealed product_fourier_935802 gradual C_random [1360] ['null'] 15.4
+sealed product_fourier_935802 gradual Cplus_periodic [1600] ['grow'] 9.2
+sealed product_fourier_935802 gradual Cplus_random [1360] ['grow'] 11.3
+sealed product_fourier_935802 gradual warm_C_ema [970] [] 12.3
+complete product_fourier 935802 gradual 171.8

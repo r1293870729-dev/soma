@@ -1,0 +1,9 @@
+launch Sat Dec 26 14:29:24 2026 ['python', '-B', '-u', 'worker.py', 'dsprites', '825708', 'abrupt', 'attention']
+sealed dsprites_825708 abrupt plain [] [] 90.2
+sealed dsprites_825708 abrupt C_ema [1000, 2090] ['grow', 'grow'] 140.3
+sealed dsprites_825708 abrupt C_periodic [1100, 2100] ['grow', 'grow'] 133.8
+sealed dsprites_825708 abrupt C_random [830, 2560] ['null', 'grow'] 144.6
+sealed dsprites_825708 abrupt warm_C_ema [1000, 2090] [] 71.2
+sealed dsprites_825708 abrupt warm_C_periodic [1100, 2100] [] 67.4
+sealed dsprites_825708 abrupt warm_C_random [830, 2560] [] 77.4
+complete dsprites 825708 abrupt 906.13

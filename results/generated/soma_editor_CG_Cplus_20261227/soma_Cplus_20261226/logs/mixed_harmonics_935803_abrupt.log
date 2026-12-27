@@ -1,0 +1,15 @@
+Starting 1 Sat Dec 26 10:45:50 2026
+prefix start mixed_harmonics 935803 attention 128 cpu
+prefix complete mixed_harmonics 935803 attention 128 1.0
+prefix start mixed_harmonics 935803 attention 600 cpu
+prefix complete mixed_harmonics 935803 attention 600 3.5
+sealed mixed_harmonics_935803 abrupt plain [] [] 15.7
+sealed mixed_harmonics_935803 abrupt C_ema [1440, 2190] ['grow', 'null'] 24.8
+sealed mixed_harmonics_935803 abrupt C_periodic [1100, 2080] ['grow', 'grow'] 26.6
+sealed mixed_harmonics_935803 abrupt C_random [850, 1750] ['null', 'grow'] 26.1
+sealed mixed_harmonics_935803 abrupt Cplus_ema [1440, 2190] ['grow', 'grow'] 9.8
+sealed mixed_harmonics_935803 abrupt Cplus_random [850, 1750] ['grow', 'grow'] 21.9
+sealed mixed_harmonics_935803 abrupt warm_C_ema [1440, 2190] [] 11.6
+sealed mixed_harmonics_935803 abrupt warm_C_periodic [1100, 2080] [] 9.8
+sealed mixed_harmonics_935803 abrupt warm_C_random [850, 1750] [] 14.2
+complete mixed_harmonics 935803 abrupt 271.75

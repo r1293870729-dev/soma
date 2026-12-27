@@ -1,0 +1,9 @@
+Starting 1 Sat Dec 26 17:42:41 2026
+sealed dsprites_935801 abrupt plain [] [] 189.2
+sealed dsprites_935801 abrupt C_ema [1380, 2200] ['grow', 'null'] 269.2
+sealed dsprites_935801 abrupt C_periodic [1100, 2100] ['null', 'grow'] 244.5
+sealed dsprites_935801 abrupt C_random [1440, 2080] ['grow', 'grow'] 228.8
+sealed dsprites_935801 abrupt warm_C_ema [1380, 2200] [] 110.8
+sealed dsprites_935801 abrupt warm_C_periodic [1100, 2100] [] 135.0
+sealed dsprites_935801 abrupt warm_C_random [1440, 2080] [] 580.6
+complete dsprites 935801 abrupt 1815.72

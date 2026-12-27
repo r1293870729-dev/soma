@@ -1,0 +1,9 @@
+Starting 1 Sun Dec 27 01:36:20 2026
+sealed shapes3d_935803 abrupt plain [] [] 192.9
+sealed shapes3d_935803 abrupt C_ema [1380, 2140] ['grow', 'grow'] 313.0
+sealed shapes3d_935803 abrupt C_periodic [1100, 2140] ['grow', 'grow'] 337.1
+sealed shapes3d_935803 abrupt C_random [1430, 2340] ['grow', 'grow'] 311.1
+sealed shapes3d_935803 abrupt warm_C_ema [1380, 2140] [] 147.3
+sealed shapes3d_935803 abrupt warm_C_periodic [1100, 2140] [] 173.3
+sealed shapes3d_935803 abrupt warm_C_random [1430, 2340] [] 142.5
+complete shapes3d 935803 abrupt 1723.12

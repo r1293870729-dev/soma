@@ -1,0 +1,103 @@
+{
+  "seeds": [
+    825701,
+    825702,
+    825703,
+    825704,
+    825705,
+    825706,
+    825707,
+    825708,
+    825709,
+    825710,
+    825711,
+    825712
+  ],
+  "check_seed": 725400,
+  "timing_seed": {
+    "825701": 925701,
+    "825702": 925702,
+    "825703": 925703,
+    "825704": 925704,
+    "825705": 925705,
+    "825706": 925706,
+    "825707": 925707,
+    "825708": 925708,
+    "825709": 925709,
+    "825710": 925710,
+    "825711": 925711,
+    "825712": 925712,
+    "82601": 925410
+  },
+  "sources": [
+    "product_fourier",
+    "mixed_harmonics",
+    "cifar",
+    "dsprites",
+    "shapes3d"
+  ],
+  "main": [
+    "abrupt",
+    "gradual"
+  ],
+  "ramp": 200,
+  "steps": 3000,
+  "horizons": [
+    1,
+    50,
+    100,
+    150,
+    200,
+    250,
+    300,
+    350,
+    400,
+    450,
+    500
+  ],
+  "families": [
+    "attention"
+  ],
+  "cells": {
+    "attention": [
+      "C",
+      "G"
+    ]
+  },
+  "seed_fit": 82601,
+  "cal_requests": [
+    500,
+    600,
+    700
+  ],
+  "cons_noise": 0.01,
+  "alpha": 0.05,
+  "primary": "by dataset only, one vote per seed, balanced change then generator, pooled datasets forbidden",
+  "ops": [
+    "grow",
+    "split",
+    "merge",
+    "prune",
+    "add",
+    "remove"
+  ],
+  "slot": [
+    610,
+    1600,
+    1610,
+    2600
+  ],
+  "main_clock": "live EMA-R and common no-edit gradient eligibility. match only N on no-edit eligible grid. zero stays zero.",
+  "diagnostic_offsets": [
+    100,
+    150,
+    200,
+    250,
+    300
+  ],
+  "tie_pp": 1e-09,
+  "trial_version": "CG-1.0",
+  "rule": "G = screen on preview J+SE, same ranking and confirmation as C",
+  "unit": "seed within dataset",
+  "budget": "within source x seed x shift x rule; include rejected and zero"
+}

@@ -1,0 +1,10 @@
+sealed product_fourier_825701 abrupt plain [] [] 7.3
+sealed product_fourier_825701 abrupt C_ema [920, 1880] ['grow', 'null'] 11.5
+sealed product_fourier_825701 abrupt C_periodic [1100, 2100] ['null', 'grow'] 11.0
+sealed product_fourier_825701 abrupt C_random [1160, 2050] ['null', 'grow'] 12.5
+sealed product_fourier_825701 abrupt G_ema [920, 1880] ['add', 'remove'] 9.0
+sealed product_fourier_825701 abrupt G_periodic [1100, 2100] ['null', 'null'] 7.4
+sealed product_fourier_825701 abrupt G_random [1160, 2050] ['split', 'grow'] 9.0
+sealed product_fourier_825701 abrupt warm_C_ema [920, 1880] [] 6.8
+sealed product_fourier_825701 abrupt warm_C_random [1160, 2050] [] 6.2
+complete product_fourier 825701 abrupt 157.09

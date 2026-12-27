@@ -1,0 +1,9 @@
+launch Sat Dec 26 03:53:16 2026 ['python', '-B', '-u', 'worker.py', 'mixed_harmonics', '825710', 'abrupt', 'attention']
+sealed mixed_harmonics_825710 abrupt plain [] [] 13.9
+sealed mixed_harmonics_825710 abrupt C_ema [820, 2350] ['null', 'merge'] 18.3
+sealed mixed_harmonics_825710 abrupt C_periodic [1110, 2090] ['null', 'null'] 17.4
+sealed mixed_harmonics_825710 abrupt C_random [940, 1740] ['grow', 'null'] 17.9
+sealed mixed_harmonics_825710 abrupt G_ema [820, 2350] ['add', 'null'] 13.3
+sealed mixed_harmonics_825710 abrupt warm_C_ema [820, 2350] [] 9.4
+sealed mixed_harmonics_825710 abrupt warm_C_random [940, 1740] [] 10.4
+complete mixed_harmonics 825710 abrupt 202.14

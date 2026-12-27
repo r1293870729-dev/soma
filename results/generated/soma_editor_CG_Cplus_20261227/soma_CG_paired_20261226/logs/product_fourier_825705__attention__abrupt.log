@@ -1,0 +1,8 @@
+launch Sat Dec 26 02:43:03 2026 ['python', '-B', '-u', 'worker.py', 'product_fourier', '825705', 'abrupt', 'attention']
+sealed product_fourier_825705 abrupt plain [] [] 14.5
+sealed product_fourier_825705 abrupt C_ema [860, 2190] ['null', 'null'] 18.6
+sealed product_fourier_825705 abrupt C_periodic [1100, 2080] ['grow', 'null'] 16.3
+sealed product_fourier_825705 abrupt C_random [860, 2200] ['null', 'null'] 15.0
+sealed product_fourier_825705 abrupt G_periodic [1100, 2080] ['grow', 'add'] 11.5
+sealed product_fourier_825705 abrupt warm_C_periodic [1100, 2080] [] 10.8
+complete product_fourier 825705 abrupt 175.6
