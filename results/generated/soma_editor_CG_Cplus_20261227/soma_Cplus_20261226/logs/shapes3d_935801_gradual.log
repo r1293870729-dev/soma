@@ -1,0 +1,8 @@
+Starting 1 Sat Dec 26 20:06:39 2026
+sealed shapes3d_935801 gradual plain [] [] 204.0
+sealed shapes3d_935801 gradual C_ema [1420, 2210] ['grow', 'null'] 299.2
+sealed shapes3d_935801 gradual C_periodic [1100, 2110] ['null', 'null'] 378.6
+sealed shapes3d_935801 gradual C_random [760, 1810] ['null', 'grow'] 466.1
+sealed shapes3d_935801 gradual warm_C_ema [1420, 2210] [] 163.2
+sealed shapes3d_935801 gradual warm_C_random [760, 1810] [] 251.2
+complete shapes3d 935801 gradual 1878.19

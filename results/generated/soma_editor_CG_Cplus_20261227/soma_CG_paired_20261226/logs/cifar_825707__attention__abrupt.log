@@ -1,0 +1,9 @@
+launch Sat Dec 26 12:35:32 2026 ['python', '-B', '-u', 'worker.py', 'cifar', '825707', 'abrupt', 'attention']
+sealed cifar_825707 abrupt plain [] [] 86.5
+sealed cifar_825707 abrupt C_ema [2180] ['grow'] 69.1
+sealed cifar_825707 abrupt C_periodic [1600] ['grow'] 100.5
+sealed cifar_825707 abrupt C_random [2010] ['grow'] 79.0
+sealed cifar_825707 abrupt warm_C_ema [2180] [] 29.3
+sealed cifar_825707 abrupt warm_C_periodic [1600] [] 59.0
+sealed cifar_825707 abrupt warm_C_random [2010] [] 37.5
+complete cifar 825707 abrupt 615.45

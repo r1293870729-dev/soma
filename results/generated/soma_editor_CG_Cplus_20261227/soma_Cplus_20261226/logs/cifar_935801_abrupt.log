@@ -1,0 +1,9 @@
+Starting 1 Sat Dec 26 17:14:54 2026
+sealed cifar_935801 abrupt plain [] [] 205.7
+sealed cifar_935801 abrupt C_ema [1400, 2200] ['grow', 'grow'] 287.3
+sealed cifar_935801 abrupt C_periodic [1100, 2100] ['grow', 'merge'] 286.6
+sealed cifar_935801 abrupt C_random [870, 1990] ['grow', 'grow'] 269.6
+sealed cifar_935801 abrupt warm_C_ema [1400, 2200] [] 104.1
+sealed cifar_935801 abrupt warm_C_periodic [1100, 2100] [] 126.1
+sealed cifar_935801 abrupt warm_C_random [870, 1990] [] 140.1
+complete cifar 935801 abrupt 1464.51

@@ -1,0 +1,9 @@
+Starting 1 Sun Dec 27 01:15:54 2026
+sealed dsprites_935803 gradual plain [] [] 149.2
+sealed dsprites_935803 gradual C_ema [1390, 2160] ['grow', 'grow'] 209.0
+sealed dsprites_935803 gradual C_periodic [1100, 2100] ['grow', 'grow'] 226.2
+sealed dsprites_935803 gradual C_random [1080, 1880] ['grow', 'grow'] 226.7
+sealed dsprites_935803 gradual warm_C_ema [1390, 2160] [] 97.6
+sealed dsprites_935803 gradual warm_C_periodic [1100, 2100] [] 117.0
+sealed dsprites_935803 gradual warm_C_random [1080, 1880] [] 117.5
+complete dsprites 935803 gradual 1224.64

@@ -1,0 +1,15 @@
+Starting 1 Sat Dec 26 10:39:49 2026
+prefix start product_fourier 935802 attention 128 cpu
+prefix complete product_fourier 935802 attention 128 0.8
+prefix start product_fourier 935802 attention 600 cpu
+prefix complete product_fourier 935802 attention 600 2.9
+sealed product_fourier_935802 abrupt plain [] [] 14.9
+sealed product_fourier_935802 abrupt C_ema [1030, 1860] ['null', 'grow'] 21.3
+sealed product_fourier_935802 abrupt C_periodic [1110, 2090] ['null', 'null'] 21.1
+sealed product_fourier_935802 abrupt C_random [1040, 2000] ['grow', 'null'] 22.0
+sealed product_fourier_935802 abrupt Cplus_ema [1030, 1860] ['grow', 'grow'] 18.0
+sealed product_fourier_935802 abrupt Cplus_periodic [1110, 2090] ['grow', 'grow'] 15.9
+sealed product_fourier_935802 abrupt Cplus_random [1040, 2000] ['grow', 'grow'] 16.7
+sealed product_fourier_935802 abrupt warm_C_ema [1030, 1860] [] 12.4
+sealed product_fourier_935802 abrupt warm_C_random [1040, 2000] [] 10.4
+complete product_fourier 935802 abrupt 207.67

@@ -1,0 +1,9 @@
+Starting 1 Sat Dec 26 10:50:29 2026
+sealed mixed_harmonics_935803 gradual plain [] [] 18.0
+sealed mixed_harmonics_935803 gradual C_ema [1390] ['grow'] 13.6
+sealed mixed_harmonics_935803 gradual C_periodic [1630] ['null'] 15.9
+sealed mixed_harmonics_935803 gradual C_random [1100] ['grow'] 18.2
+sealed mixed_harmonics_935803 gradual Cplus_periodic [1630] ['grow'] 9.0
+sealed mixed_harmonics_935803 gradual warm_C_ema [1390] [] 10.5
+sealed mixed_harmonics_935803 gradual warm_C_random [1100] [] 12.9
+complete mixed_harmonics 935803 gradual 179.73

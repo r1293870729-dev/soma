@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SOMA · C 与 G 编辑时机复核</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:#172941;font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}main{width:min(1280px,96vw);margin:26px auto 80px}section,header{border-radius:17px;padding:24px 28px;background:white;border:1px solid #dce4ea;margin-bottom:18px}header{background:#132c42;color:white;padding:26px 30px}h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(23px,3vw,33px);line-height:1.3;letter-spacing:-.5px}h2{font-size:21px;line-height:1.5}h3{margin-top:22px;font-size:16px}small,p,.muted{color:#53677c;font-size:14px;font-weight:400}p{margin:12px 0}header p{color:#c4d6e5}header small{color:#a7e5db}b{font-weight:670}a{color:#096982;text-underline-offset:4px}label,button,select,input{cursor:pointer}button,select{color:inherit;background:white;font:inherit;font-size:14px;border:1px solid #d7e2ea;padding:7px 12px;border-radius:9px;max-width:100%}button[aria-pressed="true"]{background:#194962;color:white;border-color:#194962}nav,.bar,.inline{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.bar{justify-content:space-between}nav{margin:19px 0 12px}.inline{margin:10px 0;gap:16px}header .bar{margin-bottom:17px}header label{font-size:13px}progress{height:8px;border:none;width:100%;display:block;background:#35526b;border-radius:8px;overflow:hidden}progress::-webkit-progress-bar{background:#35526b}progress::-webkit-progress-value{background:#67d0b1}progress::-moz-progress-bar{background:#67d0b1}.metrics,.lanes,.graphs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0 16px}.metrics span{display:block;font-size:13px;color:#c9dce8}.metrics b{font-size:27px;letter-spacing:-.45px}.lanes,.graphs{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:0}.lane{background:#1e3a51;border-radius:11px;padding:14px 17px;font-size:14px}.lane span{color:#88e6ce}.lane div{color:#d7e3eb}.notice{background:#fff1db;color:#943c15;padding:10px 15px;border-radius:8px;overflow-wrap:anywhere}.scroll{overflow:auto;margin:14px 0}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}td,th{text-align:right;padding:10px 12px;border-bottom:1px solid #e7edf2}th{font-size:13px;background:#f1f5f8;color:#475e71;font-weight:570}td:first-child,th:first-child{text-align:left}tbody tr:hover{background:#f4f9fa}.overview tr:nth-child(2n) td{background:#fafbfc;border-bottom:2px solid #dce6ee}.overview tbody td:nth-child(5){font-weight:650;color:#076859}summary{color:#215675;font-weight:600;cursor:pointer}details{border-top:1px solid #e2eaf0;padding:14px 0 2px;margin-top:14px}.one[hidden]{display:none}.tint{padding:14px 18px;background:#edf6f4;border-left:3px solid #108370;border-radius:5px;color:#284d4e}svg{width:100%;display:block;overflow:visible}svg text{font:12px -apple-system,sans-serif;fill:#577085}.swatch{display:inline-block;width:21px;height:3px;vertical-align:middle;margin-right:6px}.graphs div{border:1px solid #e5edf2;border-radius:12px;padding:12px 14px}.graphs b{font-size:14px}code{font:14px Menlo,monospace;white-space:normal}input{accent-color:#108370}.pos{color:#057463}.neg{color:#a24e32}#raw{margin-left:auto}.best{background:#e4f5ef;color:#075e57}summary::marker{color:#77a2b2}@media(max-width:780px){main{margin:10px auto}section,header{padding:18px 14px}.graphs,.lanes{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}.metrics b{font-size:22px}.inline{gap:10px}h2{font-size:18px}td,th{padding:8px}}@media print{body{background:white}header{background:#fff;color:#142b41}header *{color:#142b41!important}.one[hidden]{display:block}.scroll{overflow:visible}table{font-size:9px}td,th{padding:4px}section{break-inside:avoid}}
+</style></head>
+<body><main>
+<header>
+<div class="bar"><small>SOMA　 /　图结构主动编辑　 /　新种子复核</small><label><input type="checkbox" id="auto" checked> 每分钟刷新</label></div>
+<h1>同样的申请次数，EMA-R 能选对编辑时机吗？</h1>
+<p>@@state@@　·　数据更新于 @@time@@　<span id="pulse"></span></p>
+<div class="metrics"><div><span>已核验条件</span><b>@@done@@ / 120</b></div><div><span>完整种子票</span><b>@@votes@@ / 48</b></div><div><span>起始快照</span><b>@@prefix@@ / 60</b></div><div><span>逻辑结果 / 实际路径</span><b>@@logical@@ / @@unique@@</b></div></div>
+@@meter@@<div class="lanes">@@lanes@@</div>
+</header>
+@@notice@@
+<section class="overview">
+<h2>01　按数据集计票</h2>
+<p>G 是本轮改进方案，C 为基线。每个数据集有 12 个新种子，每个种子只投一票。时机列要求严格超过另外两种触发。最后一项还要求同时超过完全不编辑和同一时刻只预热。</p>
+@@overview@@
+<p class="tint">先看 EMA-R 第一的次数，再看它赢过四个对照的次数。只有前者高，说明可能选对了时间，仍需核实结构编辑有没有改善任务。无申请的整票也计入并列。破折号表示尚未有完整票。</p>
+<details><summary>怎样读懂此次比较</summary>
+<p>主指标是切换后前 500 步的任务平均平衡准确率（BA）。每个类别先算召回率，再在任务内等权平均。每次切换取第 1、50、100 至 500 步共 11 个时点。先平均该时点所有已到达任务，再平均时点、两次切换和突变与渐变。controlled 还等权平均两种生成器。末步 BA 只作诊断。</p>
+<p>对同一规则先跑 EMA-R，定期与随机在公共资格时间表上各申请相同次数，拒绝也计入。两者没有看到 EMA-R 时间、切换标签或探针结果。这是事后匹配次数的时机比较。两个规则下第一次接受的编辑若不同，后续报警可以分化。</p>
+<p>最多两个申请窗口。EMA-R 保留双向变化，阈值 6.96176668444，每 10 步检查一次，报警后等 50 步，在接下来 100 步寻找首个合格机会，无截止兜底。起始 4 节点、4 边、4 共享维加 4 私有维。每条 3000 步。候选及不编辑分支预热 20 次，再同步训练 100 步才决定是否部署。</p>
+<p>C 按表征改善 ΔR − SE<sub>R</sub> 从高到低提名。G 先在提名样本上去掉 ΔJ + SE<sub>J</sub> &lt; 0 的操作，再用原规则提名。ΔJ 等于不编辑的自身损失减去候选损失。ΔR 衡量线性读出还原输入的误差改善。两组在另一份样本上都要求 ΔR − SE<sub>R</sub> &gt; 0 且 ΔJ + SE<sub>J</sub> − P3 ≥ 0，P3 = 0.00016 × ΔL / 2048，仅扣一次。确认失败不换第二名。</p>
+<p>严格第一至少 7 / 12 才记作本批多数。比较采用原始精度，差在 10⁻⁹ 个百分点内算平。全部 48 个种子票到齐后，才显示 20 项预先登记的单侧配对符号检验与 Holm 校正。新训练种子仍沿用原数据池，结果只用于开发复核。</p>
+</details>
+</section>
+<nav id="tabs" aria-label="选择数据集"></nav>
+@@sections@@
+<section>
+<h2>02　同一条件的训练与探针</h2>
+<div class="inline"><select id="pick" aria-label="选择条件"></select><label>提名 <select id="gate"><option>G</option><option>C</option></select></label><a id="raw" href="reports/conditions.csv">源记录</a></div>
+<div id="detail"></div>
+<div id="interactive">
+<div class="inline"><label>任务 <select id="task"></select></label><span id="legend"></span></div>
+<div id="plots" class="graphs"></div>
+<p>横轴为切换后的步数，纵轴为平衡准确率百分比。实测点之间用直线连接，两张图共用同一纵轴。任务尚未到达时留空。曲线重叠可单独取消勾选。</p>
+<h3>第一次 EMA-R 申请　·　被排除的操作有没有帮助？</h3>
+<div id="diagnosis"></div>
+</div>
+</section>
+<section><h2>03　核验与下载</h2>
+<p>训练先封存每个条件的提名、确认和日程，随后评分。只有通过输入序列、文件哈希、配对次数、候选判定、探针分数与预算复算的条件才计入。相同轨迹的逻辑分支复用同一份结果。</p>
+<div class="inline"><a href="reports/findings.md">动态结论</a><a href="reports/screen_audit.csv">初筛与罚分核查</a><a href="reports/first_choice.csv">首次提名差异</a><a href="protocol.md">执行方案</a><a href="policy_lock.json">冻结记录</a><a href="reports/status.json">进度</a><a href="reports/role_audit.json">探针检查</a>
+<a href="reports/seed_votes.csv">逐种子票数</a><a href="reports/conditions.csv">逐条件 BA</a><a href="reports/alarms.csv">报警与申请</a><a href="reports/policies.csv">编辑与计算</a><a href="reports/secondary_summary.csv">分项汇总</a><a href="reports/secondary_seed.csv">分项明细</a><a href="reports/probes.csv">任务探针</a><a href="reports/nomination.csv">所有候选</a><a href="reports/forks.csv">备选追踪</a><a href="reports/comparisons.csv">检验表</a></div></section>
+</main>
+<script id="data" type="application/json">@@data@@</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), D=JSON.parse($('data').textContent), params=new URLSearchParams(location.hash.slice(1));
+let ds=params.get('dataset') in D.dataset?params.get('dataset'):'controlled', cur, visible, wanted=params.get('task')||'mean';
+const colors=['#047e74','#c76a0e','#7558b0','#4b6076','#3178b1'], names=['EMA-R','定期','随机','完全不编辑','EMA-R 只预热'];
+const f=(v,n=3)=>v==null?'—':v.toFixed(n), pct=x=>f(x)+'%',delta=x=>x==null?'—':'<span class="'+(x>0?'pos':x<0?'neg':'')+'">'+(x>0?'+':'')+f(x)+'</span>';
+const op=k=>D.ops[k]||k||'无', text=(a,b)=>'<option value="'+a+'">'+b+'</option>';
+const table=(cols,rows)=>'<div class="scroll"><table><thead><tr>'+cols.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(a=>'<tr>'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+$('auto').checked=!D.complete&&params.get('auto')!=='0';
+$('gate').value=params.get('gate')==='C'?'C':'G';
+const linePrefs=params.get('lines')||'11110';
+$('legend').innerHTML=names.map((n,i)=>'<label style="white-space:nowrap;margin-right:12px"><input type="checkbox" id="l'+i+'" '+(linePrefs[i]==='1'?'checked':'')+'><span class="swatch" style="background:'+colors[i]+'"></span>'+n+'</label>').join('');
+function saveState(){
+ const v=new URLSearchParams({dataset:ds,pick:$('pick').value,gate:$('gate').value,auto:+$('auto').checked,task:wanted,lines:names.map((_,i)=>+$('l'+i).checked).join('')});
+ try{history.replaceState(null,'','#'+v.toString())}catch(e){}
+}
+function currentKeys(){const g=$('gate').value;return [g+'_ema',g+'_periodic',g+'_random','plain','warm_'+g+'_ema']}
+function plot(){
+ saveState();if(!cur)return;
+ const task=$('task').value,s=currentKeys().map((k,i)=>({k,i,m:cur.policies[k].curve.slice(0,22)})).filter(z=>$('l'+z.i).checked);
+ const raw=s.flatMap(z=>z.m.map(x=>x[task])).filter(Number.isFinite);
+ const min=Math.min(...raw),max=Math.max(...raw),pad=Math.max(.1,(max-min)*.13);
+ const lo=Math.max(0,min-pad),hi=Math.min(100,max+pad);
+ $('plots').innerHTML=cur.edges.map((edge,j)=>{
+ const head='<div><b>第'+(j+1)+'次切换　·　第 '+edge+' 步起</b>';
+ const X=i=>59+i*43.4,Y=v=>190-(v-lo)/(hi-lo)*161;
+ const times=[1,50,100,150,200,250,300,350,400,450,500];
+ if(!s.some(z=>z.m.slice(j*11,j*11+11).some(a=>Number.isFinite(a[task]))))return head+'<p>'+(s.length?'该任务尚未到达':'请勾选至少一条曲线')+'</p></div>';
+ let b='<svg viewBox="0 0 517 227" role="img" aria-label="切换后任务平衡准确率">';
+ for(let i=0;i<5;i++){const v=lo+i*(hi-lo)/4,y=Y(v);b+='<path d="M59 '+y+'H493" stroke="#dfe7ed"/><text x="52" y="'+(y+4)+'" text-anchor="end">'+f(v,hi-lo<1?2:1)+'%</text>'}
+ for(let i=0;i<11;i+=2)b+='<text x="'+X(i)+'" y="213" text-anchor="middle">'+times[i]+'</text>';
+ for(const z of s.slice().reverse()){
+ let a=z.m.slice(j*11,j*11+11), path='',dots='',move=true;
+ a.forEach((v,i)=>{if(!Number.isFinite(v[task])){move=true;return}
+ const x=X(i),y=Y(v[task]);path+=(move?'M':'L')+x+' '+y+' ';move=false;
+ dots+='<circle cx="'+x+'" cy="'+y+'" r="3" fill="'+colors[z.i]+'"><title>'+names[z.i]+'　训练第 '+v.t+' 步　'+pct(v[task])+'</title></circle>'});
+ b+='<path fill="none" stroke-width="'+(z.i===0?2.7:2)+'" stroke="'+colors[z.i]+'" d="'+path+'" '+(z.i>2?'stroke-dasharray="5 4"':'')+'/>'+dots}
+ return head+b+'</svg></div>'}).join('');
+}
+function detail(){
+ cur=visible.find(x=>x.link===$('pick').value);
+ $('interactive').hidden=!cur;$('raw').hidden=!cur;
+ if(!cur){$('detail').innerHTML='<p>该数据集暂无完整条件。这里只展示已封存且通过复算的结果。</p>';saveState();return}
+ $('raw').href=cur.link;
+ const g=$('gate').value,k=currentKeys(),v=cur.policies,base=v[g+'_ema'];
+ $('detail').innerHTML='<p>种子 '+cur.seed+'　·　'+D.caseNames[cur.case]+'　·　'+cur.source+'　·　13 项逻辑结果对应 '+cur.unique+' 条实际路径。以下为单条件分数，不能单独计票。</p>'+
+ table(['方式','主 BA','切换一','切换二','末步','申请或预热步','接受 / 次数','保留操作','末节点 / 边 / 潜维','额外更新'],k.map((z,i)=>{
+ const u=v[z],d=u.dims;
+ return [names[i],pct(u.primary),pct(u.changes[0]),pct(u.changes[1]),pct(u.end),u.request.join(' · ')||'—',i>=3?'—':u.accepted+' / '+u.request.length,i>=3?'—':u.ops.map(op).join(' · ')||'无申请',d[0]+' / '+d[1]+' / '+(d[2]+4),u.extra]}))+
+ '<p class="tint">EMA-R 比较强时机对照 '+delta(base.primary-Math.max(v[k[1]].primary,v[k[2]].primary))+' 点，较完全不编辑 '+delta(base.primary-v.plain.primary)+' 点，较同日程只预热 '+delta(base.primary-v[k[4]].primary)+' 点。</p>';
+ const logs=(cur.alarms||[]).filter(x=>x.policy===g+'_ema');
+ $('detail').innerHTML+='<details><summary>查看 EMA-R 如何从报警走到申请</summary><p>EMA-R 连续两个 10 步区块均偏离之前 20 个区块的水平才报警。对照冻结阈值 6.96177。等 50 步后，在接下来 100 步内寻找合格时机。动态梯度上限取近期经验分位数与各来源既定下限中的较大值。申请时和前一检查点都必须低于当时的上限。每个时间段最多申请一次。</p>'+(logs.length?table(['报警步','方向','报警分','申请步','等待步数','既定梯度下限','申请时梯度上限','申请时梯度'],logs.map(x=>[x.start,x.direction==='up'?'上升':'下降',f(x.score),x.request??'未申请',x.lag??'—',f(x.grad_lower_bound,5),f(x.limit,5),f(x.grad,5)])):'<p>本条件没有自然报警。</p>')+'</details>';
+ const tasks=Object.keys(base.curve.at(-1)).filter(a=>!['t','mean'].includes(a));
+ $('task').innerHTML=text('mean','当时已到达任务平均')+tasks.map(a=>text(a,a)).join('');
+ $('task').value=tasks.includes(wanted)?wanted:'mean';
+ const b=cur.fork,a=b.by_arm;
+ if(!a.null)$('diagnosis').innerHTML='<p>未触发自然申请，保留同分记录，不补造候选。</p>';
+ else{
+ const e=b.events.slice().sort((x,y)=>y.rank-x.rank);
+ const statement=['C','G'].map(q=>q+' 提名'+op(b.nominees[q])+'，最终'+op(b.decisions[q])+'（'+delta(a[b.decisions[q]].gain)+' 点）').join('。');
+ $('diagnosis').innerHTML='<p>第 '+b.request+' 步申请，第 '+b.decision_at+' 步决定。'+statement+'。</p>'+
+ table(['操作','提名分（高优先）','G 自身损失余量','G 入围','确认结果','分支 BA','较不编辑 / 点','另选位置 / 点'],[['不编辑','—','—','—','—',pct(a.null.ba),'0.000','—'],...e.map(u=>{
+ let z=a[u.op];return [op(u.op),f(u.rank,6),f(u.J_margin,6),u.G_eligible?'是':'否',u.passes?'通过':u.confirm_repr<=0?'表征不足':u.confirm_J+u.P3<0?'扣罚前自身损失未过':'计入 P3 后未过',pct(z.ba),delta(z.gain),delta(a['alt_'+u.op]?.gain)]})])+
+ '<p>提名分按从高到低排列。自身损失余量为 ΔJ + SE<sub>J</sub>，负值会被 G 筛掉。每项都记录独立确认分数，只有已提名的候选实际参与确认。若两项均不足，则先显示表征不足。最后两列都减去同等预热不编辑的 BA，另选位置仅供诊断。到申请后第 300 步为止不再追加编辑，在 +100 至 +300 每 50 步测一次，固定 '+b.tasks.join('、')+'。'+(cur.dataset==='controlled'?'使用另外生成的独立样本。':'图像复用开发探针，仅作探索性诊断。')+'</p>'+
+ '<details><summary>各候选分任务变化（百分点）</summary>'+table(['分支',...b.tasks],Object.entries(a).filter(([z])=>z!=='null').map(([z,w])=>[(z.startsWith('alt_')?'另选位置 · ':'')+op(z.replace('alt_','')),...b.tasks.map(n=>delta(w.task[n]))]))+'</details>';
+ }
+ plot();
+}
+function choose(d,pick){
+ ds=d;visible=D.records.filter(a=>a.dataset===ds);
+ document.querySelectorAll('.one').forEach(s=>s.hidden=s.dataset.d!==d);
+ document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.d===d)));
+ $('pick').innerHTML=visible.length?visible.map(a=>text(a.link,a.seed+'　'+a.source+'　'+D.caseNames[a.case])).join(''):text('','等待测量');
+ if(visible.some(a=>a.link===pick))$('pick').value=pick;
+ detail()
+}
+$('tabs').innerHTML=Object.entries(D.dataset).map(([k,v])=>'<button type="button" data-d="'+k+'">'+v+'</button>').join('');
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>choose(b.dataset.d));
+['gate','pick'].forEach(k=>$(k).onchange=detail);$('task').onchange=()=>{wanted=$('task').value;plot()};
+names.forEach((_,i)=>$('l'+i).onchange=plot);$('auto').onchange=saveState;
+choose(ds,params.get('pick'));
+function clock(){const age=(Date.now()/1000-D.now);$('pulse').textContent=(!D.complete&&age>170)?' · 超过两分钟未更新，请检查队列':''}
+clock();setInterval(clock,15000);setInterval(()=>{if($('auto').checked&&!D.complete&&!document.hidden&&!document.querySelector('details[open]'))location.reload()},60000)
+</script></body></html>

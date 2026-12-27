@@ -1,0 +1,10 @@
+launch Sat Dec 26 03:23:33 2026 ['python', '-B', '-u', 'worker.py', 'shapes3d', '825701', 'gradual', 'attention']
+sealed shapes3d_825701 gradual plain [] [] 150.1
+sealed shapes3d_825701 gradual C_ema [930, 1880] ['grow', 'grow'] 224.1
+sealed shapes3d_825701 gradual C_periodic [1100, 2100] ['grow', 'grow'] 221.5
+sealed shapes3d_825701 gradual C_random [1120, 2500] ['grow', 'null'] 222.8
+sealed shapes3d_825701 gradual G_random [1120, 2500] ['grow', 'add'] 156.0
+sealed shapes3d_825701 gradual warm_C_ema [930, 1880] [] 122.8
+sealed shapes3d_825701 gradual warm_C_periodic [1100, 2100] [] 112.0
+sealed shapes3d_825701 gradual warm_C_random [1120, 2500] [] 111.3
+complete shapes3d 825701 gradual 1579.05

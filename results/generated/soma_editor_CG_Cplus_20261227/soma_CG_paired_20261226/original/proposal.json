@@ -1,0 +1,106 @@
+{
+  "status": "proposal_only",
+  "comparison": "C_vs_G",
+  "seeds": [
+    825701,
+    825702,
+    825703,
+    825704,
+    825705,
+    825706,
+    825707,
+    825708,
+    825709,
+    825710,
+    825711,
+    825712
+  ],
+  "timing_seed": {
+    "825701": 925701,
+    "825702": 925702,
+    "825703": 925703,
+    "825704": 925704,
+    "825705": 925705,
+    "825706": 925706,
+    "825707": 925707,
+    "825708": 925708,
+    "825709": 925709,
+    "825710": 925710,
+    "825711": 925711,
+    "825712": 925712
+  },
+  "sources": [
+    "product_fourier",
+    "mixed_harmonics",
+    "cifar",
+    "dsprites",
+    "shapes3d"
+  ],
+  "shifts": [
+    "abrupt",
+    "gradual"
+  ],
+  "ramp": 200,
+  "steps": 3000,
+  "horizons": [
+    1,
+    50,
+    100,
+    150,
+    200,
+    250,
+    300,
+    350,
+    400,
+    450,
+    500
+  ],
+  "family": "attention",
+  "initial": {
+    "K": 4,
+    "E": 4,
+    "dc": 4,
+    "dr": 4
+  },
+  "ops": [
+    "grow",
+    "split",
+    "merge",
+    "prune",
+    "add",
+    "remove"
+  ],
+  "batch": 128,
+  "wait": 50,
+  "patience": 100,
+  "warm": 20,
+  "confirm_after": 100,
+  "slots": [
+    610,
+    1600,
+    1610,
+    2600
+  ],
+  "clocks": [
+    "ema",
+    "periodic",
+    "random"
+  ],
+  "matched_N": "within source x seed x shift x rule; include rejected and zero",
+  "fallback": false,
+  "comparison_paths": [
+    "plain",
+    "same_schedule_warm_only"
+  ],
+  "diagnostic_fork_offsets": [
+    100,
+    150,
+    200,
+    250,
+    300
+  ],
+  "unit": "seed within dataset",
+  "tie_pp": 1e-09,
+  "strict_majority": 7,
+  "pooled_dataset_score": false
+}

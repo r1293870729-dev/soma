@@ -1,0 +1,9 @@
+launch Sat Dec 26 01:56:11 2026 ['python', '-B', '-u', 'worker.py', 'product_fourier', '825701', 'gradual', 'attention']
+sealed product_fourier_825701 gradual plain [] [] 10.8
+sealed product_fourier_825701 gradual C_ema [950, 1920] ['grow', 'null'] 14.8
+sealed product_fourier_825701 gradual C_periodic [1120, 2090] ['grow', 'grow'] 15.2
+sealed product_fourier_825701 gradual C_random [1230, 2250] ['null', 'grow'] 11.5
+sealed product_fourier_825701 gradual warm_C_ema [950, 1920] [] 8.8
+sealed product_fourier_825701 gradual warm_C_periodic [1120, 2090] [] 8.0
+sealed product_fourier_825701 gradual warm_C_random [1230, 2250] [] 6.2
+complete product_fourier 825701 gradual 157.68

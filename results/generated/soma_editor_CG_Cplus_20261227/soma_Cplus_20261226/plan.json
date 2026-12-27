@@ -1,0 +1,86 @@
+{
+  "seeds": [
+    935801,
+    935802,
+    935803
+  ],
+  "check_seed": 725400,
+  "timing_seed": {
+    "935801": 945801,
+    "935802": 945802,
+    "935803": 945803,
+    "82601": 925410
+  },
+  "sources": [
+    "product_fourier",
+    "mixed_harmonics",
+    "cifar",
+    "dsprites",
+    "shapes3d"
+  ],
+  "main": [
+    "abrupt",
+    "gradual"
+  ],
+  "ramp": 200,
+  "steps": 3000,
+  "horizons": [
+    1,
+    50,
+    100,
+    150,
+    200,
+    250,
+    300,
+    350,
+    400,
+    450,
+    500
+  ],
+  "families": [
+    "attention"
+  ],
+  "cells": {
+    "attention": [
+      "C",
+      "Cplus"
+    ]
+  },
+  "seed_fit": 82601,
+  "cal_requests": [
+    500,
+    600,
+    700
+  ],
+  "cons_noise": 0.01,
+  "alpha": 0.05,
+  "primary": "Task BA within the 2x500 windows. Paired Cplus_ema minus C_ema per full seed within dataset; separately vs Cplus periodic, random, same-time warm and plain. No rankings by pooled averages.",
+  "ops": [
+    "grow",
+    "split",
+    "merge",
+    "prune",
+    "add",
+    "remove"
+  ],
+  "slot": [
+    610,
+    1600,
+    1610,
+    2600
+  ],
+  "main_clock": "live EMA-R and common no-edit gradient eligibility. match only N on no-edit eligible grid. zero stays zero.",
+  "diagnostic_offsets": [],
+  "tie_pp": 1e-09,
+  "trial_version": "Cplus-1",
+  "rule": "Same C ranking; conservative paired representation improvement may cover bounded self-loss increase after P3. No alternative nominees.",
+  "unit": "seed within dataset",
+  "budget": "within source x seed x shift x rule; include rejected and zero",
+  "historical_cutoffs": {
+    "controlled": 825712,
+    "cifar": 825705,
+    "dsprites": 825705,
+    "shapes3d": 825705
+  },
+  "safety": "Log matched raw online MSE in primary windows and per task BA. Identical thresholds, P3 and acceptance rule across timings. Exploratory 3 seeds; no tuning on pilot."
+}

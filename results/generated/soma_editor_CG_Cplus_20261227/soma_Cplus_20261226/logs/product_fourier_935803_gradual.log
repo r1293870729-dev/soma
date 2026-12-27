@@ -1,0 +1,10 @@
+Starting 1 Sat Dec 26 10:50:35 2026
+sealed product_fourier_935803 gradual plain [] [] 15.2
+sealed product_fourier_935803 gradual C_ema [1410, 2190] ['merge', 'grow'] 18.7
+sealed product_fourier_935803 gradual C_periodic [1100, 2090] ['grow', 'null'] 22.8
+sealed product_fourier_935803 gradual C_random [1120, 1880] ['null', 'null'] 22.6
+sealed product_fourier_935803 gradual Cplus_periodic [1100, 2090] ['grow', 'grow'] 16.9
+sealed product_fourier_935803 gradual Cplus_random [1120, 1880] ['null', 'grow'] 12.1
+sealed product_fourier_935803 gradual warm_C_ema [1410, 2190] [] 11.7
+sealed product_fourier_935803 gradual warm_C_periodic [1100, 2090] [] 14.1
+complete product_fourier 935803 gradual 225.54

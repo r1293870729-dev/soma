@@ -1,0 +1,43 @@
+{
+  "purpose": "Prospective V5 confirmation and compression-only ablation",
+  "families": [
+    "product_fourier",
+    "mixed_harmonics",
+    "cifar",
+    "dsprites",
+    "shapes3d"
+  ],
+  "fit": 82601,
+  "cover": 122402,
+  "eval": [
+    122411,
+    122412,
+    122413,
+    122414,
+    122415,
+    122416,
+    122417,
+    122418,
+    122419,
+    122420,
+    122421,
+    122422
+  ],
+  "roles": "Fixed source partition per dataset with disjoint physical identities by role and support-only stratification. Seed namespaces independent per phase and generator. CIFAR clean train and corrupted test IDs role-locked.",
+  "model": "SOMA MLP/CNN from prior study. K=2 by one initial keyed split of K1, dc=4 dr=4. Same ordered clean prefix. KL=1 per v0.3 eq3.22. Gaussian sigma=.1. SEP USE=.1. Adam .001. batch128. MPS images CPU controlled. 3000 steps per evaluation seed.",
+  "signal": "Measure pre-update drawn decode residual x-hat in the same fixed 64-dimensional identity (controlled) or frozen Gaussian projection (image) for both scores. EMA-R keeps previous hat-x sign. Fixed white512, edge20x64, cover20x64 at 500. t=510..2800 by 10. Full batch W=64 last rows. MP and fixed empirical scores separated.",
+  "gate": "Unchanged V5 settings for all three acceptance rules.",
+  "history": "Unseen training seeds and independent holdout, same physical split.",
+  "seeds": "Eval boundaries 900..1100 and 1900..2100 keyed by seed. 500-step followup, pre-101,-51,-1 and post 1,50,...,500; include all no-actions. Primary eq9.3 aggregate old-task BA; all seen average/terminal of event at +500 and new-task BA secondary. Early loss proxy uses paired change in held-out J and BA independently after 20 natural updates.",
+  "stable_steps": 1300,
+  "eval_steps": 3000,
+  "projection": 64,
+  "sigma": 0.1,
+  "beta_kl": 1,
+  "white": 512,
+  "edge": 1280,
+  "M": 2,
+  "H": 2,
+  "decision_end": 2800,
+  "grad_q": 0.8
+}

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SOMA · C 与 C+ 的配对试验</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#1f3342;background:#f2f5f7;font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1250px;width:96%;margin:28px auto 80px}section,header{border-radius:18px;background:white;border:1px solid #dce5e9;padding:24px 28px;margin-bottom:16px}header{background:#123442;color:white;padding:28px 30px}header .top{font-size:14px;color:#a9e3d5}h1{font-size:clamp(23px,3vw,35px);line-height:1.3;margin:16px 0}h2,h3{letter-spacing:-.3px;font-size:22px;margin:0 0 14px}h3{font-size:17px;margin:20px 0 10px}b{font-weight:650}p,h2 span{font-weight:400;font-size:14px;color:#526777;margin:10px 0}h2 span{padding-left:15px}header p{color:#c9dee8}header strong{font-size:23px;color:white}.lanes,.pair,.rules{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:18px}.lanes div{background:#204653;padding:12px 17px;border-radius:11px;font-size:14px}.lanes small{display:block;color:#a6dbc9;font-weight:600}.top,.inline,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.top{justify-content:space-between}a{color:#09677c;text-underline-offset:4px}button,label,select,input{cursor:pointer}input{accent-color:#027765}button,select{font:inherit;font-size:14px;border:1px solid #ccd9df;color:#1f4358;padding:7px 13px;border-radius:9px;background:#fff;max-width:100%}button[aria-pressed=true]{background:#194c5f;color:white;border-color:#194c5f}nav{margin:22px 0 13px}.comment,.bad{border-left:3px solid #227e73;background:#edf7f3;color:#174c49;padding:13px 17px;border-radius:6px}.bad{background:#fff0e3;border-color:#9d4725;color:#914929;overflow-wrap:anywhere}.scroll{margin:14px 0 16px;overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}th,td{text-align:right;padding:10px 12px;border-bottom:1px solid #e6edf0}th{color:#455e70;background:#f2f6f8;font-size:13px;font-weight:600}th:first-child,td:first-child{text-align:left}tbody tr:hover{background:#f1faf9}#main td:nth-child(5),#main td:nth-child(6){font-weight:650;color:#086553}summary{cursor:pointer;color:#105873;font-weight:570}details{padding-top:13px;border-top:1px solid #e4ecee;margin-top:14px}.inline{margin:13px 0;font-size:14px}#legend label{display:inline-flex;gap:3px;align-items:center;margin-right:10px}i{display:inline-block;width:16px;height:3px;vertical-align:middle;margin:0 4px}.pair,.rules{grid-template-columns:repeat(2,minmax(0,1fr))}.pair>div,.rules>div{border:1px solid #dfebec;padding:14px 16px;border-radius:13px;font-size:14px}.rules>div{background:#f8fafb}.rules p{margin:6px 0}svg{width:100%;display:block}svg text{fill:#4e6576;font:12px -apple-system,sans-serif}code{font:14px Menlo,monospace;overflow-wrap:anywhere}progress{height:7px;display:block;width:100%;border:0;border-radius:7px;overflow:hidden;background:#41616e}progress::-webkit-progress-bar{background:#41616e}progress::-webkit-progress-value{background:#7dd3b4}progress::-moz-progress-bar{background:#7dd3b4}#url{margin-left:auto}.muted{font-size:13px}section[hidden],div[hidden]{display:none}@media(max-width:780px){main{margin:10px auto}section,header{padding:18px 14px}.lanes,.pair,.rules{grid-template-columns:1fr;gap:8px}.top,.inline,nav{gap:8px}h2{font-size:19px}h2 span{display:block;padding:0}td,th{padding:7px 10px}}@media print{.group[hidden]{display:block}.scroll{overflow:visible}thead,tbody,td,th{font-size:9px;padding:4px}nav{display:none}section{break-inside:avoid}}
+</style></head>
+<body>
+<main>
+<header>
+<div class="top"><b>SOMA　/　主动编辑　/　C 与 C+ 的配对试验</b><label><input id="auto" type="checkbox" checked> 每分钟刷新</label></div>
+<h1>保留 EMA-R，调整编辑验收能改善任务吗？</h1>
+<p><strong>@@n@@ / 30</strong>　已核验条件　 ·　 <strong>@@votes@@ / 12</strong>　完整种子票</p>
+<progress value="@@n@@" max="30"></progress>
+@@lanes@@
+<p class="muted">@@state@@　·　@@now@@　<span id="age"></span></p>
+</header>
+@@alerts@@
+<section id="main"><h2>01　先看 EMA-R 触发时，C+ 比 C 好多少</h2>
+<p>每个数据集独立计票。controlled 一票包含两种生成器的突变、渐变共 4 个条件，图像集一票包含两种变化共 2 个条件。只对已配齐的种子求均值。</p>
+@@summary@@
+<p>变化一列为 C+ 减 C 的任务平衡准确率（BA），单位为百分点。胜平负比较同种子下两种规则。最右列要求 C+ 的 EMA-R 同时超过其定期和随机对照。破折号表示尚未获得完整票。</p>
+<details><summary>怎样读取结果和代价</summary>
+<p>每个时点先平均当时所有已到达任务，再对每次切换后的第 1、50、100 至 500 步共 11 个时点、两次切换、两种变化和数据来源分别等权平均。末步 BA 只作分项。每个任务的 BA 是各类别召回率的算术平均。</p>
+<p>在线 MSE 统计两次切换后各 500 批的实际重构误差。数值越小越好。确认前仍由只预热的原结构提供读数。收益需要与 MSE、接受次数、末维和开销一起看。原始分数在十亿分之一个百分点内视为平局。</p>
+<p>复用原开发数据池，采用 935801 至 935803 三个新种子。冻结 50 步等待、EMA-R、P3 和训练目标。未申请的种子保留。定期和随机只获得申请总数与共同梯度机会表，属于事后按次数匹配的时机对照。两种规则的后续申请可能不同。</p></details>
+</section>
+<nav id="tabs" aria-label="选择数据集"></nav>
+@@results@@
+<section><h2>02　查看单个条件的两次切换</h2>
+<div class="inline"><select id="pick" aria-label="选择种子与变化"></select><label>对照使用 <select id="gate"><option value="Cplus">C+</option><option value="C">C</option></select></label><a id="url" href="reports/policies.csv">查看源数据</a></div>
+<div id="table"></div>
+<div id="interactive">
+<div class="inline"><label>探针 <select id="task"></select></label><span id="legend"></span></div>
+<div class="pair" id="graphs"></div>
+<p>横轴为切换后步数，纵轴为 BA。每个点来自一次独立读取的模型快照。两图共享刻度，未到达的任务留空。移动到测量点可查看数值。部分轨迹相同，可取消勾选分开查看。</p>
+<h3>两条 EMA-R 路径上的实际申请</h3><div id="calls"></div>
+<p>原余量为原 C 确认规则的自身损失余量 F，额度为 B。新通过需要两批表征都改善、F+B 非负且重构代价不超出 B。原本可接受的候选不变。未提名候选不会替补。首次决策不同后，两条路径的候选可能不同。</p>
+</div></section>
+<section><h2>03　C+ 改了哪一步</h2>
+<div class="rules"><div><b>延续 C 的首选和原验收</b>
+<p>候选和只预热分支从同一快照出发，各预热 20 步并在线更新 100 步。提名看表征能否更好地还原输入，确认用另一批样本。两项都不使用任务标签。</p>
+<p><code>F = J₀ − J候选 + SE(ΔJ) − P3</code></p>
+<p>原 C 要求确认批的表征改善减去一倍标准误后仍为正，并且 F ≥ 0。J 包含重构、KL、分离及使用损失。P3 = 0.00016 × ΔL / 2048，只扣一次。</p></div>
+<div><b>只复核原 C 拒绝的首选</b>
+<p>取提名和确认两批的表征改善分别扣除标准误后的较小值，截在 0 到 1 之间，记作 r。E₀ 是只预热分支去掉常数的高斯重构损失。</p>
+<p><code>B = min(r × E₀, SE(J₀))</code></p>
+<p>要求 r &gt; 0，F + B ≥ 0，且重构损失增加量 ≤ B。把表征改善比例一比一换成重构能量比例是这次要验证的假设。额外额度最多为基线一个标准误，并不保证长期重构一定改善。</p></div></div>
+@@example@@
+<details><summary>把 P3 置零、减半或加倍会怎样？</summary>
+<p>下表对原 C 的每次 EMA-R 申请保留候选、父模型和测量值，只重新计算验收。各列给出通过的次数。C+ 一列使用原始 P3 与新容差。第一次决策不同后，后续的真实申请也可能不同，所以这部分只分析门槛的影响，不能推断新模型成绩。</p>
+@@cost@@
+</details>
+<details><summary>历史首次申请回放 · 单独列出的探索结果</summary>
+<p>下表只看旧批次的首次申请。保留原首选，比较申请后 +100、+150、+200、+250 与 +300 步的实测任务，任务集合固定在确认时。无申请按零收益计，图像组复用开发探针。这里的 48 个 controlled 条件来自 12 个旧种子，不计入上方新票。</p>
+@@history@@
+<p>它能说明首选在短期内的变化，后续再次报警、后续操作和最终得分只能从上方重新训练的结果判断。</p></details></section>
+<section><h2>04　核验与下载</h2><div class="inline">
+<a href="reports/findings.md">动态结论</a><a href="protocol.md">实验方案</a><a href="acceptance.py">验收源码</a><a href="reports/seeds.csv">逐种子对比</a><a href="reports/per_task.csv">分任务 BA</a><a href="reports/policies.csv">每条策略与预算</a><a href="reports/decisions.csv">候选验收</a><a href="reports/samples.csv">全部探针</a><a href="reports/historical_first.csv">历史回放</a><a href="reports/status.json">队列状态</a><a href="reports/cost_summary.csv">罚分敏感性</a><a href="reports/role_audit.json">探针检查</a><a href="policy_lock.json">冻结文件</a></div></section></main>
+<script id="data" type="application/json">@@data@@</script>
+<script>
+"use strict";
+const $=x=>document.getElementById(x), data=JSON.parse($("data").textContent), par=new URLSearchParams(location.hash.slice(1));
+let ds=Object.keys(data.dataset).includes(par.get('ds'))?par.get('ds'):'controlled', cur, rows, name=par.get('task')||'mean';
+const colors=['#496eaa','#007664','#c46a11','#895898','#3d575b','#a84969'],names=['C · EMA-R','C+ · EMA-R','定期','随机','完全不编辑','只预热 · EMA'];
+const ops={grow:'扩维',merge:'合并',prune:'裁剪',split:'拆分',add:'加边',remove:'删边',null:'拒绝'};
+const why={original:'原规则通过',bounded:'新增通过',representation:'表征不足',not_replicated:'两批不一致',J_limit:'自身损失超限',MSE_limit:'重构超限'};
+const option=(v,w)=>'<option value="'+v+'">'+w+'</option>', pct=v=>v.toFixed(3)+'%', table=(h,b)=>'<div class="scroll"><table><thead><tr>'+h.map(a=>'<th>'+a+'</th>').join('')+'</tr></thead><tbody>'+b.map(a=>'<tr>'+a.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+$('auto').checked=par.get('auto')!=='0'&&!data.complete;$('gate').value=par.get('gate')==='C'?'C':'Cplus';
+const visible=par.get('lines')||'111100';
+$('legend').innerHTML=names.map((n,i)=>'<label><input id="line'+i+'" type="checkbox" '+(visible[i]==='1'?'checked':'')+'><i style="background:'+colors[i]+'"></i>'+n+'</label>').join('');
+function keep(){
+ const p=new URLSearchParams({ds,pick:$('pick').value,gate:$('gate').value,task:name,lines:names.map((_,i)=>+$('line'+i).checked).join(''),auto:+$('auto').checked});
+ try{history.replaceState(null,'','#'+p.toString())}catch(e){}
+}
+function choices(){const g=$('gate').value;return ['C_ema','Cplus_ema',g+'_periodic',g+'_random','plain','warm_'+g+'_ema']}
+function draw(){
+ keep();if(!cur)return;
+ const task=$('task').value,items=choices().map((k,i)=>({c:cur.policies[k].curve,i})).filter(a=>$('line'+a.i).checked);
+ const vals=items.flatMap(q=>q.c.map(x=>x[task])).filter(Number.isFinite);
+ const floor=Math.min(...vals),high=Math.max(...vals),pad=Math.max(.1,(high-floor)*.12);
+ const low=Math.max(0,floor-pad),max=Math.min(100,high+pad);
+ const X=j=>60+42*j,Y=x=>191-(x-low)/(max-low)*160;
+ $('graphs').innerHTML=cur.edges.map((step,k)=>{
+  const h='<div><b>切换 '+(k+1)+'　·　第 '+step+' 步起</b>';
+  if(!items.some(a=>a.c.slice(11*k,11*k+11).some(x=>Number.isFinite(x[task]))))return h+'<p>'+(items.length?'该任务尚未到达':'请勾选至少一种方式')+'</p></div>';
+  let svg='<svg viewBox="0 0 506 224" role="img" aria-label="切换后的任务平衡准确率">';
+  for(let i=0;i<=4;i++){const v=low+(max-low)*i/4,y=Y(v);svg+='<path d="M60 '+y+'H480" stroke="#dee8ed"/><text x="53" y="'+(y+4)+'" text-anchor="end">'+v.toFixed(max-low<1?2:1)+'%</text>'}
+  for(let i=0;i<11;i+=2)svg+='<text x="'+X(i)+'" y="213" text-anchor="middle">'+(i*50||1)+'</text>';
+  for(const q of items.slice().reverse()){
+   let path='',dots='',move=true;
+   q.c.slice(11*k,11*k+11).forEach((a,j)=>{
+    const v=a[task];if(!Number.isFinite(v)){move=true;return}const x=X(j),y=Y(v);
+    path+=(move?'M':'L')+x+' '+y+' ';move=false;
+    dots+='<circle cx="'+x+'" cy="'+y+'" r="3.1" fill="'+colors[q.i]+'"><title>'+names[q.i]+' · '+a.t+' 步 · '+pct(v)+'</title></circle>';
+   });
+   svg+='<path d="'+path+'" stroke-width="'+(q.i===1?2.9:2)+'" fill="none" stroke="'+colors[q.i]+'" '+(q.i===0||q.i>3?'stroke-dasharray="6 4"':'')+'/>'+dots;
+  }
+  return h+svg+'</svg></div>'
+ }).join('');
+}
+function show(){
+ cur=rows.find(x=>x.file===$('pick').value);$('interactive').hidden=!cur;$('url').hidden=!cur;
+ if(!cur){$('table').innerHTML='<p>等待新的完整条件。旧批次只在历史回放中统计。</p>';keep();return}
+ $('url').href=cur.file;const z=cur.policies,C=z.C_ema,P=z.Cplus_ema;
+ $('table').innerHTML=table(['方式','主 BA','末步 BA','在线 MSE','申请或预热步','确认结果','末维','额外更新'],choices().map((k,i)=>{
+  let a=z[k];return [names[i],pct(a.primary),pct(a.end),a.mse.toFixed(7),a.calls.join(' · ')||'—',i>=4?'—':a.outcomes.map(v=>ops[v]).join(' · ')||'无申请',a.dim,a.updates]}))+
+ '<p class="comment">单条件变化　·　同用 EMA-R 时，C+ 比 C 的 BA 变化 '+(P.primary-C.primary).toFixed(3)+' 个百分点，在线 MSE 相对变化 '+(100*(P.mse/C.mse-1)).toFixed(3)+'%。</p>';
+ const tasks=Object.keys(C.curve.at(-1)).filter(x=>!['mean','t'].includes(x));
+ $('task').innerHTML=option('mean','已到达的任务平均')+tasks.map(x=>option(x,x)).join('');$('task').value=tasks.includes(name)?name:'mean';
+ const events=[C,P].flatMap((a,i)=>a.events.map(e=>[i?'C+':'C',e.step,ops[e.choice],e.rank.toFixed(5),e.check.toFixed(5),e.margin_C.toFixed(5),e.budget.toFixed(5),e.mse_cost.toFixed(5),i?why[e.reason]:(e.C?'原规则通过':'原规则拒绝')]));
+ $('calls').innerHTML=events.length?table(['规则','申请步','首选','提名分','确认分','原余量 F','C+ 额度 B','重构代价','结论'],events):'<p>没有自然申请，保留不编辑路径。</p>';
+ draw()
+}
+function choose(d,pick){
+ ds=d;rows=data.records.filter(r=>r.dataset===ds);document.querySelectorAll('.group').forEach(t=>t.hidden=t.dataset.d!==d);
+ document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.d===d)));
+ $('pick').innerHTML=rows.length?rows.map(a=>option(a.file,a.seed+'　'+a.source+'　'+data.caseNames[a.case])).join(''):option('','暂无完整条件');
+ if(rows.some(a=>a.file===pick))$('pick').value=pick;show()
+}
+$('tabs').innerHTML=Object.entries(data.dataset).map(([k,v])=>'<button data-d="'+k+'">'+v+'</button>').join('');
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>choose(b.dataset.d));
+$('task').onchange=()=>{name=$('task').value;draw()};$('pick').onchange=show;$('gate').onchange=show;$('auto').onchange=keep;
+names.forEach((_,i)=>$('line'+i).onchange=draw);choose(ds,par.get('pick'));
+function age(){$('age').textContent=(!data.complete&&Date.now()/1000-data.at>150)?'　超过两分钟未刷新，请检查队列':''}
+age();setInterval(age,15000);
+setInterval(()=>{if(!data.complete&&$('auto').checked&&!document.hidden&&!document.querySelector('details[open]'))location.reload()},60000);
+</script></body></html>
